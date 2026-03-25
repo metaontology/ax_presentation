@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — A. 성과지표 타당성 및 평가 방법론 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #e67e22; --cat-light: #fef3e2; }
+    .cat-header-band {
+      background: var(--cat-color);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .qna-item {
+      border: 1px solid #e8e8e8;
+      border-left: 4px solid var(--cat-color);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .qna-item-header {
+      padding: 16px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .qna-item-header:hover { background: var(--cat-light); }
+    .qna-num {
+      background: var(--cat-color);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .qna-q-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c3e50;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .qna-toggle {
+      font-size: 18px;
+      color: var(--cat-color);
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: transform 0.2s;
+    }
+    .qna-item.open .qna-toggle { transform: rotate(180deg); }
+    .qna-body {
+      display: none;
+      padding: 0 20px 20px 20px;
+      border-top: 1px solid #f0f2f5;
+    }
+    .qna-item.open .qna-body { display: block; }
+    .qna-answer {
+      background: var(--cat-light);
+      border-radius: 6px;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.75;
+      color: #2c3e50;
+      margin-top: 14px;
+      white-space: pre-wrap;
+    }
+    .qna-answer h4 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cat-color);
+      margin: 12px 0 6px;
+    }
+    .qna-answer h4:first-child { margin-top: 0; }
+    .related-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .related-label { font-size: 12px; color: #888; flex-shrink: 0; }
+    .related-chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      background: #f0f0f0;
+      color: #444;
+      transition: background 0.15s, color 0.15s;
+    }
+    .related-chip:hover { background: var(--cat-color); color: #fff; }
+    .keywords-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kw-chip {
+      background: #ecf0f1;
+      color: #666;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .summary-text {
+      font-size: 13px;
+      color: #777;
+      font-style: italic;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+    .expand-all-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn-sm {
+      padding: 6px 14px;
+      border: 1px solid var(--cat-color);
+      background: #fff;
+      color: var(--cat-color);
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .btn-sm:hover { background: var(--cat-color); color: #fff; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">QnA</a>
+  <span class="sep">›</span>
+  <span class="current">A. 성과지표 타당성 및 평가 방법론</span>
+</div>
+
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">A.</span> 성과지표 타당성 및 평가 방법론</h1>
+  <div class="subtitle">목표치 근거 · 측정 방식 · 지표 선정 · 벤치마크 · 검증 체계 — 11개 질문</div>
+</div>
+
+<main>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <h2>카테고리 내 질문 목록</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q01 -->
+      <div class="qna-item" id="q01">
+        <div class="qna-item-header" onclick="toggleItem('q01')">
+          <span class="qna-num">Q01</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">상권입지분석 오류율 1차년도 30%, 2차년도 20%로 설정하셨는데, 기존 상용 솔루션(나이스비즈맵, 소상공인마당) 대비 어느 정도 우위에 있는 수치인가요? 벤치마크 근거를 제시해 주십시오.</div>
+            <div class="summary-text">기존 서비스는 점포 단위 예측 자체를 하지 않으므로 직접 비교 불가 — 학술 선행연구(35%) 대비 단계적 개선 논리 제시</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">MAPE</span>
+            <span class="kw-chip">나이스비즈맵</span>
+            <span class="kw-chip">선행연구 35%</span>
+            <span class="kw-chip">분석 해상도</span>
+            <span class="kw-chip">벤치마크</span>
+          </div>
+          <div class="qna-answer"><h4>기존 서비스의 한계와 본 과제의 차별점</h4>나이스비즈맵, 소상공인마당 등 기존 서비스는 행정동 단위의 통계 기반 분석으로, 동일 상권 내 점포별 매출력·경쟁구도·수요 패턴의 차이를 정밀하게 분해하지 못합니다. 사실상 "오류율"이라는 개념 자체를 적용하기 어려운, 기술 통계 제공 수준의 서비스입니다.
+
+본 과제는 개별 사업장 단위에서 매출 크기, 매출 증감, 변동성 등 다중 Target을 MAPE 기반으로 정량 예측하므로, 기존 서비스와는 분석 해상도 자체가 다릅니다.
+
+<h4>목표치 설정의 벤치마크 근거</h4>· 2022년 일반 머신러닝 기법 선행연구의 상권 매출 예측 오류율: <strong>약 35%</strong>
+· 1차년도 30%: 7천만 건 대규모 학습 데이터 → 3~5%p / 다차원 변수 분석 → 3~5%p / XAI 기반 특징 추출 → 2~3%p 감소로 선행연구 대비 5%p 이상 개선
+· 2차년도 20%: GMM 계층화, 시계열 앙상블, 날씨·이벤트·경쟁사·경제지표 데이터 확장으로 추가 10%p 감소
+
+<strong>요약:</strong> 기존 상용 서비스는 점포 단위 예측 자체를 하지 않으므로 직접적 수치 비교는 불가하며, 학술 선행연구 대비 약 15%p 개선을 최종 목표로 설정한 것입니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q09" class="related-chip" onclick="openItem('q09')">A/Q09 MAPE 보완</a>
+            <a href="#q03" class="related-chip" onclick="openItem('q03')">A/Q03 대표 지표 구조</a>
+            <a href="#q25" class="related-chip" onclick="openItem('q25')">A/Q25 파일럿 테스트</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q02 -->
+      <div class="qna-item" id="q02">
+        <div class="qna-item-header" onclick="toggleItem('q02')">
+          <span class="qna-num">Q02</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">경영전략추천 정확도 69%→79%를 "준전문가 수준"이라고 표현하셨는데, 실제 경영 컨설턴트의 전략 일치율은 얼마이며, 현장에서 의미 있는 의사결정을 지원하기에 충분한 수준입니까?</div>
+            <div class="summary-text">전문가 간 일치율 75~85% 기준선 → 79%는 전문가 편차 범위 내 진입 수준으로 논증</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">inter-rater agreement</span>
+            <span class="kw-chip">전문가 일치율 75~85%</span>
+            <span class="kw-chip">기준선 60~63%</span>
+            <span class="kw-chip">준전문가</span>
+          </div>
+          <div class="qna-answer"><h4>"준전문가 수준"의 정의 근거</h4>· 정확도 측정 기준: 재무 전문가가 작성한 전략 리포트와의 논리적 일치율 (전문가 답안 = 100% 기준선)
+· 전문가 간 일치율(inter-rater agreement): 경영 컨설팅은 본질적으로 주관적 판단이 개입되며, 전문가 간 일치율은 일반적으로 <strong>75~85%</strong> 수준
+· 따라서 79%는 전문가 간 편차 범위 내에 진입하는 수준
+
+<h4>목표치의 단계적 설정 논리</h4>· 기준선: 단일 모델 기반 전략 추천 시스템 60~63% (파일럿 결과)
+· 1차년도 69%: 모델 1~8 통합 효과(+3~4%p), LLM 자연어 생성(+2~3%p), 성공 사례 기반 추천(+2~3%p) → 총 +7~10%p
+· 2차년도 79%: GMM 계층화, 시계열 변화 추이 반영, 유사 성공 사례 5개 비교, 업종별 트렌드 추가 → 추가 +10%p
+
+<h4>현장 유의미성</h4>본 솔루션의 목적은 전문가를 대체하는 것이 아니라, 전문 컨설팅에 접근하기 어려운 소상공인에게 무상으로 준전문가급 컨설팅을 제공하는 것입니다. 평가는 사업장당 9개 항목 × 100개 사업장 = 총 900개 항목 단위로 세밀하게 측정합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q24" class="related-chip" onclick="openItem('q24')">A/Q24 inter-rater 처리</a>
+            <a href="#q03" class="related-chip" onclick="openItem('q03')">A/Q03 대표 지표</a>
+            <a href="category-f.html#q19" class="related-chip">F/Q19 투자 근거</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q03 -->
+      <div class="qna-item" id="q03">
+        <div class="qna-item-header" onclick="toggleItem('q03')">
+          <span class="qna-num">Q03 ★ 허브</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">9개 AI 모델을 동시에 개발하면서 대표 성과지표는 3개만 선정하셨는데, 나머지 6개 모델의 성능이 미달해도 과제 성공으로 볼 수 있습니까?</div>
+            <div class="summary-text">허브-스포크 연계 구조상 대표 3개 달성이 나머지 6개의 일정 수준 이상 달성을 구조적으로 내포</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">허브-스포크 모델</span>
+            <span class="kw-chip">대표 지표 3개</span>
+            <span class="kw-chip">모델 연계 구조</span>
+            <span class="kw-chip">TTA 검증</span>
+          </div>
+          <div class="qna-answer"><h4>대표 지표 3개 선정의 구조적 논리</h4>3개 대표 지표는 단독 지표가 아니라, 모델 간 연계 구조의 <strong>허브 역할</strong>을 합니다:
+
+· 상권입지분석(모델1) → 수요예측(모델2), 고객특성(모델3), 배달최적화(모델4)의 기초 입력
+· 재무진단(모델7) → 경영상태진단(모델8), 경영전략추천(모델9)의 필수 선행 조건
+· 경영전략추천(모델9) → 모델 1~8 전체의 통합 결과물
+
+따라서 모델9가 79% 정확도를 달성하려면, 입력이 되는 모델 1~8의 성능이 모두 일정 수준 이상이어야 합니다.
+
+<h4>나머지 6개 모델의 별도 관리</h4>· 9개 모델 모두에 대해 성과 총괄표에 연차별 목표치 명시
+  - 수요예측 MAPE 30%→20% / 고객특성 커버리지 8%→10% / 배달최적화 60%→80%
+  - 메뉴트렌드 50%→60% / 생존예측 Recall 70%→80% / 경영상태진단 70%→80%
+· 공인시험기관(TTA) 검증도 9개 모델 전체를 대상으로 수행
+
+<strong>결론:</strong> 나머지 6개 모델이 미달하면 모델9의 통합 정확도 자체가 하락하므로, 대표 지표 달성이 곧 전체 모델의 일정 수준 이상 달성을 내포합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q01" class="related-chip" onclick="openItem('q01')">A/Q01 상권입지 MAPE</a>
+            <a href="#q02" class="related-chip" onclick="openItem('q02')">A/Q02 경영전략 정확도</a>
+            <a href="category-b.html#q13" class="related-chip">B/Q13 오류 전파</a>
+            <a href="#q23" class="related-chip" onclick="openItem('q23')">A/Q23 TTA 검증</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q09 -->
+      <div class="qna-item" id="q09">
+        <div class="qna-item-header" onclick="toggleItem('q09')">
+          <span class="qna-num">Q09</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">매출 변동성이 큰 업종에서 MAPE가 왜곡될 수 있습니다. 이에 대한 보완 지표는 있습니까?</div>
+            <div class="summary-text">다중 Target 분리 평가, Rolling-origin backtest, RMSE·MAE·sMAPE 등 보조 지표 병행 모니터링</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">MAPE 한계</span>
+            <span class="kw-chip">RMSE</span>
+            <span class="kw-chip">MAE</span>
+            <span class="kw-chip">sMAPE</span>
+            <span class="kw-chip">Rolling-origin backtest</span>
+          </div>
+          <div class="qna-answer"><h4>MAPE의 한계 인지</h4>MAPE는 실제값이 0에 가까울 때 수치가 극단적으로 커지고, 변동성이 큰 업종(계절 음식점, 이벤트 의존 업종 등)에서 과대 추정될 수 있습니다.
+
+<h4>본 과제의 보완 설계</h4>· 다중 Target 분리 평가: 매출 크기, 매출 증감, 변동성 등 주요 Target별 MAPE를 개별 측정 (단일 MAPE가 아닌 분리 평가 구조)
+· 균형 샘플링: 평가 데이터셋은 상권 레벨별 균형 샘플링(1,000개 이상 입지)으로 특정 업종·상권 유형에 편향되지 않도록 구성
+· Rolling-origin backtest: 수요예측 모델에도 특정 시점의 이상값에 좌우되지 않는 검증 체계 구축
+
+<h4>추가 보완 가능 지표</h4>MAPE 외에 RMSE(절대 오차 기반), MAE, sMAPE(대칭 MAPE) 등을 내부 보조 지표로 병행 모니터링 계획. 공인시험기관 검증 시 TTA와 협의하여 업종 특성에 맞는 보조 지표 추가 여부를 최종화합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q01" class="related-chip" onclick="openItem('q01')">A/Q01 MAPE 목표치</a>
+            <a href="#q03" class="related-chip" onclick="openItem('q03')">A/Q03 성과지표 전체 맥락</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="qna-item" id="q11">
+        <div class="qna-item-header" onclick="toggleItem('q11')">
+          <span class="qna-num">Q11</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">고객특성 분석에서 실루엣 계수 0.4 목표인데, 일반적으로 0.5 이상이 양호한 군집화입니다. 이 수준이 실무적으로 유의미합니까?</div>
+            <div class="summary-text">소상공인 고객 데이터의 본질적으로 모호한 군집 경계 특성 — 학술 근거로 0.3~0.4도 실무 활용 가능</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">실루엣 계수</span>
+            <span class="kw-chip">고객 세그먼테이션</span>
+            <span class="kw-chip">커버리지 8%→10%</span>
+            <span class="kw-chip">동적 군집화</span>
+          </div>
+          <div class="qna-answer"><h4>실루엣 계수의 맥락적 해석</h4>실루엣 계수 0.5 이상이 "양호"라는 기준은 인위적·정형적 데이터셋 기준입니다. 실제 소상공인 고객 행동 데이터는 본질적으로 군집 경계가 모호한 특성을 가집니다. 고객은 여러 소비 패턴을 동시에 보이며, 명확한 경계보다는 그라데이션 형태의 분포를 보입니다.
+
+학술 연구에서도 고객 세그먼테이션에서 실루엣 0.3~0.4는 실무적으로 활용 가능한 수준으로 평가됩니다.
+
+<h4>본 과제에서의 활용 방식</h4>· 대표 성과지표는 실루엣 계수가 아닌 <strong>커버리지(8%→10%)</strong> — 실루엣 계수는 보조 품질 지표
+· 목적: 학술적으로 완벽한 분류가 아니라, 마케팅 전략 수립에 활용 가능한 세그먼트 도출
+  - "20대 직장인 점심 고객" vs "40대 가족 저녁 고객" 수준의 구분으로 실무적 가치 충분
+
+<h4>2차년도 고도화</h4>동적 고객 군집화 모델 도입(상권/업종별 최적 군집수 학습, 시기별 군집 변화 모니터링) + LLM 기반 마케팅 전략 생성과 결합</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q03" class="related-chip" onclick="openItem('q03')">A/Q03 9개 모델 성과지표</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q23 -->
+      <div class="qna-item" id="q23">
+        <div class="qna-item-header" onclick="toggleItem('q23')">
+          <span class="qna-num">Q23</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">TTA가 소상공인 재무진단 등 도메인 특화 성능을 평가할 전문성과 프로토콜이 존재합니까?</div>
+            <div class="summary-text">TTA는 기술 지표 재현성 검증 담당, 도메인 전문성은 회계법인 자문과의 이중 구조로 보완</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">TTA 검증</span>
+            <span class="kw-chip">재현성</span>
+            <span class="kw-chip">회계법인 자문</span>
+            <span class="kw-chip">평가셋 고정</span>
+            <span class="kw-chip">이중 구조</span>
+          </div>
+          <div class="qna-answer"><h4>TTA 검증의 범위와 방식</h4>TTA(한국정보통신기술협회)가 평가하는 것:
+· AI 모델의 기술적 성능 지표의 <strong>재현성과 신뢰성</strong> 검증
+· "MAPE 20%를 달성했다"는 주장이 동일 평가 데이터셋과 절차로 재현 가능한지 확인
+· 데이터/모델 버전관리, 재현성 확보, 지표 산출 자동 리포팅, 평가 프로토콜의 타당성 검증
+
+<h4>도메인 전문성 보완</h4>재무진단의 "전문가 답안 대비 논리적 일치율" 같은 도메인 특화 평가는 TTA 단독이 아니라 <strong>회계법인 전문가 자문 병행:</strong>
+· 상시 내부 검증: 홀드아웃, K-Fold 교차검증, 파일럿 테스트
+· 최종 외부 검증: TTA(재현성·신뢰성) + 회계법인(도메인 적합성) 이중 구조
+
+<h4>평가 프로토콜 사전 구축</h4>1차년도부터 성과지표별 평가방법 설계(평가셋 고정, 지표 산출 자동화, 근거 로그화)를 수행하고, 2차년도에 협업부처와 성능지표·평가방법을 최종 협의·확정합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q24" class="related-chip" onclick="openItem('q24')">A/Q24 전문가 불일치 처리</a>
+            <a href="#q03" class="related-chip" onclick="openItem('q03')">A/Q03 TTA 9개 모델 검증</a>
+            <a href="#q25" class="related-chip" onclick="openItem('q25')">A/Q25 파일럿·평가 연계</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q24 -->
+      <div class="qna-item" id="q24">
+        <div class="qna-item-header" onclick="toggleItem('q24')">
+          <span class="qna-num">Q24</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">경영전략추천 정확도 측정 시 전문가 간 의견 불일치(inter-rater disagreement)는 어떻게 처리합니까?</div>
+            <div class="summary-text">평가 항목 세분화(900개) · 복수 전문가 합의 · 업종별 가중 평균 · 정량/정성 분리 — 4가지 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">inter-rater disagreement</span>
+            <span class="kw-chip">평가 항목 세분화</span>
+            <span class="kw-chip">복수 전문가 합의</span>
+            <span class="kw-chip">가중 평균</span>
+          </div>
+          <div class="qna-answer"><h4>문제 인식</h4>경영 전략은 본질적으로 하나의 정답이 존재하지 않는 영역입니다. 동일 사업장에 대해 전문가 A는 "매출 확대 전략"을, 전문가 B는 "비용 절감 전략"을 우선할 수 있습니다.
+
+<h4>본 과제의 대응 설계 4가지</h4>1. <strong>평가 항목의 세분화:</strong>
+   단순 "전략 일치 여부"가 아니라, 3가지 하위 영역으로 분리 평가:
+   - 전략 분석의 논리성 및 타당성 (데이터 해석이 맞는가)
+   - 전략 추천의 적절성 및 실행 가능성 (방향이 합리적인가)
+   - 실행 계획의 합리성 (구체적 실행안이 현실적인가)
+   사업장당 9개 항목 × 100개 사업장 = 총 <strong>900개 항목</strong> 단위로 평가
+
+2. <strong>다수 전문가 합의 기반:</strong>
+   기준 답안은 단일 전문가가 아닌 복수 전문가 검토를 거쳐 작성. 의견 불일치 항목은 합의 과정 후 최종화
+
+3. <strong>업종별·규모별 가중 평균:</strong>
+   업종별, 규모별 세부 평가 후 가중 평균 산출 → 특정 업종에서의 전문가 간 이견이 전체 평가를 왜곡하지 않도록 관리
+
+4. <strong>정량·정성 항목 분리:</strong>
+   "매출 전략의 방향성"(정성)과 "비용 절감 수치의 합리성"(정량)을 분리하여 정량 항목에서의 전문가 이견 최소화</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q02" class="related-chip" onclick="openItem('q02')">A/Q02 정확도 측정 근거</a>
+            <a href="#q23" class="related-chip" onclick="openItem('q23')">A/Q23 TTA 검증 구조</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q25 -->
+      <div class="qna-item" id="q25">
+        <div class="qna-item-header" onclick="toggleItem('q25')">
+          <span class="qna-num">Q25</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">파일럿 테스트 대상 소상공인 수, 업종 분포, 선정 기준은?</div>
+            <div class="summary-text">1차: 재무진단 20개 사업장·경영전략추천 100개 / 2차: 50개 지점 베타테스트 — 균형 샘플링</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">파일럿 테스트</span>
+            <span class="kw-chip">균형 샘플링</span>
+            <span class="kw-chip">만족도 80점</span>
+            <span class="kw-chip">베타테스트</span>
+          </div>
+          <div class="qna-answer"><h4>연차별 실증 규모</h4><strong>1차년도 — 사전테스트(파일럿):</strong>
+· 재무진단 모델: 20개 사업장 대상 파일럿 (1~3개월), 재무진단 리포트 제공 및 전문가 검증
+· 상권입지분석 모델: 평가 데이터셋 1,000개 이상 입지 (상권 레벨별 균형 샘플링)
+· 경영전략추천 모델: 100개 이상 사업장 (업종별 균형 샘플링)
+· 대상: 소상공인·예비창업자·컨설턴트 3개 그룹
+
+<strong>2차년도 — 베타테스트 확장:</strong>
+· 상권입지분석: 상권 규모별 10개 지점, 총 50개 지점, 247개 업종
+· 평가 데이터셋: 1,800개 이상 입지
+· 사용자 만족도 조사 목표: 80점 이상
+
+<h4>선정 기준</h4>· 상권 레벨별 균형 샘플링: 대도시 핵심 상권, 중소도시, 농어촌 등 다양한 유형 포함
+· 업종별 균형: 1차 음식업 43개 중분류, 2차 도소매·서비스 포함
+· 규모별 균형: 매출 규모, 운영 기간 등 대표성 확보
+
+<h4>부정적 결과 발생 시</h4>사전테스트의 목적 자체가 개선사항 도출입니다. 부정적 결과는 모델 개선의 근거로 활용하며, 만족도 조사와 정성 인터뷰를 통해 구체적 개선 방향을 도출합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q23" class="related-chip" onclick="openItem('q23')">A/Q23 평가 프로토콜 연계</a>
+            <a href="category-e.html#q04" class="related-chip">E/Q04 경영 행동 변화 추적</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Q49 -->
+      <div class="qna-item" id="q49">
+        <div class="qna-item-header" onclick="toggleItem('q49')">
+          <span class="qna-num">Q49</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">"전문가 대비 논리적 일치율"을 측정할 전문가 풀은 어떻게 구성합니까? 전문가 선정 기준은?</div>
+            <div class="summary-text">재무·경영 컨설팅 경력 5년 이상 전문가 복수 참여와 회계법인 자문 병행으로 기준 답안의 객관성을 확보</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">전문가 풀</span>
+            <span class="kw-chip">논리적 일치율</span>
+            <span class="kw-chip">재무 컨설팅 5년</span>
+            <span class="kw-chip">회계법인 자문</span>
+            <span class="kw-chip">교차 검증</span>
+            <span class="kw-chip">업종별 전문성</span>
+            <span class="kw-chip">기준 답안</span>
+          </div>
+          <div class="qna-answer">엄격한 선정 기준과 교차 검증으로 전문가 풀의 신뢰성을 확보합니다.
+
+<h4>전문가 선정 기준</h4>· 재무·경영 컨설팅 경력 5년 이상의 전문가 복수 참여
+· 업종별 전문성을 고려한 전문가 매칭 — 음식업 분석에 음식업 경험 전문가, 서비스업 분석에 서비스업 전문가
+
+<h4>품질 보장 체계</h4>· 회계법인 자문을 병행하여 전문가 답안 자체의 품질 보장
+· 전문가 간 교차 검증으로 기준 답안의 객관성 확보 — 단일 전문가 의존을 방지
+
+<h4>측정 방법</h4>· AI가 생성한 분석 결과와 전문가 분석 결과를 항목별로 비교
+· 주요 진단 항목에서 방향성·근거 일치 여부를 정량적으로 산출
+· 단순 텍스트 유사도가 아닌 핵심 논거의 논리적 일치를 측정하는 평가 설계</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q23" class="related-chip" onclick="openItem('q23')">A/Q23 TTA 검증</a>
+            <a href="#q24" class="related-chip" onclick="openItem('q24')">A/Q24 전문가 불일치 처리</a>
+            <a href="#q25" class="related-chip" onclick="openItem('q25')">A/Q25 파일럿 테스트</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q50 -->
+      <div class="qna-item" id="q50">
+        <div class="qna-item-header" onclick="toggleItem('q50')">
+          <span class="qna-num">Q50</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">만족도 80점 목표라고 하셨는데, 측정 방법론(설문 문항, 척도, 표본 수)은 구체적으로 어떻습니까?</div>
+            <div class="summary-text">4개 영역 5점 리커트 척도, 3개 그룹 사전테스트, 2차년도 50개 지점 베타테스트, NPS 병행 측정으로 설명</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">만족도 80점</span>
+            <span class="kw-chip">5점 리커트 척도</span>
+            <span class="kw-chip">100점 환산</span>
+            <span class="kw-chip">추천 정확도</span>
+            <span class="kw-chip">설명 이해도</span>
+            <span class="kw-chip">실용성</span>
+            <span class="kw-chip">NPS</span>
+          </div>
+          <div class="qna-answer">4개 영역 5점 리커트 척도 기반의 구조화된 설문으로 측정합니다.
+
+<h4>측정 영역 및 척도</h4>· 4개 영역: 추천 정확도, 설명 이해도, 실용성, 전반적 만족도
+· 5점 리커트 척도 기반, 100점 환산 방식 적용
+
+<h4>표본 설계</h4>· 사전테스트: 소상공인·예비창업자·컨설턴트 3개 그룹 별도 측정 (그룹별 관점 반영)
+· 2차년도 베타테스트: 247개 업종 전체 커버, 상권 규모별 50개 지점 이상 표본 확보
+
+<h4>보완 측정</h4>· NPS(순추천지수) 병행 측정 검토 — "지인에게 추천하겠는가" 단순 지표로 만족도 교차 검증
+
+<h4>80점 목표의 근거</h4>· 공공 서비스 사용자 만족도 평균(한국행정연구원 기준) 대비 상위 수준
+· 5점 척도 4점 이상 비율 기준으로 환산 시 80점에 해당하는 목표치 설정</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q23" class="related-chip" onclick="openItem('q23')">A/Q23 TTA 검증</a>
+            <a href="#q24" class="related-chip" onclick="openItem('q24')">A/Q24 전문가 불일치 처리</a>
+            <a href="#q49" class="related-chip" onclick="openItem('q49')">A/Q49 전문가 풀 구성</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q51 -->
+      <div class="qna-item" id="q51">
+        <div class="qna-item-header" onclick="toggleItem('q51')">
+          <span class="qna-num">Q51</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">Coverage 8%→10%라는 고객특성 분석 지표가 직관적이지 않습니다. 무엇을 의미하는 수치입니까?</div>
+            <div class="summary-text">전체 고객 행동 패턴 중 군집화 모델이 설명 가능한 비율 — 명확한 세그먼트 도출이 목표</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">Coverage</span>
+            <span class="kw-chip">고객특성 분석</span>
+            <span class="kw-chip">군집화</span>
+            <span class="kw-chip">세그먼트 3~5개</span>
+            <span class="kw-chip">고객 행동 패턴</span>
+            <span class="kw-chip">마케팅 전략</span>
+            <span class="kw-chip">메뉴 가격 제안</span>
+          </div>
+          <div class="qna-answer">군집화 모델이 설명 가능한 고객 행동 비율을 나타내는 지표입니다.
+
+<h4>정의</h4>· Coverage = "전체 고객 행동 패턴 중 군집화 모델이 설명 가능한 비율"
+· 소상공인 고객 행동은 매우 다양하여, 핵심 세그먼트 3~5개로 전체 고객의 8~10%를 대표적으로 커버
+
+<h4>낮아 보이는 수치의 의미</h4>· 고객 행동의 다양성을 감안하면, 8~10% Coverage의 세그먼트가 마케팅에서 충분히 활용 가능한 수준
+· 높은 Coverage보다 마케팅에 실제로 활용 가능한 명확한 세그먼트 도출이 목표
+
+<h4>실무적 활용 가치</h4>· 세그먼트별 맞춤 마케팅 전략 제안 가능 — "주요 고객 세그먼트 A는 40~50대 주부, 점심 고정 고객"과 같은 구체적 인사이트
+· 메뉴·가격 최적화 제안 시 세그먼트별 선호도 반영 가능
+· 소상공인이 즉시 실행 가능한 타겟 마케팅 근거 제공</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q02" class="related-chip" onclick="openItem('q02')">A/Q02 경영전략 정확도</a>
+            <a href="#q11" class="related-chip" onclick="openItem('q11')">A/Q11 실루엣 계수</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 다른 카테고리 이동 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>다른 카테고리로 이동</h2>
+    </div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-c.html" style="padding:8px 16px; background:#00796b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">C. 데이터 전략</a>
+        <a href="category-d.html" style="padding:8px 16px; background:#c0392b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">D. 법적·보안</a>
+        <a href="category-e.html" style="padding:8px 16px; background:#2d8c4e; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">E. 사업 효과</a>
+        <a href="category-f.html" style="padding:8px 16px; background:#6a1b9a; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">F. 예산·비용</a>
+        <a href="category-g.html" style="padding:8px 16px; background:#e65100; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">G. 운영 지속성</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — QnA A. 성과지표 타당성 및 평가 방법론
+</footer>
+
+<script>
+function toggleItem(id) {
+  var el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+function openItem(id) {
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.add('open');
+    setTimeout(function() { el.scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+  }
+}
+function expandAll() {
+  document.querySelectorAll('.qna-item').forEach(function(el) { el.classList.add('open'); });
+}
+function collapseAll() {
+  document.querySelectorAll('.qna-item').forEach(function(el) { el.classList.remove('open'); });
+}
+// URL 해시로 자동 오픈
+(function() {
+  var hash = window.location.hash.replace('#', '');
+  if (hash) openItem(hash);
+})();
+</script>
+
+</body>
+</html>

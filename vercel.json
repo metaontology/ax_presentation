@@ -1,0 +1,5 @@
+{
+  "buildCommand": "npx pagefind --site docs/expert_html",
+  "outputDirectory": "docs/expert_html",
+  "framework": null
+}

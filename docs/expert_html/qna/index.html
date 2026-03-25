@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — 심사위원 예상 질문 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .qna-category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .qna-category-card {
+      border-radius: 10px;
+      border-left: 5px solid var(--cat-color, #999);
+      background: #fff;
+      padding: 22px 22px 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .qna-category-card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.14);
+      transform: translateY(-2px);
+    }
+    .cat-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+      color: #fff;
+      background: var(--cat-color, #999);
+    }
+    .qna-category-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .cat-keywords {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    .cat-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cat-color, #999);
+    }
+    .cat-q-list {
+      margin-top: 10px;
+      padding: 0;
+      list-style: none;
+    }
+    .cat-q-list li {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 2px 0;
+      border-bottom: 1px solid #f0f2f5;
+      line-height: 1.5;
+    }
+    .cat-q-list li:last-child { border-bottom: none; }
+
+    /* 관계도 배너 */
+    .map-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+      border-radius: 10px;
+      padding: 22px 28px;
+      color: #fff;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .map-banner:hover { opacity: 0.9; }
+    .map-banner-icon { font-size: 36px; }
+    .map-banner-text h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+    .map-banner-text p { font-size: 13px; color: #b0bec5; }
+    .map-banner-arrow { margin-left: auto; font-size: 22px; color: var(--accent); }
+
+    /* 통계 요약 */
+    .stat-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      flex: 1;
+      min-width: 120px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+    .stat-num { font-size: 28px; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <span class="current">QnA — 심사위원 예상 질문</span>
+</div>
+
+<div class="page-header">
+  <h1>QnA — 심사위원 예상 질문 &amp; 답변</h1>
+  <div class="subtitle">57개 예상 질문을 8개 카테고리로 분류 · 연관 관계 매핑 완료</div>
+</div>
+
+<main>
+
+  <!-- 통계 요약 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>전체 현황</h2>
+    </div>
+    <div class="section-body">
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">57</div><div class="stat-label">총 질문 수</div></div>
+        <div class="stat-box"><div class="stat-num">8</div><div class="stat-label">카테고리</div></div>
+        <div class="stat-box"><div class="stat-num">7</div><div class="stat-label">허브 질문<br>(연결 3개+)</div></div>
+        <div class="stat-box"><div class="stat-num">A~H</div><div class="stat-label">분류 체계</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 관계도 배너 -->
+  <a href="relationship-map.html" class="map-banner">
+    <div class="map-banner-icon">🕸️</div>
+    <div class="map-banner-text">
+      <h3>QnA 연관 관계도 보기</h3>
+      <p>57개 질문 간 연결 구조를 네트워크 다이어그램으로 시각화 — 허브 질문과 카테고리 간 연결 흐름 확인</p>
+    </div>
+    <div class="map-banner-arrow">→</div>
+  </a>
+
+  <!-- 카테고리 카드 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📂</span>
+      <h2>카테고리별 질문 목록</h2>
+    </div>
+    <div class="section-body">
+      <div class="qna-category-grid">
+
+        <!-- A -->
+        <a href="category-a.html" class="qna-category-card" style="--cat-color:#e67e22;">
+          <div class="cat-badge">A</div>
+          <h3>성과지표 타당성 및 평가 방법론</h3>
+          <div class="cat-keywords">목표치 근거 · 측정 방식 · 지표 선정 · 벤치마크 · 검증 체계</div>
+          <div class="cat-count">11개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q01 — 상권입지분석 오류율 목표치 벤치마크 근거</li>
+            <li>Q02 — 경영전략추천 "준전문가 수준" 정의 근거</li>
+            <li>Q03 — 대표 성과지표 3개 선정 이유</li>
+            <li>Q09 — MAPE 왜곡 보완 지표 설계</li>
+            <li>Q11 — 실루엣 계수 0.4 타당성</li>
+            <li>Q23 — TTA 도메인 전문성 평가 프로토콜</li>
+            <li>Q24 — inter-rater disagreement 처리 방안</li>
+            <li>Q25 — 파일럿 테스트 세부 설계</li>
+            <li>Q49 — 전문가 대비 논리적 일치율 측정 전문가 풀 구성</li>
+            <li>Q50 — 만족도 80점 목표의 측정 방법론</li>
+            <li>Q51 — Coverage 8%→10% 지표의 의미</li>
+          </ul>
+        </a>
+
+        <!-- B -->
+        <a href="category-b.html" class="qna-category-card" style="--cat-color:#1565c0;">
+          <div class="cat-badge">B</div>
+          <h3>기술 아키텍처 및 구현 신뢰성</h3>
+          <div class="cat-keywords">아키텍처 설계 · 기술 이식성 · 파이프라인 · LLM 활용 · 오류 관리</div>
+          <div class="cat-count">8개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q05 — 247개 업종 1년 확장의 기술적 근거</li>
+            <li>Q07 — AI 환각 방지 추론 엔진 아키텍처</li>
+            <li>Q12 — LLM 선택·파인튜닝·보안·비용 이슈</li>
+            <li>Q13 — 9개 모델 파이프라인 오류 전파 관리</li>
+            <li>Q44 — 지식그래프 기반 재무 규칙 시스템의 TRL</li>
+            <li>Q45 — Vector DB 기반 유사 상권 임베딩 품질 보장</li>
+            <li>Q46 — 시계열 앙상블 가중치 결정·단일 모델 대비 우월성</li>
+            <li>Q57 — 모델9 LLM 의존도와 비용·중단 리스크</li>
+          </ul>
+        </a>
+
+        <!-- C -->
+        <a href="category-c.html" class="qna-category-card" style="--cat-color:#00796b;">
+          <div class="cat-badge">C</div>
+          <h3>데이터 전략 및 품질</h3>
+          <div class="cat-keywords">데이터 확보 리스크 · 품질 관리 · 편향 보정 · 결측치 처리</div>
+          <div class="cat-count">4개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q08 — OUB 7천만 건 데이터 품질 관리</li>
+            <li>Q14 — 현금 결제 편향 보정 방안</li>
+            <li>Q16 — POS사 데이터 합의 현황·리스크 관리</li>
+            <li>Q17 — POS사명·시장점유율·커버리지</li>
+          </ul>
+        </a>
+
+        <!-- D -->
+        <a href="category-d.html" class="qna-category-card" style="--cat-color:#c0392b;">
+          <div class="cat-badge">D</div>
+          <h3>법적·보안·데이터 거버넌스</h3>
+          <div class="cat-keywords">개인정보보호 · 보안 체계 · 적법성 근거 · 규제 준수 · AI 윤리</div>
+          <div class="cat-count">7개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q15 — 개인정보보호법·신용정보법 적법성 근거</li>
+            <li>Q18 — 민감 재무정보 클라우드·거버넌스 분리</li>
+            <li>Q34 — 알고리즘 공정성(Algorithmic Fairness) 보장</li>
+            <li>Q35 — 생존예측 "위험" 등급의 2차 불이익 방지</li>
+            <li>Q36 — AI 추천 전략 실패 시 책임 소재</li>
+            <li>Q52 — AWS 서울 리전 장애 시 DR 계획</li>
+            <li>Q53 — 오픈소스 라이선스 이슈 검토</li>
+          </ul>
+        </a>
+
+        <!-- E -->
+        <a href="category-e.html" class="qna-category-card" style="--cat-color:#2d8c4e;">
+          <div class="cat-badge">E</div>
+          <h3>사업 효과 및 차별성</h3>
+          <div class="cat-keywords">인과관계 입증 · 사회적 영향 · 민간 대비 차별점 · 이해관계 중립성</div>
+          <div class="cat-count">7개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q04 — 폐업률 감소 인과관계 입증 방안</li>
+            <li>Q10 — 생존예측 Precision 미고려 문제</li>
+            <li>Q30 — 민간 서비스 대비 정부 R&amp;D 차별성</li>
+            <li>Q40 — 소상공인365 기존 서비스와 중복 투자 여부</li>
+            <li>Q41 — 유사 정부 R&amp;D 과제 대비 차별점</li>
+            <li>Q47 — 경쟁사(토스·뱅크샐러드) 대비 경쟁 우위 지속가능성</li>
+            <li>Q48 — 2년 후 생성형 AI 기술 구식화 가능성</li>
+          </ul>
+        </a>
+
+        <!-- F -->
+        <a href="category-f.html" class="qna-category-card" style="--cat-color:#6a1b9a;">
+          <div class="cat-badge">F</div>
+          <h3>예산 및 비용 효율성</h3>
+          <div class="cat-keywords">투자 근거 · 예산 배분 · 비용 효율 · ROI</div>
+          <div class="cat-count">4개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q19 — 경영전략추천·재무진단 집중 투자 근거</li>
+            <li>Q20 — 2차년도 예산 증가 이유</li>
+            <li>Q21 — MacBook Pro 비용 효율성 비교</li>
+            <li>Q55 — 16.7억으로 9개 모델+TTA+전국 서비스 가능성</li>
+          </ul>
+        </a>
+
+        <!-- G -->
+        <a href="category-g.html" class="qna-category-card" style="--cat-color:#e65100;">
+          <div class="cat-badge">G</div>
+          <h3>운영 지속성 및 확장</h3>
+          <div class="cat-keywords">과제 종료 후 운영 · 고용 지속성 · 시스템 연계 · 해외 확장 · IP 귀속</div>
+          <div class="cat-count">13개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q06 — 과제 종료 후 운영 체계</li>
+            <li>Q22 — 신규 채용 인력 고용 지속성</li>
+            <li>Q26 — 외부 충격·모델 드리프트 대응</li>
+            <li>Q27 — 소상공인365 시스템 연계</li>
+            <li>Q28 — 해외 확장 모듈화 PoC</li>
+            <li>Q29 — IP 귀속 및 수익 모델</li>
+            <li>Q37 — 9개 모델 병렬 개발 일정 현실성</li>
+            <li>Q38 — 1차년도 TTA 인증 일정 리스크 관리</li>
+            <li>Q39 — 핵심 인력 이탈 리스크 대응 방안</li>
+            <li>Q42 — 3개 기관 의사결정 갈등 조정 메커니즘</li>
+            <li>Q43 — 어니스트AI 소규모 인력으로 MLOps+모델 개발 가능성</li>
+            <li>Q54 — 과제 실패 가능성이 높은 시나리오</li>
+            <li>Q56 — 스타트업 핀다의 정부 과제 주관 안정성</li>
+          </ul>
+        </a>
+
+        <!-- H (신규) -->
+        <a href="category-h.html" class="qna-category-card" style="--cat-color:#0288d1;">
+          <div class="cat-badge">H</div>
+          <h3>사용자 경험·접근성</h3>
+          <div class="cat-keywords">디지털 리터러시 · 온보딩 · 오프라인 채널 · 실행률 측정</div>
+          <div class="cat-count">3개 질문</div>
+          <ul class="cat-q-list">
+            <li>Q31 — 소상공인 디지털 리터러시와 온보딩 계획</li>
+            <li>Q32 — 60대 이상 대상 모바일·오프라인 채널 계획</li>
+            <li>Q33 — 컨설팅 리포트 실행률 측정 방법</li>
+          </ul>
+        </a>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 허브 질문 요약 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>핵심 허브 질문 — 연결 3개 이상</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>허브 QnA</th>
+            <th>연결 수</th>
+            <th>연결 대상</th>
+            <th>역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="category-a.html#q03" style="font-weight:700; color:#e67e22;">A/Q03</a></td>
+            <td>5개</td>
+            <td>Q01, Q02, Q13, Q23, E/Q10</td>
+            <td>9개 모델 전체 구조·성과지표의 중심</td>
+          </tr>
+          <tr>
+            <td><a href="category-b.html#q13" style="font-weight:700; color:#1565c0;">B/Q13</a></td>
+            <td>3개</td>
+            <td>A/Q03, B/Q05, G/Q26</td>
+            <td>MLOps 파이프라인의 기술 허브</td>
+          </tr>
+          <tr>
+            <td><a href="category-b.html#q12" style="font-weight:700; color:#1565c0;">B/Q12</a></td>
+            <td>3개</td>
+            <td>B/Q07, D/Q15, D/Q18</td>
+            <td>LLM·보안 아키텍처의 교차점</td>
+          </tr>
+          <tr>
+            <td><a href="category-g.html#q06" style="font-weight:700; color:#e65100;">G/Q06</a></td>
+            <td>3개</td>
+            <td>G/Q27, G/Q22, G/Q29</td>
+            <td>과제 종료 후 운영의 핵심</td>
+          </tr>
+          <tr>
+            <td><a href="category-g.html#q29" style="font-weight:700; color:#e65100;">G/Q29</a></td>
+            <td>3개</td>
+            <td>G/Q06, G/Q22, G/Q27</td>
+            <td>IP·수익 모델과 지속가능성 연결</td>
+          </tr>
+          <tr>
+            <td><a href="category-c.html#q08" style="font-weight:700; color:#00796b;">C/Q08</a></td>
+            <td>3개</td>
+            <td>C/Q14, C/Q16, B/Q05</td>
+            <td>데이터 품질 전략의 중심</td>
+          </tr>
+          <tr>
+            <td><a href="category-c.html#q16" style="font-weight:700; color:#00796b;">C/Q16</a></td>
+            <td>3개</td>
+            <td>C/Q17, C/Q08, C/Q14</td>
+            <td>POS 데이터 전략의 중심</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 AI 기반 창업·경영 컨설팅 자동화 솔루션
+</footer>
+
+</body>
+</html>

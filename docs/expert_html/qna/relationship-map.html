@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA 연관 관계도 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad: true, theme: 'default', securityLevel: 'loose', flowchart: {rankSpacing: 60, nodeSpacing: 40}});</script>
+  <style>
+    .legend-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .hub-badge {
+      display: inline-block;
+      background: #f39c12;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-right: 4px;
+    }
+    .hub-table td { vertical-align: middle; font-size: 13px; }
+    .hub-table td:first-child { font-weight: 700; }
+    .diagram-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .diagram-zoom-label { font-size: 13px; color: var(--text-secondary); }
+    .diagram-zoom-btn {
+      width: 30px; height: 30px;
+      border: 1px solid var(--border-mid);
+      background: #fff;
+      border-radius: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.15s;
+    }
+    .diagram-zoom-btn:hover { background: #f0f2f5; }
+    .diagram-zoom-reset {
+      padding: 0 10px;
+      height: 30px;
+      border: 1px solid var(--border-mid);
+      background: #fff;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background 0.15s;
+    }
+    .diagram-zoom-reset:hover { background: #f0f2f5; }
+    .diagram-zoom-slider {
+      width: 120px;
+      accent-color: var(--accent);
+    }
+    #zoom-pct { font-size: 12px; color: var(--text-secondary); min-width: 36px; }
+    .diagram-container {
+      width: 100%;
+      overflow: hidden;
+      background: #fafafa;
+      border: 1px solid var(--border-mid);
+      border-radius: 8px;
+      min-height: 400px;
+      position: relative;
+    }
+    .diagram-inner {
+      transform-origin: top center;
+      padding: 20px;
+    }
+    .tab-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 7px 14px;
+      border: 1px solid #dde4ea;
+      background: #fff;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #555;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover, .tab-btn.active { background: #2c3e50; color: #fff; border-color: #2c3e50; }
+    .diagram-panel { display: none; }
+    .diagram-panel.active { display: block; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span>
+  <a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">QnA 연관 관계도</span>
+</div>
+
+<div class="page-header">
+  <h1>QnA 연관 관계도</h1>
+  <div class="subtitle">57개 질문 간 연결 구조 시각화 — 허브 질문과 카테고리 간 연결 흐름</div>
+</div>
+
+<main>
+
+  <!-- 범례 -->
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🎨</span><h2>카테고리 색상 범례</h2></div>
+    <div class="section-body">
+      <div class="legend-row">
+        <div class="legend-item"><div class="legend-dot" style="background:#e67e22;"></div> A. 성과지표 타당성 및 평가 방법론</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#1565c0;"></div> B. 기술 아키텍처 및 구현 신뢰성</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#00796b;"></div> C. 데이터 전략 및 품질</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#c0392b;"></div> D. 법적·보안·데이터 거버넌스</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#2d8c4e;"></div> E. 사업 효과 및 차별성</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#6a1b9a;"></div> F. 예산 및 비용 효율성</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e65100;"></div> G. 운영 지속성 및 확장</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#0288d1;"></div> H. 사용자 경험·접근성</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f39c12; border-radius:50%;"></div> ★ 허브 질문 (연결 3개 이상)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 전체 관계도 -->
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🕸️</span><h2>전체 QnA 연관 관계도</h2></div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustZoom(-0.2)">−</button>
+        <input type="range" id="zoom-slider" class="diagram-zoom-slider" min="30" max="300" value="100" step="5" oninput="setZoomFromSlider(this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustZoom(0.2)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetZoom()">초기화</button>
+        <span id="zoom-pct">100%</span>
+      </div>
+
+      <div class="diagram-container" id="diagram-container">
+        <div class="diagram-inner" id="diagram-inner">
+          <div class="mermaid">
+flowchart TD
+  subgraph catA["A. 성과지표 (11개)"]
+    Q01["Q01\n상권입지 MAPE 벤치마크"]
+    Q02["Q02\n경영전략 준전문가 근거"]
+    Q03(["★Q03\n대표 지표 3개 구조"])
+    Q09["Q09\nMAPE 왜곡 보완"]
+    Q11["Q11\n실루엣 계수 0.4"]
+    Q23["Q23\nTTA 도메인 전문성"]
+    Q24["Q24\ninter-rater 처리"]
+    Q25["Q25\n파일럿 테스트 설계"]
+    Q49["Q49\n전문가 풀 구성"]
+    Q50["Q50\n만족도 측정 방법론"]
+    Q51["Q51\nCoverage 8→10%"]
+  end
+
+  subgraph catB["B. 기술 아키텍처 (8개)"]
+    Q05["Q05\n247개 업종 확장"]
+    Q07["Q07\n환각 방지 아키텍처"]
+    Q12(["★Q12\nLLM 선택·보안·비용"])
+    Q13(["★Q13\n오류 전파 관리"])
+    Q44["Q44\n지식그래프 TRL"]
+    Q45["Q45\nVector DB 임베딩 품질"]
+    Q46["Q46\n시계열 앙상블 가중치"]
+    Q57["Q57\nLLM 의존도·리스크"]
+  end
+
+  subgraph catC["C. 데이터 전략 (4개)"]
+    Q08(["★Q08\nOUB 7천만 건 품질"])
+    Q14["Q14\n현금 결제 편향"]
+    Q16(["★Q16\nPOS사 합의·리스크"])
+    Q17["Q17\nPOS사명·커버리지"]
+  end
+
+  subgraph catD["D. 법적·보안 (7개)"]
+    Q15["Q15\n개인정보보호법 적법성"]
+    Q18["Q18\n클라우드·거버넌스 분리"]
+    Q34["Q34\n알고리즘 공정성"]
+    Q35["Q35\n위험 등급 불이익 방지"]
+    Q36["Q36\nAI 추천 책임 소재"]
+    Q52["Q52\nAWS DR 계획"]
+    Q53["Q53\n오픈소스 라이선스"]
+  end
+
+  subgraph catE["E. 사업 효과 (7개)"]
+    Q04["Q04\n폐업률 인과관계"]
+    Q10["Q10\nPrecision 미고려"]
+    Q30["Q30\n민간 서비스 차별성"]
+    Q40["Q40\n소상공인365 중복 투자"]
+    Q41["Q41\n유사 R&D 차별점"]
+    Q47["Q47\n경쟁사 대비 우위"]
+    Q48["Q48\n생성형 AI 구식화"]
+  end
+
+  subgraph catF["F. 예산·비용 (4개)"]
+    Q19["Q19\n집중 투자 근거"]
+    Q20["Q20\n2차 예산 증가"]
+    Q21["Q21\nMacBook Pro 비용"]
+    Q55["Q55\n16.7억 타당성"]
+  end
+
+  subgraph catG["G. 운영 지속성 (13개)"]
+    Q06(["★Q06\n과제 종료 후 운영"])
+    Q22["Q22\n고용 지속성"]
+    Q26["Q26\n드리프트 대응"]
+    Q27["Q27\n소상공인365 연계"]
+    Q28["Q28\n해외 확장 PoC"]
+    Q29(["★Q29\nIP 귀속·수익 모델"])
+    Q37["Q37\n병렬 개발 일정"]
+    Q38["Q38\nTTA 일정 리스크"]
+    Q39["Q39\n핵심 인력 이탈"]
+    Q42["Q42\n기관 갈등 조정"]
+    Q43["Q43\n어니스트AI 역량"]
+    Q54["Q54\n과제 실패 시나리오"]
+    Q56["Q56\n핀다 주관 안정성"]
+  end
+
+  subgraph catH["H. 사용자 경험 (3개)"]
+    Q31["Q31\n디지털 리터러시"]
+    Q32["Q32\n60대 이상 채널"]
+    Q33["Q33\n리포트 실행률"]
+  end
+
+  %% A 내부 연결
+  Q01 --- Q09
+  Q01 --- Q03
+  Q01 --- Q25
+  Q02 --- Q24
+  Q02 --- Q03
+  Q03 --- Q23
+  Q09 --- Q03
+  Q11 --- Q03
+  Q23 --- Q24
+  Q23 --- Q25
+  Q49 --- Q23
+  Q49 --- Q24
+  Q49 --- Q50
+  Q50 --- Q23
+  Q50 --- Q25
+  Q51 --- Q11
+  Q51 --- Q03
+
+  %% B 내부 연결
+  Q05 --- Q13
+  Q07 --- Q12
+  Q44 --- Q07
+  Q44 --- Q12
+  Q44 --- Q45
+  Q45 --- Q07
+  Q46 --- Q13
+  Q57 --- Q12
+  Q57 --- Q07
+
+  %% C 내부 연결
+  Q08 --- Q14
+  Q08 --- Q16
+  Q16 --- Q17
+  Q14 --- Q16
+
+  %% D 내부 연결
+  Q15 --- Q18
+  Q34 --- Q35
+  Q35 --- Q36
+  Q52 --- Q53
+
+  %% E 내부 연결
+  Q04 --- Q10
+  Q40 --- Q41
+  Q40 --- Q47
+  Q47 --- Q48
+
+  %% F 내부 연결
+  Q19 --- Q20
+  Q55 --- Q19
+  Q55 --- Q20
+  Q55 --- Q21
+
+  %% G 내부 연결
+  Q06 --- Q27
+  Q06 --- Q22
+  Q06 --- Q29
+  Q22 --- Q29
+  Q27 --- Q29
+  Q37 --- Q38
+  Q37 --- Q39
+  Q38 --- Q39
+  Q39 --- Q42
+  Q39 --- Q43
+  Q42 --- Q43
+  Q56 --- Q22
+  Q56 --- Q06
+
+  %% H 내부 연결
+  Q31 --- Q32
+  Q31 --- Q33
+  Q32 --- Q33
+
+  %% 카테고리 간 연결
+  Q03 -.-> Q13
+  Q03 -.-> Q10
+  Q05 -.-> Q08
+  Q05 -.-> Q20
+  Q07 -.-> Q19
+  Q12 -.-> Q15
+  Q12 -.-> Q18
+  Q13 -.-> Q26
+  Q02 -.-> Q19
+  Q04 -.-> Q25
+  Q06 -.-> Q30
+  Q08 -.-> Q05
+  Q20 -.-> Q23
+  Q28 -.-> Q22
+  Q46 -.-> Q01
+  Q46 -.-> Q09
+  Q57 -.-> Q48
+  Q34 -.-> Q08
+  Q34 -.-> Q14
+  Q35 -.-> Q15
+  Q52 -.-> Q18
+  Q53 -.-> Q15
+  Q53 -.-> Q18
+  Q40 -.-> Q30
+  Q41 -.-> Q10
+  Q41 -.-> Q30
+  Q54 -.-> Q16
+  Q56 -.-> Q43
+  Q33 -.-> Q23
+  Q33 -.-> Q24
+
+  style catA fill:#fef3e2,stroke:#e67e22,color:#333
+  style catB fill:#e3f2fd,stroke:#1565c0,color:#333
+  style catC fill:#e0f2f1,stroke:#00796b,color:#333
+  style catD fill:#fdecea,stroke:#c0392b,color:#333
+  style catE fill:#e8f5e9,stroke:#2d8c4e,color:#333
+  style catF fill:#f3e5f5,stroke:#6a1b9a,color:#333
+  style catG fill:#fff3e0,stroke:#e65100,color:#333
+  style catH fill:#e1f5fe,stroke:#0288d1,color:#333
+
+  style Q03 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q12 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q13 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q06 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q08 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q16 fill:#f39c12,color:#fff,stroke:#d68910
+  style Q29 fill:#f39c12,color:#fff,stroke:#d68910
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 카테고리별 상세 관계도 탭 -->
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">📊</span><h2>카테고리별 연결 상세</h2></div>
+    <div class="section-body">
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="showTab('tab-hub')">허브 질문 중심</button>
+        <button class="tab-btn" onclick="showTab('tab-cross')">카테고리 간 교차 연결</button>
+        <button class="tab-btn" onclick="showTab('tab-list')">연관 관계 목록</button>
+      </div>
+
+      <!-- 허브 중심 탭 -->
+      <div id="tab-hub" class="diagram-panel active">
+        <div class="info-box note" style="margin-bottom:16px;">
+          <strong>허브 질문</strong>이란 3개 이상의 다른 질문과 연결되어 있는 핵심 질문입니다.
+          심사 과정에서 허브 질문에 대한 답변이 다른 여러 질문의 답변 기반을 형성합니다.
+        </div>
+        <table class="hub-table">
+          <thead>
+            <tr>
+              <th>허브 QnA</th>
+              <th>카테고리</th>
+              <th>연결 수</th>
+              <th>연결 대상</th>
+              <th>역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="category-a.html#q03" style="color:#e67e22;">A/Q03 ★</a></td>
+              <td><span style="background:#e67e22;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">A</span></td>
+              <td style="text-align:center;font-weight:700;">5개</td>
+              <td>Q01, Q02, Q13, Q23, E/Q10</td>
+              <td>9개 모델 전체 구조·성과지표의 중심 허브</td>
+            </tr>
+            <tr>
+              <td><a href="category-b.html#q13" style="color:#1565c0;">B/Q13 ★</a></td>
+              <td><span style="background:#1565c0;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">B</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>A/Q03, B/Q05, G/Q26</td>
+              <td>MLOps 파이프라인의 기술 허브</td>
+            </tr>
+            <tr>
+              <td><a href="category-b.html#q12" style="color:#1565c0;">B/Q12 ★</a></td>
+              <td><span style="background:#1565c0;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">B</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>B/Q07, D/Q15, D/Q18</td>
+              <td>LLM·보안 아키텍처의 교차점</td>
+            </tr>
+            <tr>
+              <td><a href="category-g.html#q06" style="color:#e65100;">G/Q06 ★</a></td>
+              <td><span style="background:#e65100;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">G</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>G/Q27, G/Q22, G/Q29</td>
+              <td>과제 종료 후 운영의 핵심 허브</td>
+            </tr>
+            <tr>
+              <td><a href="category-g.html#q29" style="color:#e65100;">G/Q29 ★</a></td>
+              <td><span style="background:#e65100;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">G</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>G/Q06, G/Q22, G/Q27</td>
+              <td>IP·수익 모델과 지속가능성 연결</td>
+            </tr>
+            <tr>
+              <td><a href="category-c.html#q08" style="color:#00796b;">C/Q08 ★</a></td>
+              <td><span style="background:#00796b;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">C</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>C/Q14, C/Q16, B/Q05</td>
+              <td>데이터 품질 전략의 중심 허브</td>
+            </tr>
+            <tr>
+              <td><a href="category-c.html#q16" style="color:#00796b;">C/Q16 ★</a></td>
+              <td><span style="background:#00796b;color:#fff;padding:2px 7px;border-radius:10px;font-size:11px;">C</span></td>
+              <td style="text-align:center;font-weight:700;">3개</td>
+              <td>C/Q17, C/Q08, C/Q14</td>
+              <td>POS 데이터 전략의 중심 허브</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 카테고리 간 교차 연결 탭 -->
+      <div id="tab-cross" class="diagram-panel">
+        <div class="info-box note" style="margin-bottom:16px;">
+          카테고리 경계를 넘는 연결은 심사 시 <strong>복합 질문</strong>이 나올 가능성을 시사합니다.
+        </div>
+        <table>
+          <thead>
+            <tr><th>출발 QnA</th><th>→</th><th>도착 QnA</th><th>연결 이유</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A/Q03</td><td>→</td><td>B/Q13</td><td>모델 허브-스포크 연계 구조와 오류 전파의 공통 주제</td></tr>
+            <tr><td>A/Q03</td><td>→</td><td>E/Q10</td><td>생존예측(모델6) 성과지표 맥락 공유</td></tr>
+            <tr><td>A/Q02</td><td>→</td><td>F/Q19</td><td>경영전략추천 79% 목표치와 투자 정당성 연결</td></tr>
+            <tr><td>B/Q05</td><td>→</td><td>C/Q08</td><td>업종 확장 시 데이터 불균형 처리</td></tr>
+            <tr><td>B/Q05</td><td>→</td><td>F/Q20</td><td>업종 확장이 2차년도 예산 증가의 주요 원인</td></tr>
+            <tr><td>B/Q07</td><td>→</td><td>F/Q19</td><td>재무진단 기술적 복잡도의 핵심 내용</td></tr>
+            <tr><td>B/Q12</td><td>→</td><td>D/Q15</td><td>RBAC·차등 프라이버시·온프레미스 공통</td></tr>
+            <tr><td>B/Q12</td><td>→</td><td>D/Q18</td><td>AWS 클라우드 보안 체계 공통</td></tr>
+            <tr><td>B/Q13</td><td>→</td><td>G/Q26</td><td>MLOps 실시간 모니터링 연속선</td></tr>
+            <tr><td>B/Q46</td><td>→</td><td>A/Q01</td><td>매출 예측 MAPE 성능을 앙상블로 달성하는 구조</td></tr>
+            <tr><td>B/Q46</td><td>→</td><td>A/Q09</td><td>시계열 앙상블이 MAPE 왜곡 보완의 구현 방법</td></tr>
+            <tr><td>B/Q57</td><td>→</td><td>E/Q48</td><td>LLM 도구화 아키텍처와 기술 변화 내구성의 연결</td></tr>
+            <tr><td>D/Q34</td><td>→</td><td>C/Q08</td><td>데이터 편향이 알고리즘 불공정의 원인</td></tr>
+            <tr><td>D/Q34</td><td>→</td><td>C/Q14</td><td>현금 결제 편향과 알고리즘 공정성의 연동</td></tr>
+            <tr><td>D/Q35</td><td>→</td><td>D/Q15</td><td>소상공인보호법 등 법적 근거 주제 공유</td></tr>
+            <tr><td>D/Q52</td><td>→</td><td>D/Q18</td><td>AWS 클라우드 보안과 DR은 동일 인프라 주제</td></tr>
+            <tr><td>D/Q53</td><td>→</td><td>D/Q15</td><td>법적·보안 거버넌스 전반 주제 공유</td></tr>
+            <tr><td>D/Q53</td><td>→</td><td>D/Q18</td><td>인프라 보안 심화 주제 공유</td></tr>
+            <tr><td>E/Q04</td><td>→</td><td>A/Q25</td><td>베타테스트 참여자 경영 행동 변화 추적</td></tr>
+            <tr><td>E/Q30</td><td>→</td><td>G/Q06</td><td>소상공인365 연계를 통한 서비스 지속</td></tr>
+            <tr><td>E/Q40</td><td>→</td><td>E/Q30</td><td>민간 vs 공공 차별성의 연장선 (중복 투자 논거)</td></tr>
+            <tr><td>E/Q41</td><td>→</td><td>E/Q10</td><td>차별성 근거인 기술 주제 공유</td></tr>
+            <tr><td>E/Q41</td><td>→</td><td>E/Q30</td><td>공공성 차별점 논거 공유</td></tr>
+            <tr><td>F/Q20</td><td>→</td><td>A/Q23</td><td>TTA 검증 비용 포함 맥락</td></tr>
+            <tr><td>G/Q28</td><td>→</td><td>G/Q22</td><td>해외 PoC가 고용 유지 기반 사업 기회</td></tr>
+            <tr><td>G/Q54</td><td>→</td><td>C/Q16</td><td>데이터 수급 리스크가 과제 실패 시나리오 일부</td></tr>
+            <tr><td>G/Q56</td><td>→</td><td>G/Q43</td><td>컨소시엄 역량이 주관기관 안정성의 근거</td></tr>
+            <tr><td>H/Q33</td><td>→</td><td>A/Q23</td><td>리포트 활용·만족도 평가 방법론과 연동</td></tr>
+            <tr><td>H/Q33</td><td>→</td><td>A/Q24</td><td>전문가 평가 프로토콜과 사용자 만족도 연계</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 연관 관계 목록 탭 -->
+      <div id="tab-list" class="diagram-panel">
+        <table>
+          <thead>
+            <tr><th>QnA</th><th>카테고리</th><th>연관 질문</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Q01</td><td>A</td><td>A/Q09, A/Q03, A/Q25</td></tr>
+            <tr><td>Q02</td><td>A</td><td>A/Q24, A/Q03, F/Q19</td></tr>
+            <tr><td>Q03 ★</td><td>A</td><td>A/Q01, A/Q02, B/Q13, A/Q23, E/Q10</td></tr>
+            <tr><td>Q04</td><td>E</td><td>E/Q10, A/Q25</td></tr>
+            <tr><td>Q05</td><td>B</td><td>C/Q08, F/Q20, B/Q13</td></tr>
+            <tr><td>Q06 ★</td><td>G</td><td>G/Q27, G/Q22, G/Q29</td></tr>
+            <tr><td>Q07</td><td>B</td><td>B/Q12, F/Q19</td></tr>
+            <tr><td>Q08 ★</td><td>C</td><td>C/Q14, C/Q16, B/Q05</td></tr>
+            <tr><td>Q09</td><td>A</td><td>A/Q01, A/Q03</td></tr>
+            <tr><td>Q10</td><td>E</td><td>E/Q04, A/Q03</td></tr>
+            <tr><td>Q11</td><td>A</td><td>A/Q03</td></tr>
+            <tr><td>Q12 ★</td><td>B</td><td>B/Q07, D/Q15, D/Q18</td></tr>
+            <tr><td>Q13 ★</td><td>B</td><td>A/Q03, B/Q05, G/Q26</td></tr>
+            <tr><td>Q14</td><td>C</td><td>C/Q08, C/Q16</td></tr>
+            <tr><td>Q15</td><td>D</td><td>D/Q18, B/Q12</td></tr>
+            <tr><td>Q16 ★</td><td>C</td><td>C/Q17, C/Q08, C/Q14</td></tr>
+            <tr><td>Q17</td><td>C</td><td>C/Q16, C/Q08</td></tr>
+            <tr><td>Q18</td><td>D</td><td>D/Q15, B/Q12</td></tr>
+            <tr><td>Q19</td><td>F</td><td>A/Q02, B/Q07, F/Q20</td></tr>
+            <tr><td>Q20</td><td>F</td><td>B/Q05, F/Q19, A/Q23</td></tr>
+            <tr><td>Q21</td><td>F</td><td>F/Q19, F/Q20</td></tr>
+            <tr><td>Q22</td><td>G</td><td>G/Q06, G/Q29</td></tr>
+            <tr><td>Q23</td><td>A</td><td>A/Q24, A/Q03, A/Q25</td></tr>
+            <tr><td>Q24</td><td>A</td><td>A/Q02, A/Q23</td></tr>
+            <tr><td>Q25</td><td>A</td><td>A/Q23, E/Q04</td></tr>
+            <tr><td>Q26</td><td>G</td><td>B/Q13, B/Q05</td></tr>
+            <tr><td>Q27</td><td>G</td><td>G/Q06, G/Q29</td></tr>
+            <tr><td>Q28</td><td>G</td><td>B/Q05, G/Q22</td></tr>
+            <tr><td>Q29 ★</td><td>G</td><td>G/Q06, G/Q22, G/Q27</td></tr>
+            <tr><td>Q30</td><td>E</td><td>E/Q04, G/Q06</td></tr>
+            <tr><td>Q31</td><td>H</td><td>H/Q32, H/Q33</td></tr>
+            <tr><td>Q32</td><td>H</td><td>H/Q31, H/Q33</td></tr>
+            <tr><td>Q33</td><td>H</td><td>H/Q31, A/Q23, A/Q24</td></tr>
+            <tr><td>Q34</td><td>D</td><td>D/Q35, C/Q08, C/Q14</td></tr>
+            <tr><td>Q35</td><td>D</td><td>D/Q15, D/Q34, D/Q36</td></tr>
+            <tr><td>Q36</td><td>D</td><td>D/Q35, D/Q34</td></tr>
+            <tr><td>Q37</td><td>G</td><td>G/Q38, G/Q39</td></tr>
+            <tr><td>Q38</td><td>G</td><td>G/Q37, G/Q39</td></tr>
+            <tr><td>Q39</td><td>G</td><td>G/Q37, G/Q42, G/Q43</td></tr>
+            <tr><td>Q40</td><td>E</td><td>E/Q30, E/Q41, E/Q47</td></tr>
+            <tr><td>Q41</td><td>E</td><td>E/Q10, E/Q30, E/Q40</td></tr>
+            <tr><td>Q42</td><td>G</td><td>G/Q43, G/Q39</td></tr>
+            <tr><td>Q43</td><td>G</td><td>G/Q42, G/Q39</td></tr>
+            <tr><td>Q44</td><td>B</td><td>B/Q07, B/Q12, B/Q45</td></tr>
+            <tr><td>Q45</td><td>B</td><td>B/Q07, B/Q44</td></tr>
+            <tr><td>Q46</td><td>B</td><td>A/Q01, A/Q09, B/Q13</td></tr>
+            <tr><td>Q47</td><td>E</td><td>E/Q30, E/Q40, E/Q48</td></tr>
+            <tr><td>Q48</td><td>E</td><td>B/Q57, E/Q47</td></tr>
+            <tr><td>Q49</td><td>A</td><td>A/Q23, A/Q24, A/Q50</td></tr>
+            <tr><td>Q50</td><td>A</td><td>A/Q23, A/Q25, A/Q49</td></tr>
+            <tr><td>Q51</td><td>A</td><td>A/Q11, A/Q03</td></tr>
+            <tr><td>Q52</td><td>D</td><td>D/Q18, D/Q53</td></tr>
+            <tr><td>Q53</td><td>D</td><td>D/Q15, D/Q18, D/Q52</td></tr>
+            <tr><td>Q54</td><td>G</td><td>G/Q38, G/Q39, C/Q16</td></tr>
+            <tr><td>Q55</td><td>F</td><td>F/Q19, F/Q20, F/Q21</td></tr>
+            <tr><td>Q56</td><td>G</td><td>G/Q22, G/Q06, G/Q43</td></tr>
+            <tr><td>Q57</td><td>B</td><td>B/Q12, B/Q07, E/Q48</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 카테고리 바로가기 -->
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">📂</span><h2>카테고리별 QnA 페이지</h2></div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap:12px;">
+        <a href="category-a.html" style="padding:14px 16px; background:#fef3e2; border-left:4px solid #e67e22; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#e67e22; font-size:12px; margin-bottom:4px;">A. 성과지표</div>
+          <div style="font-size:13px;">11개 질문 →</div>
+        </a>
+        <a href="category-b.html" style="padding:14px 16px; background:#e3f2fd; border-left:4px solid #1565c0; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#1565c0; font-size:12px; margin-bottom:4px;">B. 기술 아키텍처</div>
+          <div style="font-size:13px;">8개 질문 →</div>
+        </a>
+        <a href="category-c.html" style="padding:14px 16px; background:#e0f2f1; border-left:4px solid #00796b; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#00796b; font-size:12px; margin-bottom:4px;">C. 데이터 전략</div>
+          <div style="font-size:13px;">4개 질문 →</div>
+        </a>
+        <a href="category-d.html" style="padding:14px 16px; background:#fdecea; border-left:4px solid #c0392b; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#c0392b; font-size:12px; margin-bottom:4px;">D. 법적·보안</div>
+          <div style="font-size:13px;">7개 질문 →</div>
+        </a>
+        <a href="category-e.html" style="padding:14px 16px; background:#e8f5e9; border-left:4px solid #2d8c4e; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#2d8c4e; font-size:12px; margin-bottom:4px;">E. 사업 효과</div>
+          <div style="font-size:13px;">7개 질문 →</div>
+        </a>
+        <a href="category-f.html" style="padding:14px 16px; background:#f3e5f5; border-left:4px solid #6a1b9a; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#6a1b9a; font-size:12px; margin-bottom:4px;">F. 예산·비용</div>
+          <div style="font-size:13px;">4개 질문 →</div>
+        </a>
+        <a href="category-g.html" style="padding:14px 16px; background:#fff3e0; border-left:4px solid #e65100; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#e65100; font-size:12px; margin-bottom:4px;">G. 운영 지속성</div>
+          <div style="font-size:13px;">13개 질문 →</div>
+        </a>
+        <a href="category-h.html" style="padding:14px 16px; background:#e1f5fe; border-left:4px solid #0288d1; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#0288d1; font-size:12px; margin-bottom:4px;">H. 사용자 경험</div>
+          <div style="font-size:13px;">3개 질문 →</div>
+        </a>
+        <a href="index.html" style="padding:14px 16px; background:#f0f2f5; border-left:4px solid #2c3e50; border-radius:6px; text-decoration:none; color:#2c3e50;">
+          <div style="font-weight:700; color:#2c3e50; font-size:12px; margin-bottom:4px;">QnA 전체 목록</div>
+          <div style="font-size:13px;">인덱스로 →</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — QnA 연관 관계도
+</footer>
+
+<script>
+/* ── 줌 컨트롤 ── */
+var zoom = 1.0;
+var ZOOM_DEFAULT = 1.0;
+var ZOOM_MIN = 0.3;
+var ZOOM_MAX = 3.0;
+
+function applyZoom() {
+  var inner = document.getElementById('diagram-inner');
+  var container = document.getElementById('diagram-container');
+  var pctEl = document.getElementById('zoom-pct');
+  if (!inner) return;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var slider = document.getElementById('zoom-slider');
+  if (slider) slider.value = Math.round(zoom * 100);
+}
+
+function adjustZoom(delta) {
+  zoom = parseFloat(Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom + delta)).toFixed(2));
+  applyZoom();
+}
+
+function resetZoom() { zoom = ZOOM_DEFAULT; applyZoom(); }
+
+function setZoomFromSlider(val) {
+  zoom = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyZoom();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  function tryApplyZoom(attempts) {
+    var inner = document.getElementById('diagram-inner');
+    var svg = inner && inner.querySelector('svg');
+    if (svg) { applyZoom(); }
+    else if (attempts > 0) { setTimeout(function() { tryApplyZoom(attempts - 1); }, 200); }
+  }
+  setTimeout(function() { tryApplyZoom(15); }, 400);
+});
+
+/* ── 탭 전환 ── */
+function showTab(id) {
+  document.querySelectorAll('.diagram-panel').forEach(function(el) { el.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
+  var panel = document.getElementById(id);
+  if (panel) panel.classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

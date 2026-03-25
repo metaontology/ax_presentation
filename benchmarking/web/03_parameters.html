@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. 파라미터 최적화 보고 — 이중 목줄 시스템</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  </script>
+  <style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: #f0f2f5;
+}
+
+/* ── Navigation ── */
+nav {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .brand {
+    color: #f39c12;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 16px 14px 0;
+    margin-right: 8px;
+    border-right: 1px solid #4a6174;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
+nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 14px 14px;
+    font-size: 13px;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+nav a.active { color: #f39c12; font-weight: 600; }
+
+/* ── Main Layout ── */
+.page-header {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    color: #fff;
+    padding: 36px 40px 28px;
+    border-bottom: 3px solid #f39c12;
+}
+.page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.page-header .subtitle { color: #95a5a6; font-size: 13px; }
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Section Cards ── */
+.section-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.section-card .section-header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-card .section-header .section-icon {
+    font-size: 20px;
+    width: 34px;
+    text-align: center;
+}
+.section-card .section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+.section-card .section-body {
+    padding: 24px 28px;
+}
+
+/* ── Original Content ── */
+.original-content h1 { font-size: 22px; margin: 0 0 16px; color: #1a252f; border-bottom: 2px solid #f39c12; padding-bottom: 8px; }
+.original-content h2 { font-size: 18px; margin: 24px 0 10px; color: #2c3e50; }
+.original-content h3 { font-size: 15px; margin: 16px 0 8px; color: #34495e; }
+.original-content p { margin: 0 0 12px; }
+.original-content ul, .original-content ol { margin: 0 0 12px 22px; }
+.original-content li { margin-bottom: 4px; }
+.original-content table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+.original-content th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; font-weight: 600; }
+.original-content td { padding: 8px 14px; border-bottom: 1px solid #ecf0f1; }
+.original-content tr:nth-child(even) td { background: #f8f9fa; }
+.original-content blockquote { border-left: 4px solid #f39c12; padding: 10px 16px; background: #fefcf3; margin: 12px 0; color: #5d6d7e; font-style: italic; }
+.original-content code { background: #ecf0f1; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+.original-content hr { border: none; border-top: 1px solid #ecf0f1; margin: 20px 0; }
+
+/* ── Charts Grid ── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 24px;
+}
+.chart-card {
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.chart-card .chart-title {
+    background: #f8f9fa;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5d6d7e;
+    border-bottom: 1px solid #e8ecef;
+}
+.chart-card .chart-container {
+    padding: 8px;
+    min-height: 320px;
+}
+
+/* ── Mermaid ── */
+.mermaid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+}
+.mermaid-card {
+    background: #fafbfc;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.mermaid-card .mermaid-title {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mermaid-card .mermaid-body {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+/* ── Beginner Guide ── */
+.glossary-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+.glossary-table th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; }
+.glossary-table td { padding: 9px 14px; border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+.glossary-table tr:nth-child(even) td { background: #f8f9fa; }
+.glossary-table .term { font-weight: 700; color: #2980b9; white-space: nowrap; }
+
+.beginner-section h3 { font-size: 15px; font-weight: 700; color: #2c3e50; margin: 20px 0 10px; padding-left: 10px; border-left: 3px solid #f39c12; }
+.beginner-section h3:first-child { margin-top: 0; }
+.beginner-section p { margin-bottom: 10px; color: #34495e; }
+.beginner-section ul { margin: 0 0 12px 20px; }
+.beginner-section li { margin-bottom: 5px; color: #34495e; }
+
+.key-points-list { list-style: none; margin: 0; padding: 0; }
+.key-points-list li {
+    padding: 10px 14px 10px 42px;
+    position: relative;
+    border-bottom: 1px solid #ecf0f1;
+    color: #2c3e50;
+}
+.key-points-list li:last-child { border-bottom: none; }
+.key-points-list li::before {
+    content: counter(kp);
+    counter-increment: kp;
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    background: #f39c12;
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+}
+ol.key-points-list { counter-reset: kp; }
+
+/* ── Footer ── */
+footer {
+    background: #1a252f;
+    color: #7f8c8d;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+footer strong { color: #f39c12; }
+footer .pdf-hint { margin-top: 6px; font-size: 12px; }
+
+/* ── Print ── */
+@media print {
+    nav, footer .pdf-hint { display: none; }
+    body { background: #fff; font-size: 13px; }
+    .section-card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .chart-container { min-height: 280px; }
+    main { padding: 16px; }
+}
+
+@media (max-width: 600px) {
+    .charts-grid, .mermaid-grid { grid-template-columns: 1fr; }
+    main { padding: 16px 12px; }
+    .page-header { padding: 20px 16px; }
+    nav { padding: 0 12px; }
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">이중 목줄 시스템</span>
+  <a href="index.html">개요</a>
+  <a href="01_concept.html">01. 개념</a>
+  <a href="02_zone_tactics.html">02. 구역 전술</a>
+  <a href="03_parameters.html" class="active">03. 파라미터</a>
+  <a href="04_execution.html">04. 실행 지침</a>
+</nav>
+
+<div class="page-header">
+  <h1>03. 파라미터 최적화 보고</h1>
+  <div class="subtitle">TIA 전용 가변형 알고리즘 트레이딩 전략 문서</div>
+</div>
+
+<main>
+
+  <!-- 원본 전략 문서 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <h2>원본 전략 문서</h2>
+    </div>
+    <div class="section-body original-content">
+      <h1>03. 설계사의 수치 최적화 보고 (TIA 전용)</h1>
+      <p>사령관님의 아이디어를 수치화하여 복사기에 그대로 입력할 수 있게 정리했습니다.</p>
+      <hr />
+      <h2>3-Tier 럴커 배치표</h2>
+      <table>
+      <thead>
+      <tr>
+      <th>매복 위치</th>
+      <th>럴커 종류</th>
+      <th>콜백(목줄)</th>
+      <th>전술적 목표</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>본절 위 (<code>&gt; P_entry</code>)</td>
+      <td><strong>가속 럴커</strong></td>
+      <td>0.5%</td>
+      <td>추세 이탈 방지 및 물량 극대화</td>
+      </tr>
+      <tr>
+      <td>본절 근처 (<code>≈ P_entry</code>)</td>
+      <td><strong>유지 럴커</strong></td>
+      <td>0.8%</td>
+      <td>평단 유지 및 안정적 추가 급지</td>
+      </tr>
+      <tr>
+      <td>본절 아래 (<code>&lt; P_entry</code>)</td>
+      <td><strong>심해 럴커</strong></td>
+      <td>1.2%</td>
+      <td>공포의 투매 흡수 및 평단가 혁명</td>
+      </tr>
+      </tbody>
+      </table>
+      <hr />
+      <h2>이 전법이 완벽한 이유: "평단가 관리의 마법"</h2>
+      <p>사령관님이 지적하신 <strong>"1.2% 이후에 비싸게 체결되기보다 평단가를 낮춰야 한다"</strong> 는 점이 핵심입니다.</p>
+      <ul>
+      <li><strong>본절 위</strong>: 평단이 조금 올라가더라도 수익금의 절대 액수를 키우는 데 집중
+        → 복사기 속도 UP</li>
+      <li><strong>본절 아래</strong>: 무조건 평단가를 낮추는 것에 집중하여,
+        반등 시 본절 탈출 및 수익 전환이 빛의 속도로 이뤄지게 함
+        → 복사기 내구성 UP</li>
+      </ul>
+      <hr />
+      <h2>파라미터 도출 배경</h2>
+      <table>
+      <thead>
+      <tr>
+      <th>럴커</th>
+      <th>콜백 근거</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>가속 럴커 (0.5%)</td>
+      <td>본절 위 구간의 눌림목은 얕고 반등이 빠름 → 짧은 목줄로 슬리피지 방지</td>
+      </tr>
+      <tr>
+      <td>유지 럴커 (0.8%)</td>
+      <td>본절 근방의 등락은 중립 구간 → 중간 콜백으로 평단 중립 유지</td>
+      </tr>
+      <tr>
+      <td>심해 럴커 (1.2%)</td>
+      <td>Deep Shake-out 구간 → 충분한 하락 확인 후 V자 반등 포착</td>
+      </tr>
+      </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 시각화 자료 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>시각화 자료 — Plotly 차트</h2>
+    </div>
+    <div class="section-body">
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">3-Tier 럴커 가격축 배치</div>
+          <div class="chart-container" id="chart-lurker-placement"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">럴커 속도 vs 내구성 사분면</div>
+          <div class="chart-container" id="chart-speed-durability-quadrant"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>시각화 자료 — Mermaid 다이어그램</h2>
+    </div>
+    <div class="section-body">
+      <div class="mermaid-grid">
+        <div class="mermaid-card">
+          <div class="mermaid-title">3-Tier 럴커 배치 계층 구조 (TIA 전용)</div>
+          <div class="mermaid-body"><pre class="mermaid">flowchart TD
+  START([🎯 TIA 포지션 진입 기준점 - P_entry 평단가]) --> TIER1
+  START --> TIER2
+  START --> TIER3
+
+  TIER1[📍 구역: 본절 위 - 가격이 평단가보다 높은 구간]
+  TIER1 --> A1[🔵 가속 럴커]
+  A1 --> A2[콜백률: 0.5% - 짧은 목줄]
+  A1 --> A3[배치 조건: 가격이 P_entry 위에서 눌림목 발생 시]
+  A1 --> A4[전술 목표: 추세 이탈 방지 및 물량 극대화]
+  A1 --> A5[근거: 얕은 눌림목 + 빠른 반등 구간 - 슬리피지 방지]
+  A4 --> A6[💡 효과: 복사기 속도 UP - 수익 절대금액 증가]
+
+  TIER2[📍 구역: 본절 근처 - 가격이 평단가와 비슷한 구간]
+  TIER2 --> B1[🟡 유지 럴커]
+  B1 --> B2[콜백률: 0.8% - 중간 목줄]
+  B1 --> B3[배치 조건: 가격이 P_entry 근방에서 등락 반복 시]
+  B1 --> B4[전술 목표: 평단 유지 및 안정적 추가 매수]
+  B1 --> B5[근거: 중립 등락 구간 - 평단 중립 유지 최적]
+  B4 --> B6[💡 효과: 평단가 안정적 중립 유지]
+
+  TIER3[📍 구역: 본절 아래 - 가격이 평단가보다 낮은 구간]
+  TIER3 --> C1[🔴 심해 럴커]
+  C1 --> C2[콜백률: 1.2% - 긴 목줄]
+  C1 --> C3[배치 조건: 가격이 P_entry 아래 Deep Shake-out 발생 시]
+  C1 --> C4[전술 목표: 공포 투매 흡수 및 평단가 혁명적 인하]
+  C1 --> C5[근거: 충분한 하락 확인 후 V자 반등 포착]
+  C4 --> C6[💡 효과: 복사기 내구성 UP - 반등 시 손익분기 탈출 가속]
+
+  A6 --> RESULT([🏆 최종 목표: 평단가 최적화 + 수익 극대화])
+  B6 --> RESULT
+  C6 --> RESULT</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 입문자 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎓</span>
+      <h2>입문자 해설</h2>
+    </div>
+    <div class="section-body beginner-section">
+      <h3>용어 사전</h3>
+      <table class="glossary-table">
+        <thead><tr><th>용어</th><th>정의</th></tr></thead>
+        <tbody>
+          <tr><td class="term">평단가 (평균 단가)</td><td>내가 코인을 여러 번 나눠 샀을 때 평균적으로 얼마에 산 셈인지 계산한 가격. 예: $0.35에 100개, $0.33에 100개 샀다면 평단가 = ($0.35×100 + $0.33×100) ÷ 200 = $0.34</td></tr>
+          <tr><td class="term">콜백률 (Callback Rate, 목줄)</td><td>자동 매수 봇이 '가격이 저점에서 얼마나 반등했을 때 매수 주문을 실행할지' 정하는 비율. 예: 콜백 0.5%라면 TIA가 $0.3490에서 $0.3473까지 떨어진 뒤 $0.3473에서 0.5% 반등한 $0.3490 부근에서 매수. 너무 짧으면 가짜 반등에 속고, 너무 길면 진짜 반등을 놓침.</td></tr>
+          <tr><td class="term">럴커 (Lurker, 매복 봇)</td><td>특정 가격 구간에서 조용히 대기하다가 조건이 맞으면 자동으로 매수를 실행하는 트레이딩 봇의 별명. 마치 풀숲에 숨어있다가 먹잇감이 오면 낚아채는 포식자처럼 행동한다고 해서 럴커라고 부름.</td></tr>
+          <tr><td class="term">본절 (손익분기점, Break-Even)</td><td>내가 코인을 산 평균 가격. 이 가격 이상에서 팔면 이익, 이 가격 이하에서 팔면 손실. 예: 평단가가 $0.3490이라면 $0.3490이 본절. '본절 위'는 $0.3490보다 비싼 구간, '본절 아래'는 $0.3490보다 싼 구간.</td></tr>
+          <tr><td class="term">Deep Shake-out (딥 쉐이크아웃)</td><td>시장에서 약한 투자자들을 공포로 내몰아 강제로 코인을 팔게 만드는 급격한 하락 구간. 예: TIA가 $0.3490에서 갑자기 $0.31~0.32대까지 급락하는 상황. 이때 패닉셀(공포 매도)이 쏟아지며 저가 매수 기회가 생김.</td></tr>
+        </tbody>
+      </table>
+      <h3>직관적 비유 설명</h3>
+      <p>🎣 <strong>낚시꾼의 세 가지 낚시터 전략</strong>으로 이해해보세요.</p><p>숙련된 낚시꾼이 강의 <strong>상류(본절 위)</strong>, <strong>중류(본절 근처)</strong>, <strong>심해(본절 아래)</strong> 세 곳에 동시에 낚싯대를 드리워두는 상황을 상상해보세요. 상류 낚시터에서는 물살이 빠르고 물고기가 금방 움직이니 낚싯줄을 짧게(0.5%) 팽팽하게 유지합니다. 중류 낚시터는 물살이 보통이니 중간 길이(0.8%)로 여유 있게 기다립니다. 심해 낚시터에서는 대어가 나타나려면 깊이 들어갔다 나와야 하므로 줄을 길게(1.2%) 풀어두고 인내심 있게 기다립니다.</p><p>🛡️ <strong>방어와 공격을 동시에 하는 전략</strong>입니다. 가격이 내 평단가보다 <strong>올라가면</strong> '가속 럴커'가 활동하여 수익을 더 키웁니다(공격). 가격이 내 평단가보다 <strong>내려가면</strong> '심해 럴커'가 더 싼 가격에 자동 매수하여 평단가를 낮춥니다(방어). 이렇게 하면 나중에 가격이 조금만 반등해도 훨씬 빨리 본절(손익분기점)을 탈출하고 수익 구간에 진입할 수 있습니다.</p><p>📦 <strong>복사기 비유</strong>: 이 전략에서 '복사기'란 수익을 자동으로 반복 생성하는 봇 시스템을 뜻합니다. '복사기 속도 UP'은 수익이 나는 속도가 빨라진다는 뜻이고, '복사기 내구성 UP'은 가격이 많이 떨어져도 봇이 버티면서 결국 수익으로 전환할 수 있는 생존력이 높아진다는 의미입니다.</p>
+      <h3>실전 수치 예시</h3>
+      <p>📊 <strong>실전 예시: TIA 평단가 $0.3490 기준</strong></p><table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse; width:100%;'><thead><tr style='background:#f0f0f0;'><th>럴커 종류</th><th>활동 구역 (가격대)</th><th>콜백률</th><th>실제 매수 발동 예시</th><th>효과</th></tr></thead><tbody><tr><td>🔵 가속 럴커</td><td>$0.3490 위<br>(예: $0.36~$0.38)</td><td>0.5%</td><td>$0.3700까지 상승 후 $0.3682로 0.5% 하락 시 → $0.3682에 자동 매수</td><td>수익 구간에서 물량 추가 → 수익 절대금액 증가</td></tr><tr><td>🟡 유지 럴커</td><td>$0.3490 근처<br>(예: $0.34~$0.36)</td><td>0.8%</td><td>$0.3490 근방에서 $0.3462까지 하락 후 0.8% 반등 시 → $0.3490 부근에서 자동 매수</td><td>평단가를 $0.3490 수준으로 유지</td></tr><tr><td>🔴 심해 럴커</td><td>$0.3490 아래<br>(예: $0.30~$0.33)</td><td>1.2%</td><td>$0.3200까지 급락 후 $0.3238로 1.2% 반등 시 → $0.3238에 자동 매수</td><td>평단가가 $0.3490 → $0.336X 수준으로 대폭 하락</td></tr></tbody></table><br><p>💡 <strong>심해 럴커 효과 계산 예시</strong></p><ul><li>기존: 100개를 평단가 $0.3490에 보유 중 (총 투자금 $34.90)</li><li>심해 럴커가 $0.3238에 100개 추가 매수 (추가 투자금 $32.38)</li><li><strong>새 평단가</strong> = ($34.90 + $32.38) ÷ 200개 = <strong>$0.3364</strong></li><li>기존에는 $0.3490까지 올라야 본절이었지만, 이제는 <strong>$0.3364만 되어도 본절!</strong></li><li>즉, 반등 시 본절 탈출에 필요한 가격 상승폭이 <strong>$0.0126 (약 3.6%) 감소</strong></li></ul>
+      <h3>핵심 포인트</h3>
+      <ol class="key-points-list">
+        <li>🎯 핵심 철학: 본절(평단가) 위에서는 수익 극대화, 본절 아래에서는 평단가 인하에 집중 — 구역마다 다른 목표를 가진다</li>
+        <li>📏 콜백률은 구역에 따라 차별화: 본절 위(0.5% 짧게) → 본절 근처(0.8% 중간) → 본절 아래(1.2% 길게), 하락 폭이 깊을수록 긴 목줄로 가짜 반등 필터링</li>
+        <li>🛡️ 심해 럴커의 핵심 가치: 공포 매도(패닉셀) 구간에서 싸게 매수하여 평단가를 혁명적으로 낮추면, 이후 작은 반등만으로도 손익분기점 탈출이 가능해진다</li>
+        <li>🤖 자동화의 힘: 사람이 공포 심리에 흔들릴 때도 봇(럴커)은 사전에 설계된 전략대로 냉정하게 실행 — 감정 배제가 이 전략의 최대 강점</li>
+      </ol>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>이중 목줄(Dual-Leash) 시스템</strong> — TIA 전용 가변형 알고리즘 자동매수 전략
+  <div class="pdf-hint">PDF 저장: 브라우저 메뉴 → 인쇄 (Ctrl+P) → "PDF로 저장" 선택</div>
+</footer>
+
+<script>
+(function() {
+    var entry = 0.3490;  // 가상 평단가
+
+    var data = [
+        // 배경 구역
+        {
+            type: 'scatter', mode: 'none', name: '가속 구역',
+            x: [0], y: [0.3550],
+            showlegend: false
+        },
+        // 가격 구역 색상 배경
+        {
+            type: 'scatter', mode: 'lines', name: '가격 구역 경계',
+            x: [-0.3, -0.3, 0.3, 0.3, -0.3],
+            y: [0.3400, 0.3700, 0.3700, 0.3400, 0.3400],
+            fill: 'none', line: { width: 0 }, showlegend: false
+        },
+        // 럴커 포인트
+        {
+            type: 'scatter', mode: 'markers+text', name: '가속 럴커 (0.5%)',
+            x: [0], y: [0.3580],
+            marker: { color: '#27ae60', size: 22, symbol: 'diamond', line: { color: '#1e8449', width: 2 } },
+            text: ['가속 럴커\n0.5%'], textposition: 'middle right',
+            hovertemplate: '<b>가속 럴커</b><br>위치: > $0.3550<br>콜백: 0.5%<br>목표: 추세 추종<extra></extra>'
+        },
+        {
+            type: 'scatter', mode: 'markers+text', name: '유지 럴커 (0.8%)',
+            x: [0], y: [entry],
+            marker: { color: '#d68910', size: 22, symbol: 'diamond', line: { color: '#9a7d0a', width: 2 } },
+            text: ['유지 럴커\n0.8%'], textposition: 'middle right',
+            hovertemplate: '<b>유지 럴커</b><br>위치: ≈ 본절 $' + entry.toFixed(4) + '<br>콜백: 0.8%<br>목표: 평단 유지<extra></extra>'
+        },
+        {
+            type: 'scatter', mode: 'markers+text', name: '심해 럴커 (1.2%)',
+            x: [0], y: [0.3410],
+            marker: { color: '#c0392b', size: 22, symbol: 'diamond', line: { color: '#922b21', width: 2 } },
+            text: ['심해 럴커\n1.2%'], textposition: 'middle right',
+            hovertemplate: '<b>심해 럴커</b><br>위치: < $0.3425<br>콜백: 1.2%<br>목표: 평단 혁명<extra></extra>'
+        },
+        // 본절 라인
+        {
+            type: 'scatter', mode: 'lines', name: '본절 (평단가)',
+            x: [-0.25, 0.25], y: [entry, entry],
+            line: { color: '#f39c12', width: 2.5, dash: 'dash' },
+            hovertemplate: '본절: $' + entry.toFixed(4) + '<extra></extra>'
+        },
+        // 경계선들
+        {
+            type: 'scatter', mode: 'lines', name: '$0.3550 경계',
+            x: [-0.2, 0.2], y: [0.3550, 0.3550],
+            line: { color: '#27ae60', width: 1.5, dash: 'dot' }, showlegend: false,
+            hovertemplate: '상방 경계: $0.3550<extra></extra>'
+        },
+        {
+            type: 'scatter', mode: 'lines', name: '$0.3425 경계',
+            x: [-0.2, 0.2], y: [0.3425, 0.3425],
+            line: { color: '#c0392b', width: 1.5, dash: 'dot' }, showlegend: false,
+            hovertemplate: '하방 경계: $0.3425<extra></extra>'
+        }
+    ];
+    var layout = {
+        title: { text: '3-Tier 럴커 가격축 배치도 (가상 평단 $' + entry.toFixed(4) + ')', font: { size: 15, color: '#2c3e50' } },
+        xaxis: { visible: false, range: [-0.5, 0.8] },
+        yaxis: { title: '가격 ($)', tickformat: '$.4f', range: [0.3380, 0.3640] },
+        plot_bgcolor: '#f8f9fa', paper_bgcolor: '#fff',
+        legend: { x: 0.01, y: 0.99 },
+        margin: { l: 80, r: 40, t: 60, b: 50 },
+        shapes: [
+            {
+                type: 'rect', x0: -0.5, x1: 0.8, y0: 0.3550, y1: 0.3640,
+                fillcolor: 'rgba(46,204,113,0.1)', line: { width: 0 }, layer: 'below'
+            },
+            {
+                type: 'rect', x0: -0.5, x1: 0.8, y0: 0.3425, y1: 0.3550,
+                fillcolor: 'rgba(241,196,15,0.08)', line: { width: 0 }, layer: 'below'
+            },
+            {
+                type: 'rect', x0: -0.5, x1: 0.8, y0: 0.3380, y1: 0.3425,
+                fillcolor: 'rgba(231,76,60,0.1)', line: { width: 0 }, layer: 'below'
+            }
+        ],
+        annotations: [
+            { x: -0.42, y: 0.3595, text: '가속 구역', showarrow: false, font: { color: '#27ae60', size: 11 }, xanchor: 'left' },
+            { x: -0.42, y: 0.3488, text: '중립 구역', showarrow: false, font: { color: '#d68910', size: 11 }, xanchor: 'left' },
+            { x: -0.42, y: 0.3400, text: '심해 구역', showarrow: false, font: { color: '#c0392b', size: 11 }, xanchor: 'left' }
+        ]
+    };
+    Plotly.newPlot('chart-lurker-placement', data, layout, {responsive: true, displayModeBar: false});
+})();
+
+(function() {
+    var data = [
+        {
+            type: 'scatter', mode: 'markers+text',
+            x: [4.5, 3.0, 1.5],
+            y: [1.5, 3.0, 4.5],
+            text: ['가속 럴커<br>(0.5%)', '유지 럴커<br>(0.8%)', '심해 럴커<br>(1.2%)'],
+            textposition: ['top center', 'top center', 'top center'],
+            marker: {
+                color: ['#27ae60', '#d68910', '#c0392b'],
+                size: [30, 25, 30],
+                symbol: 'diamond',
+                line: { color: ['#1e8449', '#9a7d0a', '#922b21'], width: 2 }
+            },
+            hovertemplate: '<b>%{text}</b><br>속도: %{x}/5<br>내구성: %{y}/5<extra></extra>'
+        }
+    ];
+    var layout = {
+        title: { text: '럴커 속도 vs 내구성 포지셔닝', font: { size: 15, color: '#2c3e50' } },
+        xaxis: { title: '체결 속도 (슬리피지 방지)', range: [0, 6], tickvals: [1,2,3,4,5], showgrid: true },
+        yaxis: { title: '내구성 (평단 인하력)', range: [0, 6], tickvals: [1,2,3,4,5], showgrid: true },
+        plot_bgcolor: '#f8f9fa', paper_bgcolor: '#fff',
+        margin: { l: 80, r: 40, t: 60, b: 70 },
+        shapes: [
+            {
+                type: 'line', x0: 3, x1: 3, y0: 0, y1: 6,
+                line: { color: '#bdc3c7', width: 1.5, dash: 'dash' }
+            },
+            {
+                type: 'line', x0: 0, x1: 6, y0: 3, y1: 3,
+                line: { color: '#bdc3c7', width: 1.5, dash: 'dash' }
+            }
+        ],
+        annotations: [
+            { x: 4.5, y: 0.4, text: '고속/저내구', showarrow: false, font: { color: '#95a5a6', size: 11 } },
+            { x: 1.5, y: 5.5, text: '저속/고내구', showarrow: false, font: { color: '#95a5a6', size: 11 } }
+        ]
+    };
+    Plotly.newPlot('chart-speed-durability-quadrant', data, layout, {responsive: true, displayModeBar: false});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델2: 수요 예측 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn active">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델2 — 수요 예측</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델2: 수요 예측
+    <span class="badge startup">창업</span>
+  </h1>
+  <p class="subtitle">Demand Forecasting Model | 담당: 어니스트에이아이 | 목표 성능: MAPE 30% 이하 (1차) → 20% 이하 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>특정 음식업 사업장의 <strong>시간대별·요일별 매출(수요)을 1일~2주 단위로 예측</strong>하여 인력 배치, 영업시간, 재고 운영 등 운영 최적화를 지원하는 시계열 예측 모델이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 소상공인은 영업일별 수요 변동에 적절히 대응하지 못해 과잉 재고 또는 품절, 불필요한 인건비 지출이 발생한다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 과거 거래 데이터의 패턴(주기성·계절성·추세)을 분해·학습하여 단기 미래 수요를 정량적으로 예측한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 시계열 데이터 전처리</h3>
+      <p>실제 매출 데이터에는 결측치·이상치·불규칙 집계 등이 존재한다. 아래 처리를 통해 모델 학습에 적합한 형태로 변환한다.</p>
+      <table>
+        <thead>
+          <tr><th>처리 기법</th><th>목적</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Missing Imputation</td><td>영업 중단일 등 결측 구간 보간</td></tr>
+          <tr><td>Temporal Disaggregation</td><td>일별 매출을 시간대별 매출로 세분화</td></tr>
+          <tr><td>Temporal Interpolation</td><td>불규칙 시간 간격 → 균일 간격 변환</td></tr>
+          <tr><td>차분(Differencing)</td><td>추세 제거로 <strong>정상성(Stationarity)</strong> 확보</td></tr>
+          <tr><td>계절성 분해</td><td>STL 또는 X-13 분해로 계절 성분 분리</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box info" style="margin-top:12px;">
+        <strong>정상성(Stationarity)이란</strong>: 시계열의 평균·분산이 시간에 따라 변하지 않는 성질. ARIMA 계열 모델의 기본 가정이며, 비정상 시계열은 차분(d회 차감)을 통해 정상화한다. 제어공학에서 안정(Stable) 시스템 조건과 유사한 개념이다.
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 1차년도 예측 모델: 통계 + GBDT 앙상블</h3>
+
+      <h4 style="margin-top:14px;">알고리즘 1 — ARIMA / VAR (통계 기반)</h4>
+      <pre class="formula-box">ARIMA(p, d, q):
+  p = 자기회귀(AR) 차수 — 이전 p 시점의 값이 현재에 영향
+  d = 차분 차수 — 정상성 확보를 위한 차분 횟수
+  q = 이동평균(MA) 차수 — 이전 q 시점의 오차가 현재에 영향</pre>
+      <p>VAR (Vector AutoRegression): 여러 시계열(예: 매출 + 주문 건수)을 동시에 모델링하여 변수 간 상호 영향 반영</p>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: ARIMA는 디지털 신호처리의 IIR 필터와 구조적으로 동일하다. AR 항은 피드백(Feedback) 경로, MA 항은 피드포워드(Feedforward) 경로에 해당한다.
+      </div>
+
+      <h4 style="margin-top:16px;">알고리즘 2 — Gradient Boosted Decision Tree (XGBoost, LightGBM)</h4>
+      <p>시계열을 특성 행렬로 변환 후 회귀 모델로 학습. 생성되는 시계열 특성:</p>
+      <ul>
+        <li>Lag 특성: 1일 전, 7일 전, 14일 전 매출 값</li>
+        <li>요일 더미 변수 (월~일)</li>
+        <li>계절성 변수 (월, 분기)</li>
+        <li>공휴일 플래그</li>
+        <li>Rolling 통계: 이동평균, 이동표준편차</li>
+      </ul>
+      <div class="info-box info">
+        <strong>GBDT의 강점</strong>: 비선형 패턴 포착 + Feature Importance로 어떤 요인이 수요에 가장 큰 영향을 주는지 해석 가능
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 2차년도 고도화: 딥러닝 기반 시계열 모델</h3>
+      <table>
+        <thead>
+          <tr><th>모델</th><th>특징</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Temporal Fusion Transformer (TFT)</strong></td>
+            <td>과거 시계열 + 미래 외생 변수(공휴일, 이벤트) + 정적 변수 동시 처리. Attention 메커니즘으로 중요 과거 시점 해석 가능</td>
+          </tr>
+          <tr>
+            <td><strong>N-HiTS</strong></td>
+            <td>다중 해상도(Multi-resolution)로 장기 추세와 단기 패턴 계층적 분리 예측. 메모리 효율이 좋아 빠른 추론 가능</td>
+          </tr>
+          <tr>
+            <td><strong>PatchTST</strong></td>
+            <td>시계열을 패치(patch) 단위로 분할하여 Transformer에 입력. 긴 시퀀스를 효율적으로 처리, 4주(최대 28일) 예측 가능</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m2pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m2pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m2pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m2pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m2pipe')" title="기본값으로">초기화</button>
+        <span id="m2pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m2pipe-container">
+        <div class="diagram-inner" id="diagram-m2pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["🗄️ 매출 시계열\n(일별·시간대별\n거래 금액·건수)"]
+    B["전처리\n(결측 보간\n차분·STL 분해\n정상성 확보)"]
+    C["ARIMA / VAR\n(통계 기반\n시계열 예측)"]
+    D["GBDT\n(XGBoost/LightGBM\nLag·요일·계절\n특성 회귀)"]
+    E["앙상블\n(통계+ML\n가중 결합)"]
+    F["예측값\n(1일~2주\n시간대별 수요\n+ 신뢰구간)"]
+    G["📋 운영 전략\n(인력 배치\n영업시간 조정\n재고 발주 타이밍)"]
+
+    A --> B
+    B --> C
+    B --> D
+    C --> E
+    D --> E
+    E --> F
+    F --> G
+
+    style A fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style B fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style C fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style D fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style E fill:#a5d6a7,stroke:#1b5e20,color:#1b5e20
+    style F fill:#81c784,stroke:#1b5e20,color:#1b5e20
+    style G fill:#2d8c4e,stroke:#1b5e20,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 핵심 수식 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📐</span>
+      <h2>5. 핵심 수식 — ARIMA(p, d, q)</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>ARIMA 모델의 일반식</strong></p>
+      <div class="math-block">
+        $$\phi(B)(1-B)^d X_t = \theta(B)\varepsilon_t$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>기호</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$B$</td><td>후방 이동 연산자 (Backshift Operator): $B X_t = X_{t-1}$</td></tr>
+          <tr><td>$\phi(B)$</td><td>자기회귀(AR) 다항식: $1 - \phi_1 B - \phi_2 B^2 - \cdots - \phi_p B^p$</td></tr>
+          <tr><td>$(1-B)^d$</td><td>$d$차 차분 연산자 — 비정상 시계열을 정상화</td></tr>
+          <tr><td>$\theta(B)$</td><td>이동평균(MA) 다항식: $1 + \theta_1 B + \theta_2 B^2 + \cdots + \theta_q B^q$</td></tr>
+          <tr><td>$X_t$</td><td>시점 $t$의 매출(수요) 관측값</td></tr>
+          <tr><td>$\varepsilon_t$</td><td>백색 잡음(White Noise) — 평균 0, 일정 분산</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box success" style="margin-top:16px;">
+        <strong>파라미터 결정 방법</strong>: ACF(자기상관함수)·PACF(편자기상관함수) 그래프 분석 또는 AIC/BIC 기준 자동 탐색(Auto-ARIMA). 정상성 확보 여부는 ADF(Augmented Dickey-Fuller) 단위근 검정으로 확인.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션6: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>6. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>매출 시계열</td><td>시간대별·일별 거래 금액, 건수</td></tr>
+          <tr><td>요일·공휴일 정보</td><td>주중/주말/공휴일 플래그</td></tr>
+          <tr><td>상권 특성 정보</td><td>모델1 상권 분석 결과 연계</td></tr>
+          <tr><td>(2차년도) 거시 지표</td><td>금리, 부동산, 여신 등 경제 변수</td></tr>
+          <tr><td>(2차년도) 지역 이벤트</td><td>축제, 대형 시설 개폐점 정보</td></tr>
+          <tr><td>(2차년도) 경쟁 점포 변화</td><td>인근 신규 개폐점 이력</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>수요 예측값</td><td>1일 ~ 2주(1차년도) / 최대 4주(2차년도) 일별·시간대별 수요 예측값 및 신뢰구간</td></tr>
+          <tr><td>인력 배치 권고</td><td>예측 수요 기반 최적 인력 배치 시간대</td></tr>
+          <tr><td>영업시간 조정 권고</td><td>저수요 시간대 영업 단축 또는 피크 타임 연장 권고</td></tr>
+          <tr><td>재고 발주 타이밍</td><td>예측 매출 기반 식재료 발주 최적 시점 제안</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션7: 성능 지표 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📏</span>
+      <h2>7. 성능 지표 해설 — MAPE</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>MAPE (Mean Absolute Percentage Error, 평균 절대 백분율 오차)</strong></p>
+      <div class="math-block">
+        $$MAPE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>기호</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$n$</td><td>평가 표본 수</td></tr>
+          <tr><td>$y_i$</td><td>$i$번째 시점의 실제 매출</td></tr>
+          <tr><td>$\hat{y}_i$</td><td>$i$번째 시점의 모델 예측값</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>검증 방식 — Rolling-Origin Backtest</strong>: 특정 시점을 기준으로 이전 데이터를 학습, 이후를 예측하며 시점을 앞으로 롤링하여 시간적 누수(Data Leakage) 없이 검증. 매출 규모가 다른 사업장들을 상대적 오차율로 동일 기준 비교 가능.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션8: 시각화 및 성능 목표 비교 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>8. 시계열 분해 개념 및 1·2차년도 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">시계열 분해 개념 — 원본 / 추세 / 계절성 / 잔차 (가상 데이터)</div>
+        <div class="chart-container" style="max-width:640px; height:280px;">
+          <canvas id="m2-decomp-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box note" style="margin-top:12px;">
+        <strong>시계열 분해(STL)</strong>: 원본 시계열을 추세(Trend) + 계절성(Seasonality) + 잔차(Residual)로 분리하여 각 성분을 독립 예측 후 재결합. 위 차트는 개념 시각화를 위한 가상 데이터입니다.
+      </div>
+
+      <div class="chart-wrapper" style="margin-top:28px;">
+        <div class="chart-title">MAPE 목표 비교 — 1차년도(2026) vs 2차년도(2027) vs 선행연구</div>
+        <div class="chart-container" style="max-width:480px; height:260px;">
+          <canvas id="m2-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>MAPE는 낮을수록 좋습니다</strong>: 1차년도 30% 이하 → 2차년도 20% 이하로 10%p 향상 목표. MAPE 30%: 예측값이 실제 매출과 평균 30% 이내 오차.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션9: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>9. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델2는 모델1의 상권 특성을 입력받아 수요를 예측하고, 예측 결과를 모델9의 운영 전략 생성에 제공합니다.</strong>
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model1.html">모델1 — 상권 입지 경쟁력 분석</a></td>
+            <td>상권 유형(오피스형·주거형·배달형 등)에 따라 차별화된 시계열 예측 모델 적용. 동일 업종이라도 상권 유형별 수요 패턴이 상이함</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>수요 예측 결과(인력 배치 최적 시간대, 영업시간 조정 권고, 재고 발주 타이밍)가 운영 효율화 전략으로 통합 출력</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션10: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>10. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>딥러닝 모델(TFT, N-HiTS, PatchTST) 도입</strong>: 다중 시계열 통합 학습으로 사업장 간 공통 패턴 활용</li>
+        <li><strong>외부 거시지표 연동</strong>: 금리, 소비심리, 지역 이벤트 등 경기 변동에 따른 수요 변화 반영</li>
+        <li><strong>목표</strong>: MAPE <strong>20% 이내</strong> + 247개 업종 확대 + 최대 4주 예측</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델2: 수요 예측 | 담당: 어니스트에이아이</div>
+</footer>
+
+<script>
+/* ── Chart.js: 시계열 분해 개념 꺾은선 차트 ── */
+(function() {
+  var months = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+  var original = [320,290,350,410,380,460,500,480,430,400,370,420];
+  var trend    = [320,330,345,360,375,390,405,415,420,418,415,420];
+  var seasonal = [0,-30,10,50,10,70,90,65,10,-15,-40,0];
+  var residual = [0,-10,-5,0,-5,0,5,0,0,-3,-5,0];
+
+  var ctx = document.getElementById('m2-decomp-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        {
+          label: '원본 시계열',
+          data: original,
+          borderColor: 'rgba(44,142,78,0.9)',
+          backgroundColor: 'rgba(44,142,78,0.08)',
+          borderWidth: 2,
+          pointRadius: 3,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: '추세(Trend)',
+          data: trend,
+          borderColor: 'rgba(21,101,192,0.85)',
+          backgroundColor: 'transparent',
+          borderWidth: 2,
+          borderDash: [6,3],
+          pointRadius: 2,
+          tension: 0.4,
+          fill: false
+        },
+        {
+          label: '계절성(Seasonality)',
+          data: seasonal,
+          borderColor: 'rgba(243,156,18,0.85)',
+          backgroundColor: 'transparent',
+          borderWidth: 1.5,
+          borderDash: [3,3],
+          pointRadius: 2,
+          tension: 0.3,
+          fill: false
+        },
+        {
+          label: '잔차(Residual)',
+          data: residual,
+          borderColor: 'rgba(149,165,166,0.75)',
+          backgroundColor: 'transparent',
+          borderWidth: 1,
+          pointRadius: 2,
+          tension: 0.1,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 16, font: { size: 11 } } }
+      },
+      scales: {
+        y: { title: { display: true, text: '매출 지수 (가상)' } }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── Chart.js: MAPE 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m2-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)', '선행연구 기준'],
+      datasets: [{
+        label: 'MAPE (%) — 낮을수록 좋음',
+        data: [30, 20, 35],
+        backgroundColor: [
+          'rgba(44,142,78,0.75)',
+          'rgba(243,156,18,0.85)',
+          'rgba(149,165,166,0.6)'
+        ],
+        borderColor: [
+          'rgba(27,94,32,1)',
+          'rgba(214,137,16,1)',
+          'rgba(100,110,112,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return 'MAPE: ' + context.parsed.y + '% ' + (context.dataIndex < 2 ? '(목표)' : '(기준)');
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 45,
+          title: { display: true, text: 'MAPE (%) — 낮을수록 좋음' },
+          ticks: { callback: function(v) { return v + '%'; } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m2pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

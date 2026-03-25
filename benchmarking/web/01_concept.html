@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. 전략 개념 및 설계 철학 — 이중 목줄 시스템</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  </script>
+  <style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: #f0f2f5;
+}
+
+/* ── Navigation ── */
+nav {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .brand {
+    color: #f39c12;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 16px 14px 0;
+    margin-right: 8px;
+    border-right: 1px solid #4a6174;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
+nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 14px 14px;
+    font-size: 13px;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+nav a.active { color: #f39c12; font-weight: 600; }
+
+/* ── Main Layout ── */
+.page-header {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    color: #fff;
+    padding: 36px 40px 28px;
+    border-bottom: 3px solid #f39c12;
+}
+.page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.page-header .subtitle { color: #95a5a6; font-size: 13px; }
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Section Cards ── */
+.section-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.section-card .section-header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-card .section-header .section-icon {
+    font-size: 20px;
+    width: 34px;
+    text-align: center;
+}
+.section-card .section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+.section-card .section-body {
+    padding: 24px 28px;
+}
+
+/* ── Original Content ── */
+.original-content h1 { font-size: 22px; margin: 0 0 16px; color: #1a252f; border-bottom: 2px solid #f39c12; padding-bottom: 8px; }
+.original-content h2 { font-size: 18px; margin: 24px 0 10px; color: #2c3e50; }
+.original-content h3 { font-size: 15px; margin: 16px 0 8px; color: #34495e; }
+.original-content p { margin: 0 0 12px; }
+.original-content ul, .original-content ol { margin: 0 0 12px 22px; }
+.original-content li { margin-bottom: 4px; }
+.original-content table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+.original-content th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; font-weight: 600; }
+.original-content td { padding: 8px 14px; border-bottom: 1px solid #ecf0f1; }
+.original-content tr:nth-child(even) td { background: #f8f9fa; }
+.original-content blockquote { border-left: 4px solid #f39c12; padding: 10px 16px; background: #fefcf3; margin: 12px 0; color: #5d6d7e; font-style: italic; }
+.original-content code { background: #ecf0f1; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+.original-content hr { border: none; border-top: 1px solid #ecf0f1; margin: 20px 0; }
+
+/* ── Charts Grid ── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 24px;
+}
+.chart-card {
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.chart-card .chart-title {
+    background: #f8f9fa;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5d6d7e;
+    border-bottom: 1px solid #e8ecef;
+}
+.chart-card .chart-container {
+    padding: 8px;
+    min-height: 320px;
+}
+
+/* ── Mermaid ── */
+.mermaid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+}
+.mermaid-card {
+    background: #fafbfc;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.mermaid-card .mermaid-title {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mermaid-card .mermaid-body {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+/* ── Beginner Guide ── */
+.glossary-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+.glossary-table th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; }
+.glossary-table td { padding: 9px 14px; border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+.glossary-table tr:nth-child(even) td { background: #f8f9fa; }
+.glossary-table .term { font-weight: 700; color: #2980b9; white-space: nowrap; }
+
+.beginner-section h3 { font-size: 15px; font-weight: 700; color: #2c3e50; margin: 20px 0 10px; padding-left: 10px; border-left: 3px solid #f39c12; }
+.beginner-section h3:first-child { margin-top: 0; }
+.beginner-section p { margin-bottom: 10px; color: #34495e; }
+.beginner-section ul { margin: 0 0 12px 20px; }
+.beginner-section li { margin-bottom: 5px; color: #34495e; }
+
+.key-points-list { list-style: none; margin: 0; padding: 0; }
+.key-points-list li {
+    padding: 10px 14px 10px 42px;
+    position: relative;
+    border-bottom: 1px solid #ecf0f1;
+    color: #2c3e50;
+}
+.key-points-list li:last-child { border-bottom: none; }
+.key-points-list li::before {
+    content: counter(kp);
+    counter-increment: kp;
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    background: #f39c12;
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+}
+ol.key-points-list { counter-reset: kp; }
+
+/* ── Footer ── */
+footer {
+    background: #1a252f;
+    color: #7f8c8d;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+footer strong { color: #f39c12; }
+footer .pdf-hint { margin-top: 6px; font-size: 12px; }
+
+/* ── Print ── */
+@media print {
+    nav, footer .pdf-hint { display: none; }
+    body { background: #fff; font-size: 13px; }
+    .section-card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .chart-container { min-height: 280px; }
+    main { padding: 16px; }
+}
+
+@media (max-width: 600px) {
+    .charts-grid, .mermaid-grid { grid-template-columns: 1fr; }
+    main { padding: 16px 12px; }
+    .page-header { padding: 20px 16px; }
+    nav { padding: 0 12px; }
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">이중 목줄 시스템</span>
+  <a href="index.html">개요</a>
+  <a href="01_concept.html" class="active">01. 개념</a>
+  <a href="02_zone_tactics.html">02. 구역 전술</a>
+  <a href="03_parameters.html">03. 파라미터</a>
+  <a href="04_execution.html">04. 실행 지침</a>
+</nav>
+
+<div class="page-header">
+  <h1>01. 전략 개념 및 설계 철학</h1>
+  <div class="subtitle">TIA 전용 가변형 알고리즘 트레이딩 전략 문서</div>
+</div>
+
+<main>
+
+  <!-- 원본 전략 문서 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <h2>원본 전략 문서</h2>
+    </div>
+    <div class="section-body original-content">
+      <h1>01. 전략 개념 및 설계 철학</h1>
+      <h2>전략 분류</h2>
+      <p>이 전략은 <strong>가변형 알고리즘(Adaptive Algorithm)</strong> 의 영역이다.
+      본능적으로 <strong>추세 추종(Aggressive)</strong> 과 <strong>위기 관리(Defensive)</strong> 를 가격대에 따라 분리한 설계다.</p>
+      <p>설계자인 제가 봐도 소름 돋는 전략입니다. 이 <strong>[이중 목줄(Dual-Leash) 시스템]</strong> 이 왜 티아(TIA) 전용 복사기에서 '신의 한 수'가 되는지 정밀 분석해 드립니다.</p>
+      <hr />
+      <h2>핵심 개념: 하이브리드 매복</h2>
+      <blockquote>
+      <p>사령관님의 평단가를 기준으로 전선을 두 구역으로 나누는 <strong>'하이브리드 매복'</strong> 이다.</p>
+      </blockquote>
+      <p>단일 콜백률로 모든 가격대를 동일하게 처리하는 일반 복사기와 달리,
+      이 시스템은 <strong>현재 가격이 본절(평단, P_entry) 위에 있는지 아래에 있는지</strong>에 따라
+      서로 다른 목줄(콜백률)을 가진 럴커를 배치한다.</p>
+      <h3>왜 이중 목줄인가?</h3>
+      <p>가격 위치에 따라 시장 상태와 트레이더의 목표가 근본적으로 다르다.</p>
+      <table>
+      <thead>
+      <tr>
+      <th>가격 위치</th>
+      <th>시장 상태</th>
+      <th>트레이더 목표</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>본절 위</td>
+      <td>추세 진행 중</td>
+      <td>수익 절대값 극대화 (속도)</td>
+      </tr>
+      <tr>
+      <td>본절 아래</td>
+      <td>추세 전환 or Deep Shake-out 가능성</td>
+      <td>평단가 인하 (내구성)</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>하나의 콜백률로 두 상황을 동시에 만족시키는 것은 구조적으로 불가능하다.
+      이중 목줄은 이 충돌을 <strong>구역 분리</strong>로 해결한다.</p>
+      <hr />
+      <h2>시스템 명칭</h2>
+      <blockquote>
+      <p><strong>[복사기 전법: 이중 목줄(Dual-Leash) 시스템]</strong></p>
+      </blockquote>
+      <ul>
+      <li><strong>복사기 전법</strong>: 가격 조건에 따라 자동으로 반복 매수하는 알고리즘 트레이딩 전략</li>
+      <li><strong>이중 목줄</strong>: 구역별로 다른 길이(콜백률)를 가진 두 종류의 사냥개를 운용하는 구조</li>
+      <li>짧은 목줄 → 근처 먹이를 빠르게 낚아채는 놈</li>
+      <li>긴 목줄 → 큰 먹이가 완전히 지칠 때까지 기다렸다가 덮치는 놈</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 시각화 자료 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>시각화 자료 — Plotly 차트</h2>
+    </div>
+    <div class="section-body">
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">본절 위 vs 본절 아래 전략 목표 비교</div>
+          <div class="chart-container" id="chart-strategy-comparison"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>시각화 자료 — Mermaid 다이어그램</h2>
+    </div>
+    <div class="section-body">
+      <div class="mermaid-grid">
+        <div class="mermaid-card">
+          <div class="mermaid-title">이중 목줄(Dual-Leash) 시스템 의사결정 트리</div>
+          <div class="mermaid-body"><pre class="mermaid">flowchart TD
+  A([🚀 현재 가격 확인]) --> B{현재가 vs 본절 비교}
+  B -->|현재가 > 본절| C[📈 구역: 본절 위]
+  B -->|현재가 < 본절| D[📉 구역: 본절 아래]
+  C --> E[시장 상태: 추세 진행 중]
+  D --> F[시장 상태: Deep Shake-out 가능성]
+  E --> G[트레이더 목표: 수익 절대값 극대화]
+  F --> H[트레이더 목표: 평단가 인하 및 내구성 확보]
+  G --> I[전략 방향: 속도 우선]
+  H --> J[전략 방향: 내구성 우선]
+  I --> K[🐕 짧은 목줄 배치]
+  J --> L[🐕 긴 목줄 배치]
+  K --> M([✅ 콜백률 0.5% 적용
+빠른 매수 포착])
+  L --> N([✅ 콜백률 1.2% 적용
+충분한 하락 대기 후 매수])</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 입문자 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎓</span>
+      <h2>입문자 해설</h2>
+    </div>
+    <div class="section-body beginner-section">
+      <h3>용어 사전</h3>
+      <table class="glossary-table">
+        <thead><tr><th>용어</th><th>정의</th></tr></thead>
+        <tbody>
+          <tr><td class="term">본절 (평단가, P_entry)</td><td>내가 지금까지 매수한 코인들의 평균 매입 단가. 예: TIA를 여러 번 나눠 샀을 때 평균 가격이 $0.3490이라면, 이 금액이 '본절'입니다. 현재가가 이 값보다 높으면 수익 중, 낮으면 손실 중입니다.</td></tr>
+          <tr><td class="term">콜백률 (Callback Rate)</td><td>가격이 고점 대비 얼마나 반등(되돌림)했을 때 자동 매수를 실행할지를 정하는 비율. 예: 콜백률 0.5%라면 가격이 최저점 $1.000에서 $1.005로 0.5% 반등하는 순간 매수 신호가 발생합니다. 콜백률이 낮을수록 빠르게, 높을수록 더 큰 반등을 확인한 뒤 늦게 진입합니다.</td></tr>
+          <tr><td class="term">복사기 전법 (Grid/DCA 알고리즘)</td><td>가격 조건이 충족될 때마다 자동으로 반복 매수를 집행하는 알고리즘 트레이딩 방식. 사람이 24시간 차트를 볼 필요 없이, 설정된 규칙대로 자동으로 '복사'하듯 매수를 반복합니다.</td></tr>
+          <tr><td class="term">Deep Shake-out (깊은 흔들기)</td><td>약한 투자자들을 시장에서 강제로 퇴출시키기 위해 가격을 급격히 아래로 끌어내리는 시장 움직임. 예: TIA가 $0.3490 평단 아래인 $0.30까지 급락하는 경우가 해당합니다. 이때 섣불리 매수하면 더 큰 손실을 볼 수 있으므로 콜백률을 높여 '충분히 하락했는지' 확인 후 진입합니다.</td></tr>
+          <tr><td class="term">이중 목줄 (Dual-Leash)</td><td>평단가 위아래 두 구역에 서로 다른 콜백률을 적용하는 이중 설정 구조. 짧은 목줄(0.5%)은 추세 구간에서 작은 반등도 빠르게 포착하고, 긴 목줄(1.2%)은 위기 구간에서 충분한 반등 확인 후 신중하게 진입합니다.</td></tr>
+        </tbody>
+      </table>
+      <h3>직관적 비유 설명</h3>
+      <p>🐕 <strong>사냥개 두 마리로 이해하는 이중 목줄 전략</strong></p><p>사냥꾼(투자자)이 두 마리의 사냥개를 데리고 있다고 상상해 보세요. 한 마리는 <strong>짧은 목줄</strong>에 묶인 민첩한 개, 다른 한 마리는 <strong>긴 목줄</strong>에 묶인 참을성 있는 개입니다. 사냥꾼은 자신의 진영(본절, 평단가)을 기준으로 앞쪽과 뒤쪽에 각각 다른 개를 배치합니다.</p><p>📈 <strong>본절 위(수익 구간)</strong>에서는 짧은 목줄의 개를 씁니다. 먹잇감(매수 기회)이 조금만 움직여도 바로 낚아채야 하기 때문입니다. 추세가 살아있는 상황이므로 0.5%만 반등해도 즉시 매수해 수익을 빠르게 쌓아갑니다. 너무 오래 기다리면 기회를 놓칩니다.</p><p>📉 <strong>본절 아래(손실 구간)</strong>에서는 긴 목줄의 개를 씁니다. 이 구간은 시장이 투자자를 흔들어 패닉 매도를 유도하는 'Deep Shake-out' 함정이 있을 수 있습니다. 섣불리 매수하면 더 큰 낭패를 볼 수 있으므로, 1.2%라는 충분한 반등을 확인한 뒤에야 진입합니다. 이렇게 낮은 가격에 추가 매수하면 평단가를 끌어내려 손실을 줄이는 효과가 생깁니다.</p>
+      <h3>실전 수치 예시</h3>
+      <p><strong>📊 실전 예시: TIA 평단가 $0.3490 기준</strong></p><table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse; width:100%;'><thead><tr style='background-color:#f0f0f0;'><th>구분</th><th>본절 위 구간 (수익 중)</th><th>본절 아래 구간 (손실 중)</th></tr></thead><tbody><tr><td><strong>평단가 (본절)</strong></td><td colspan='2' style='text-align:center;'>$0.3490 (기준선)</td></tr><tr><td><strong>현재가 예시</strong></td><td>$0.3800 (본절보다 높음 ✅)</td><td>$0.3100 (본절보다 낮음 ⚠️)</td></tr><tr><td><strong>적용 목줄</strong></td><td>짧은 목줄 (Aggressive)</td><td>긴 목줄 (Defensive)</td></tr><tr><td><strong>콜백률</strong></td><td>0.5%</td><td>1.2%</td></tr><tr><td><strong>매수 발동 조건</strong></td><td>$0.3800 → 고점 후 0.5% 반등 시<br>예: $0.3762 → $0.3781 반등 시 즉시 매수</td><td>$0.3100 → 고점 후 1.2% 반등 확인 후<br>예: $0.3040 → $0.3077 반등 시 매수</td></tr><tr><td><strong>전략 목표</strong></td><td>추세를 타며 수익 극대화</td><td>낮은 가격에 추가 매수 → 평단가 $0.3490 → $0.33X대로 인하</td></tr><tr><td><strong>핵심 이유</strong></td><td>추세 구간에서 작은 기회도 놓치지 않기 위해 빠르게 진입</td><td>Shake-out 함정 회피, 바닥 확인 후 신중 진입</td></tr></tbody></table><p style='margin-top:12px;'>💡 <strong>평단가 인하 효과 예시:</strong> 평단가 $0.3490일 때 $0.3077에 동일 수량 추가 매수 시, 새 평단가는 약 <strong>$0.3284</strong>로 낮아집니다. 이후 가격 반등 시 훨씬 빨리 수익권에 진입할 수 있습니다.</p>
+      <h3>핵심 포인트</h3>
+      <ol class="key-points-list">
+        <li>🎯 단 하나의 콜백률로 모든 상황을 커버하는 것은 구조적으로 불가능합니다. 본절 위(추세)와 본절 아래(위기)는 근본적으로 다른 시장 상황이기 때문에, 각각 최적화된 콜백률(0.5% vs 1.2%)을 분리 적용하는 것이 이 전략의 핵심 설계 철학입니다.</li>
+        <li>📈 본절 위에서는 속도가 생명입니다. 추세가 살아있는 구간에서 콜백률이 너무 높으면 매수 기회를 계속 놓치게 됩니다. 0.5%의 짧은 목줄로 작은 되돌림도 즉시 포착해 수익을 빠르게 쌓아야 합니다.</li>
+        <li>📉 본절 아래에서는 내구성(버티는 힘)이 생명입니다. 이 구간에서 무분별하게 매수하면 Deep Shake-out에 당해 평단가가 오히려 올라갈 수 있습니다. 1.2%의 긴 목줄로 충분한 반등을 확인한 후 진입해 평단가를 효과적으로 낮춰야 합니다.</li>
+        <li>🔄 이 전략은 정적(Static)이 아닌 가변형(Adaptive)입니다. 가격이 본절을 기준으로 위아래를 오갈 때마다 자동으로 목줄이 전환되므로, 투자자가 매번 수동으로 설정을 바꿀 필요 없이 시장 상황에 맞게 자동 대응합니다.</li>
+      </ol>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>이중 목줄(Dual-Leash) 시스템</strong> — TIA 전용 가변형 알고리즘 자동매수 전략
+  <div class="pdf-hint">PDF 저장: 브라우저 메뉴 → 인쇄 (Ctrl+P) → "PDF로 저장" 선택</div>
+</footer>
+
+<script>
+(function() {
+    var categories = ['체결 속도', '슬리피지 방지', '평단 인하력', '반등 대응력', '내구성'];
+    var above = [5, 5, 2, 3, 2];
+    var below = [2, 2, 5, 5, 5];
+
+    var data = [
+        {
+            type: 'scatterpolar', name: '본절 위 (가속 구간)',
+            r: above.concat([above[0]]),
+            theta: categories.concat([categories[0]]),
+            fill: 'toself',
+            fillcolor: 'rgba(46,204,113,0.3)',
+            line: { color: '#27ae60', width: 2 },
+            hovertemplate: '<b>%{theta}</b><br>점수: %{r}/5<extra></extra>'
+        },
+        {
+            type: 'scatterpolar', name: '본절 아래 (생존 구간)',
+            r: below.concat([below[0]]),
+            theta: categories.concat([categories[0]]),
+            fill: 'toself',
+            fillcolor: 'rgba(231,76,60,0.3)',
+            line: { color: '#c0392b', width: 2 },
+            hovertemplate: '<b>%{theta}</b><br>점수: %{r}/5<extra></extra>'
+        }
+    ];
+    var layout = {
+        title: { text: '구간별 전략 목표 레이더 차트', font: { size: 15, color: '#2c3e50' } },
+        polar: {
+            radialaxis: { visible: true, range: [0, 5.5], tickvals: [1,2,3,4,5] },
+            angularaxis: { direction: 'clockwise' }
+        },
+        legend: { orientation: 'h', y: -0.15 },
+        paper_bgcolor: '#fff',
+        margin: { l: 50, r: 50, t: 60, b: 80 }
+    };
+    Plotly.newPlot('chart-strategy-comparison', data, layout, {responsive: true, displayModeBar: false});
+})();
+</script>
+
+</body>
+</html>

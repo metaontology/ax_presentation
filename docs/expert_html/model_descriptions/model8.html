@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델8: 경영 상태 진단 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn active">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델8 — 경영 상태 진단</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델8: 경영 상태 진단
+    <span class="badge operation">운영</span>
+  </h1>
+  <p class="subtitle">Business Health Scoring Model | 담당: 핀다 | 목표 성능: Accuracy 0.7 이상 (1차) → 0.8 이상 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>모델7(재무 진단)의 결과를 포함한 경영 전반의 지표를 종합하여 <strong>사업장 경영 상태를 100점 만점으로 점수화</strong>하고, 이상 징후를 탐지하여 동종 업계 대비 경쟁 위치를 파악하는 종합 경영 건강도 측정 모델이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 소상공인은 자신의 사업장이 "건강한 상태인지" 객관적으로 평가하기 어렵다. 매출이 조금 줄어도 "일시적 현상인지, 구조적 문제인지" 구분이 안 된다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 재무·운영·시장·성장성을 통합한 <strong>종합 건강 점수</strong>를 제공하고, 동종 업체 대비 자신의 위치를 명확하게 제시한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 경영 상태 점수화 시스템 (Scorecard Model)</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 자동차 대시보드에 연료·엔진 온도·속도·배터리 등 다양한 계기판이 있는 것처럼, 이 모델은 사업장의 경영 상태를 4가지 핵심 축으로 측정한 뒤 종합 점수(100점)로 집약한다. 신용평가 기관(KCB, NICE)이 개인의 신용 점수를 산출하는 방식과 유사한 Scorecard 접근법이다.
+      </div>
+      <p style="margin-top:12px;"><strong>4가지 평가 축</strong>:</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:8px;">
+        <thead>
+          <tr style="background:var(--color-operation-light);">
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">축</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">측정 내용</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">예시 지표</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">자금 건전성</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">현금흐름 안정성, 유동성</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">운전자본비율, 유동비율, Burn Rate</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">수익성</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">매출 대비 이익 창출 능력</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">영업이익률, 매출총이익률, 원가율</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">안정성</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">부채 및 재무 위험 관리</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">부채비율, 이자보상배율</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">성장성</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">매출·고객 기반 성장 추세</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">매출 YoY 성장률, 신규 고객 증가율</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;">각 축별 점수를 가중 합산하여 <strong>통합 경영 건강 점수(0~100점)</strong> 산출.</p>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 경영 지표 계산 엔진</h3>
+      <p>모델7(재무 진단) 출력 결과를 기반으로 다양한 재무·경영 지표를 자동 계산한다.</p>
+      <p style="margin-top:10px;"><strong>핵심 지표 예시</strong>:</p>
+      <pre class="formula-box operation">매출총이익률 = (매출 - 매출원가) / 매출 × 100
+영업이익률 = 영업이익 / 매출 × 100
+유동비율 = 유동자산 / 유동부채 × 100 (≥ 200% 양호)
+재고 회전율 = 매출원가 / 평균 재고 (높을수록 재고 효율적)</pre>
+      <p style="margin-top:12px;"><strong>과거 vs 미래 데이터 통합 분석</strong>:</p>
+      <ul style="line-height:1.9;">
+        <li>과거 실적 데이터: 현재 상태의 객관적 측정</li>
+        <li>미래 예측 데이터 (모델7 출력): 경영 상태의 방향성 및 추세 반영</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 이상치 탐지 시스템 (Anomaly Detection)</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 정상 운영 중인 기계의 진동 신호가 갑자기 변화할 때 이상 징후로 감지하는 것처럼, 이 시스템은 사업장의 경영 지표가 급격히 변화할 때 원인을 분석한다.
+      </div>
+      <p style="margin-top:12px;"><strong>탐지 방법</strong>:</p>
+      <ul style="line-height:1.9;">
+        <li><strong>통계적 이상치 탐지</strong>: Z-score 또는 IQR(사분위수 범위) 기반으로 정상 범위를 벗어난 지표 식별</li>
+        <li><strong>시계열 변화점 탐지(Change Point Detection)</strong>: PELT 알고리즘 또는 Bayesian Change Point Detection으로 갑작스런 추세 전환 시점 자동 탐지</li>
+        <li><strong>원인 분석</strong>: 이상 발생 시 관련 지표들의 상관관계 분석으로 근본 원인(Root Cause) 추정</li>
+      </ul>
+      <p style="margin-top:12px;"><strong>탐지 대상 이상 패턴 예시</strong>:</p>
+      <ul style="line-height:1.9;">
+        <li>특정 주 매출이 전주 대비 40% 이상 급감</li>
+        <li>현금 유출이 전월 대비 30% 이상 급증</li>
+        <li>재방문 고객 비율이 2개월 연속 10%p 이상 감소</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-4. 벤치마크 비교 시스템</h3>
+      <p>같은 업종·상권 규모·사업 기간의 <strong>유사 사업장 그룹</strong>을 구성하여 상대적 위치를 파악한다.</p>
+      <pre class="formula-box operation">벤치마크 비교 출력 예시:
+- 수익성: 상위 35% (동종 업계 평균 대비 양호)
+- 자금 건전성: 하위 20% (주의 필요)
+- 성장성: 상위 50% (평균 수준)</pre>
+      <p style="margin-top:12px;">이 비교를 통해 소상공인은 자신이 어떤 영역에서 강점/약점을 가지는지 객관적으로 인식할 수 있다.</p>
+
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>4. 기술 파이프라인 다이어그램</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m8pipe', -0.25)" title="축소 (-25%)">−</button>
+        <input type="range" id="m8pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m8pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m8pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m8pipe')" title="기본값으로">초기화</button>
+        <span id="m8pipe-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m8pipe-container">
+        <div class="diagram-inner" id="diagram-m8pipe-inner">
+          <div class="mermaid">
+flowchart LR
+  A["모델7\n재무 진단 결과"] --> B["4축 지표\n계산 엔진"]
+  B --> C["Z-score\n이상치 탐지"]
+  C --> D["벤치마크\n비교"]
+  D --> E["종합 경영\n건강 점수\n(0~100점)"]
+  style A fill:#e3f2fd,stroke:#1565c0
+  style B fill:#e3f2fd,stroke:#1565c0
+  style C fill:#fff3e0,stroke:#e65100
+  style D fill:#e3f2fd,stroke:#1565c0
+  style E fill:#1565c0,color:#fff,stroke:#0d47a1
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 핵심 수식 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📐</span>
+      <h2>5. 핵심 수식 — Z-score 표준화</h2>
+    </div>
+    <div class="section-body">
+      <p>이상치 탐지의 핵심 수식인 <strong>Z-score 표준화</strong>는 각 경영 지표가 평균에서 얼마나 떨어져 있는지를 표준편차 단위로 측정한다.</p>
+      <div class="math-block">
+        $$z = \frac{x - \mu}{\sigma}$$
+      </div>
+      <table style="width:100%;border-collapse:collapse;margin-top:16px;">
+        <thead>
+          <tr style="background:var(--color-operation-light);">
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">기호</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">의미</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">$z$</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">Z-score (표준화된 이상 점수)</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">$x$</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">관측값 (현재 경영 지표 값)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">$\mu$</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">평균 (동종 업계 평균 또는 과거 평균)</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">$\sigma$</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">표준편차 (정상 변동 범위)</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>판정 기준</strong>: |z| &gt; 2 이면 이상 징후(주의), |z| &gt; 3 이면 위험 신호(경보) 발령
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션6: CSS 스코어카드 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🃏</span>
+      <h2>6. 경영 건강 스코어카드</h2>
+    </div>
+    <div class="section-body">
+      <p>4개 축별 경영 상태를 시각적으로 표현한 스코어카드 예시이다.</p>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;">
+        <div style="flex:1;min-width:200px;padding:20px;border-radius:10px;background:var(--color-operation-light);border:2px solid var(--color-operation-border);text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">💰</div>
+          <h4 style="margin:0 0 8px;color:var(--color-operation);">자금 건전성</h4>
+          <div style="font-size:2rem;font-weight:bold;color:var(--color-operation);">72</div>
+          <div style="font-size:0.85rem;color:#555;margin-top:4px;">/ 100점</div>
+          <div style="margin-top:10px;font-size:0.8rem;color:#777;">운전자본비율 · 유동비율 · Burn Rate</div>
+          <div style="margin-top:8px;padding:4px 8px;background:#fff3e0;border-radius:4px;font-size:0.8rem;color:#e65100;display:inline-block;">하위 20% — 주의</div>
+        </div>
+        <div style="flex:1;min-width:200px;padding:20px;border-radius:10px;background:var(--color-operation-light);border:2px solid var(--color-operation-border);text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">📈</div>
+          <h4 style="margin:0 0 8px;color:var(--color-operation);">수익성</h4>
+          <div style="font-size:2rem;font-weight:bold;color:var(--color-operation);">85</div>
+          <div style="font-size:0.85rem;color:#555;margin-top:4px;">/ 100점</div>
+          <div style="margin-top:10px;font-size:0.8rem;color:#777;">영업이익률 · 매출총이익률 · 원가율</div>
+          <div style="margin-top:8px;padding:4px 8px;background:#e8f5e9;border-radius:4px;font-size:0.8rem;color:#2d8c4e;display:inline-block;">상위 35% — 양호</div>
+        </div>
+        <div style="flex:1;min-width:200px;padding:20px;border-radius:10px;background:var(--color-operation-light);border:2px solid var(--color-operation-border);text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🛡️</div>
+          <h4 style="margin:0 0 8px;color:var(--color-operation);">안정성</h4>
+          <div style="font-size:2rem;font-weight:bold;color:var(--color-operation);">78</div>
+          <div style="font-size:0.85rem;color:#555;margin-top:4px;">/ 100점</div>
+          <div style="margin-top:10px;font-size:0.8rem;color:#777;">부채비율 · 이자보상배율</div>
+          <div style="margin-top:8px;padding:4px 8px;background:#e3f2fd;border-radius:4px;font-size:0.8rem;color:#1565c0;display:inline-block;">상위 42% — 보통</div>
+        </div>
+        <div style="flex:1;min-width:200px;padding:20px;border-radius:10px;background:var(--color-operation-light);border:2px solid var(--color-operation-border);text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">🚀</div>
+          <h4 style="margin:0 0 8px;color:var(--color-operation);">성장성</h4>
+          <div style="font-size:2rem;font-weight:bold;color:var(--color-operation);">81</div>
+          <div style="font-size:0.85rem;color:#555;margin-top:4px;">/ 100점</div>
+          <div style="margin-top:10px;font-size:0.8rem;color:#777;">매출 YoY 성장률 · 신규 고객 증가율</div>
+          <div style="margin-top:8px;padding:4px 8px;background:#e8f5e9;border-radius:4px;font-size:0.8rem;color:#2d8c4e;display:inline-block;">상위 50% — 평균</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:#1565c0;border-radius:10px;color:#fff;text-align:center;">
+        <div style="font-size:1rem;margin-bottom:4px;opacity:0.85;">종합 경영 건강 점수</div>
+        <div style="font-size:2.5rem;font-weight:bold;">79점</div>
+        <div style="font-size:0.9rem;margin-top:4px;opacity:0.85;">등급: B+ · 동종 업계 상위 38%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션7: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📋</span>
+      <h2>7. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table style="width:100%;border-collapse:collapse;margin-bottom:20px;">
+        <thead>
+          <tr style="background:var(--color-operation-light);">
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">데이터</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">모델7 재무 진단 결과</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">현금흐름표, 손익계산서, 비용 구조 분석</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">매출 시계열</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">OUB 기반 일별·월별 매출</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">고객 방문 데이터</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">방문 빈도, 재방문율, 객단가</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">상권 데이터</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">모델1 결과 (상권 유형, 경쟁 강도)</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">동종 업계 통계</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">벤치마크용 익명 집계 데이터</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>출력 데이터</h3>
+      <ul style="line-height:2.0;">
+        <li><strong>종합 경영 건강 점수</strong> (0~100점) 및 등급 (S/A/B/C/D)</li>
+        <li><strong>4개 축별 세부 점수</strong> 및 항목별 상세 진단</li>
+        <li><strong>이상 징후 경보</strong>: 탐지된 이상 패턴, 발생 시점, 추정 원인</li>
+        <li><strong>벤치마크 비교 리포트</strong>: 동종 업계 대비 위치 시각화</li>
+        <li>(2차년도) AI 리포트 자동 생성: 전체 진단 결과를 자연어 리포트로 출력</li>
+        <li>(2차년도) 실시간 대시보드: 주요 경영 지표 실시간 모니터링</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 섹션8: 성능 지표 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📈</span>
+      <h2>8. 성능 지표 해설 및 목표</h2>
+    </div>
+    <div class="section-body">
+      <h3>Accuracy (경영전문가 답안 대비 일치율)</h3>
+      <ul style="line-height:1.9;">
+        <li>모델7과 동일한 평가 방식</li>
+        <li>경영 전문가가 수동 진단한 결과(등급, 위험 요인, 개선 권고)와 AI 자동 진단 결과 비교</li>
+        <li><strong>목표 70%</strong>: 전문가 수준의 경영 진단 자동화</li>
+      </ul>
+      <h3 style="margin-top:20px;">1차/2차년도 목표 비교</h3>
+      <div class="chart-container" style="max-width:500px;margin-top:16px;">
+        <canvas id="m8-perf-chart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션9: 위험 관리 체계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚠️</span>
+      <h2>9. 위험 관리 체계 (2차년도)</h2>
+    </div>
+    <div class="section-body">
+      <p>위험 유형을 3가지로 분류하여 유형별 대응 전략 제시:</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:12px;">
+        <thead>
+          <tr style="background:var(--color-operation-light);">
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">위험 유형</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">신호 예시</th>
+            <th style="padding:10px;border:1px solid var(--color-operation-border);text-align:left;">대응 방향</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">재무 위험</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">유동비율 100% 미만, Burn Rate 3개월 미만</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">즉각적 자금 조달 또는 비용 절감</td>
+          </tr>
+          <tr style="background:#f8f9fa;">
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">운영 위험</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">재방문율 급감, 평균 객단가 지속 하락</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">서비스 품질 점검, 메뉴 구성 재검토</td>
+          </tr>
+          <tr>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);font-weight:bold;">시장 위험</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">상권 유동인구 감소, 경쟁 점포 급증</td>
+            <td style="padding:10px;border:1px solid var(--color-operation-border);">배달 확대, 타겟 마케팅 강화</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션10: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>10. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <ul style="line-height:2.0;">
+        <li><strong>모델7 의존</strong>: 재무 진단 결과를 핵심 입력으로 활용 (모델7 선행 실행 필수) → <a href="model7.html">모델7: 재무 진단</a></li>
+        <li><strong>모델6 연계</strong>: 단기 생존 위험 고객에 대한 조기 경보 전략에 모델6 생존 예측 모델 활용 → <a href="model6.html">모델6: 생존 예측</a></li>
+        <li><strong>모델9 연계</strong>: 경영 상태 진단 결과가 "불필요한 지출 제거", "이상 지출 관리" 전략으로 모델9에 통합 → <a href="model9.html">모델9: 경영 전략 추천</a></li>
+      </ul>
+      <h3 style="margin-top:20px;">2차년도 고도화 방향</h3>
+      <ul style="line-height:1.9;">
+        <li><strong>업종별 동적 가중치</strong>: 업종마다 4개 축의 중요도가 다르므로, 업종별 자동 가중치 조정</li>
+        <li><strong>시계열 정보 반영</strong>: 점수의 현재값뿐 아니라 추세(개선 중인지 악화 중인지)도 점수에 반영</li>
+        <li><strong>조기경보 정교화</strong>: 위험 신호 단계별 알림 (경고 → 주의 → 위험 → 긴급)</li>
+        <li>목표: Accuracy <strong>0.8 이상</strong></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<!-- Chart.js 초기화 -->
+<script>
+  new Chart(document.getElementById('m8-perf-chart'), {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표', '2차년도 목표'],
+      datasets: [{
+        label: 'Accuracy',
+        data: [0.70, 0.80],
+        backgroundColor: ['#90caf9', '#1565c0'],
+        borderColor: ['#1565c0', '#0d47a1'],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 1.0,
+          ticks: {
+            callback: function(value) { return (value * 100).toFixed(0) + '%'; }
+          }
+        }
+      },
+      plugins: {
+        legend: { display: false },
+        title: {
+          display: true,
+          text: '경영 상태 진단 — Accuracy 목표 (1차 70% → 2차 80%)'
+        },
+        tooltip: {
+          callbacks: {
+            label: function(ctx) { return 'Accuracy: ' + (ctx.raw * 100).toFixed(0) + '%'; }
+          }
+        }
+      }
+    }
+  });
+</script>
+
+<!-- 공통 다이어그램 줌 시스템 -->
+<script>
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m8pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

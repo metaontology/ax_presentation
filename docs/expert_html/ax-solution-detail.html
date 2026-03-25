@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>솔루션 상세 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad: true, theme: 'default', securityLevel: 'loose'});</script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+
+  <style>
+    /* ── CSS 타임라인 컴포넌트 ── */
+    .timeline {
+      position: relative;
+      padding-left: 48px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, #2d8c4e 50%, #1565c0 50%);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -38px;
+      top: 4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+    }
+    .timeline-dot.year1 {
+      background: #2d8c4e;
+      box-shadow: 0 0 0 2px #2d8c4e;
+    }
+    .timeline-dot.year2 {
+      background: #1565c0;
+      box-shadow: 0 0 0 2px #1565c0;
+    }
+    .timeline-year-tag {
+      display: inline-block;
+      padding: 2px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .timeline-year-tag.year1 {
+      background: #e8f5e9;
+      color: #1b5e20;
+      border: 1px solid #a5d6a7;
+    }
+    .timeline-year-tag.year2 {
+      background: #e3f2fd;
+      color: #0d3a8a;
+      border: 1px solid #90caf9;
+    }
+    .timeline-content {
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+    }
+    .timeline-content.year1 {
+      background: #f1f8f2;
+      border-left: 4px solid #2d8c4e;
+    }
+    .timeline-content.year2 {
+      background: #f0f6fd;
+      border-left: 4px solid #1565c0;
+    }
+    .timeline-content h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    .timeline-content h4 {
+      margin-top: 16px;
+      margin-bottom: 8px;
+      color: #34495e;
+    }
+
+    /* 핵심 모델 카드 확장 스타일 */
+    .core-model-block {
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .core-model-block:last-child {
+      margin-bottom: 0;
+    }
+    .core-model-header {
+      padding: 16px 22px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .core-model-header.startup  { background: #e8f5e9; border-bottom: 2px solid #2d8c4e; }
+    .core-model-header.operation{ background: #e3f2fd; border-bottom: 2px solid #1565c0; }
+    .core-model-header.strategy { background: #f3e5f5; border-bottom: 2px solid #6a1b9a; }
+    .core-model-header h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .core-model-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .core-model-badge.startup  { background: #2d8c4e; color: #fff; }
+    .core-model-badge.operation{ background: #1565c0; color: #fff; }
+    .core-model-badge.strategy { background: #6a1b9a; color: #fff; }
+    .core-model-weight {
+      font-size: 12px;
+      color: #5d6d7e;
+      margin-left: auto;
+      font-weight: 600;
+    }
+    .core-model-body {
+      padding: 20px 22px;
+      background: #fff;
+      border: 1px solid #ecf0f1;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+    }
+    .core-model-why {
+      margin-bottom: 16px;
+    }
+    .core-model-why h4 {
+      color: #34495e;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="index.html">프로젝트 개요</a>
+  <a href="ax-solution-detail.html" class="active">솔루션 상세</a>
+  <a href="model_descriptions/index.html">모델 개요</a>
+  <a href="qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="index.html">홈</a>
+  <span class="sep">›</span>
+  <span class="current">솔루션 상세</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>공공AX 프로젝트 — 9개 AI 모델 전체 구조 개요</h1>
+  <div class="subtitle">AI 기반 소상공인 창업·경영 컨설팅 솔루션 (음식업 → 전국 247개 업종 확장 / 1차년도 2026 + 2차년도 2027)</div>
+</div>
+
+<main>
+
+  <!-- 섹션1: 3개 AI 시스템 분류 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🗂️</span>
+      <h2>3개 AI 시스템 분류</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>시스템</th>
+            <th>모델</th>
+            <th>대상 사용자</th>
+            <th>목적</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="category-label startup">창업 지원 AI</span></td>
+            <td>모델1~5</td>
+            <td>예비 창업자</td>
+            <td>과학적 입지 선정·사업 계획 수립</td>
+          </tr>
+          <tr>
+            <td><span class="category-label operation">운영 지원 AI</span></td>
+            <td>모델6~7</td>
+            <td>운영 중 소상공인</td>
+            <td>실시간 재무 관리·리스크 조기 대응</td>
+          </tr>
+          <tr>
+            <td><span class="category-label strategy">전략 지원 AI</span></td>
+            <td>모델8~9</td>
+            <td>전체 소상공인</td>
+            <td>맞춤형 경영 전략·실행 가이드 제공</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션2: 핵심 3개 모델 상세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⭐</span>
+      <h2>핵심 3개 대표 모델 상세</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="info-box note" style="margin-bottom:24px;">
+        9개 모델 중 사업 성과를 대표하는 <strong>3개 핵심 모델</strong>은 소상공인 경영 전 단계(창업→운영→전략)를 각각 대표합니다.
+      </div>
+
+      <!-- 핵심 모델1 -->
+      <div class="core-model-block">
+        <div class="core-model-header startup">
+          <span class="core-model-badge startup">창업 단계 대표</span>
+          <h3><a href="model_descriptions/model1.html" style="color:#1b5e20; text-decoration:none;">핵심 모델1 — 상권 입지 경쟁력 분석</a></h3>
+          <span class="core-model-weight">중요도 가중치 30%</span>
+        </div>
+        <div class="core-model-body">
+          <div class="core-model-why">
+            <h4>왜 핵심인가?</h4>
+            <ul>
+              <li>창업 초기 입지 선정 오류가 조기 폐업 원인의 <strong>25%</strong>를 차지</li>
+              <li>상권 입지 분석 결과가 수요 예측(모델2), 고객 특성(모델3), 배달 최적화(모델4), 메뉴 트렌드(모델5)의 <strong>기초 프레임워크</strong>로 활용됨</li>
+              <li>전국 주요 상권 대상 음식업 업종 추천 시스템: 데이터 기반으로 "어디서, 무엇을" 창업할지 결정</li>
+            </ul>
+          </div>
+          <h4>핵심 기술 흐름</h4>
+          <div class="diagram-toolbar">
+            <span class="diagram-zoom-label">크기 조절:</span>
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m1pipe', -0.25)" title="축소 (−25%)">−</button>
+            <input type="range" id="m1pipe-zoom-slider" class="diagram-zoom-slider"
+              min="30" max="400" value="150" step="5"
+              oninput="setDiagramZoomFromSlider('m1pipe', this.value)">
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m1pipe', 0.25)" title="확대 (+25%)">+</button>
+            <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m1pipe')" title="기본값으로">초기화</button>
+            <span id="m1pipe-zoom-pct">150%</span>
+          </div>
+          <div class="diagram-container" id="diagram-m1pipe-container">
+            <div class="diagram-inner" id="diagram-m1pipe-inner">
+              <div class="mermaid">
+flowchart LR
+  A["유동인구·매출 밀도\n경쟁 점포 밀도 입력"] --> B["공간제약 클러스터링\nSKATER / REDCAP / AZP\n상권 경계 자동 생성"]
+  B --> C["GBDT·딥러닝\n성장성·매출규모\n안정성·수익성 Axis별 점수"]
+  C --> D["XAI\n추천 근거 자연어\n리포트 자동 생성"]
+  style A fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+  style B fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+  style C fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+  style D fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+              </div>
+            </div>
+          </div>
+          <table style="margin-top:16px;">
+            <thead>
+              <tr><th>구분</th><th>1차년도 목표</th><th>2차년도 목표</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>성과 지표</td>
+                <td>MAPE 30% 이하</td>
+                <td>MAPE 20% 이하</td>
+              </tr>
+              <tr>
+                <td>평가 방법</td>
+                <td>과거 창업 사례 Back Test (1,000개 이상 입지)</td>
+                <td>공인시험기관(TTA) 검증</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 핵심 모델7 -->
+      <div class="core-model-block">
+        <div class="core-model-header operation">
+          <span class="core-model-badge operation">운영 단계 대표</span>
+          <h3><a href="model_descriptions/model7.html" style="color:#0d3a8a; text-decoration:none;">핵심 모델7 — 재무 진단</a></h3>
+          <span class="core-model-weight">중요도 가중치 40%</span>
+        </div>
+        <div class="core-model-body">
+          <div class="core-model-why">
+            <h4>왜 핵심인가?</h4>
+            <ul>
+              <li>중요도 가중치 <strong>40%</strong> — 핵심 3개 모델 중 가장 높은 비중</li>
+              <li>소상공인이 가장 취약한 재무 관리 영역을 AI가 전문가 수준으로 자동 지원</li>
+              <li>모델8(경영 상태 진단)의 필수 선행 조건 — 재무 진단 결과가 경영 상태 점수화의 입력으로 사용</li>
+              <li>AI 환각(Hallucination) 방지 설계: 입력 데이터·재무 규칙을 벗어난 추론을 구조적으로 차단</li>
+            </ul>
+          </div>
+          <h4>핵심 기술 흐름</h4>
+          <div class="diagram-toolbar">
+            <span class="diagram-zoom-label">크기 조절:</span>
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m7pipe', -0.25)" title="축소 (−25%)">−</button>
+            <input type="range" id="m7pipe-zoom-slider" class="diagram-zoom-slider"
+              min="30" max="400" value="150" step="5"
+              oninput="setDiagramZoomFromSlider('m7pipe', this.value)">
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m7pipe', 0.25)" title="확대 (+25%)">+</button>
+            <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m7pipe')" title="기본값으로">초기화</button>
+            <span id="m7pipe-zoom-pct">150%</span>
+          </div>
+          <div class="diagram-container" id="diagram-m7pipe-container">
+            <div class="diagram-inner" id="diagram-m7pipe-inner">
+              <div class="mermaid">
+flowchart LR
+  A["세무 기장 파일\n국세청 사업자 정보\n카드 매출 입력"] --> B["재무 데이터 분석 엔진\n거래 검증·계정과목\n계층구조화"]
+  B --> C["지식그래프 기반\n재무 규칙 시스템\nRDF 트리플 구조"]
+  C --> D["AI 환각방지\n제약적 추론 엔진\n수치 검증 모듈"]
+  D --> E["현금흐름 예측\n재무 진단 리포트\n자동 생성"]
+  style A fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style B fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style C fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style D fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style E fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+              </div>
+            </div>
+          </div>
+          <table style="margin-top:16px;">
+            <thead>
+              <tr><th>구분</th><th>1차년도 목표</th><th>2차년도 목표</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>성과 지표</td>
+                <td>Accuracy 70% (재무 전문가 답안 대비 일치율)</td>
+                <td>Accuracy 80% (일치율 0.5 이상)</td>
+              </tr>
+              <tr>
+                <td>평가 방법</td>
+                <td>20개 사업장 파일럿, 전문가 검증</td>
+                <td>공인시험기관(TTA) + 회계법인 자문</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 핵심 모델9 -->
+      <div class="core-model-block">
+        <div class="core-model-header strategy">
+          <span class="core-model-badge strategy">전략 단계 대표</span>
+          <h3><a href="model_descriptions/model9.html" style="color:#4a0e6e; text-decoration:none;">핵심 모델9 — 경영 전략 추천 (통합 허브)</a></h3>
+          <span class="core-model-weight">중요도 가중치 30%</span>
+        </div>
+        <div class="core-model-body">
+          <div class="core-model-why">
+            <h4>왜 핵심인가?</h4>
+            <ul>
+              <li>모델1~8의 분석 결과를 <strong>모두 통합</strong>하여 실행 가능한 종합 전략을 자동 생성하는 최종 출력 모델</li>
+              <li>LLM 기반 자연어 생성으로 디지털 리터러시가 낮은 소상공인도 이해 가능한 컨설팅 보고서 산출</li>
+              <li>전문 컨설팅 접근성 문제 해결: 비용 부담 없이 준전문가 수준의 경영 전략 제공</li>
+            </ul>
+          </div>
+          <h4>핵심 기술 흐름</h4>
+          <div class="diagram-toolbar">
+            <span class="diagram-zoom-label">크기 조절:</span>
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m9pipe', -0.25)" title="축소 (−25%)">−</button>
+            <input type="range" id="m9pipe-zoom-slider" class="diagram-zoom-slider"
+              min="30" max="400" value="150" step="5"
+              oninput="setDiagramZoomFromSlider('m9pipe', this.value)">
+            <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m9pipe', 0.25)" title="확대 (+25%)">+</button>
+            <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m9pipe')" title="기본값으로">초기화</button>
+            <span id="m9pipe-zoom-pct">150%</span>
+          </div>
+          <div class="diagram-container" id="diagram-m9pipe-container">
+            <div class="diagram-inner" id="diagram-m9pipe-inner">
+              <div class="mermaid">
+flowchart LR
+  A["모델1~8 분석결과\n전체 통합"] --> B["업종별 성공 사례 DB\n유사 사례 기반\n전략 추천"]
+  B --> C["LLM 기반 4대 전략\n영역 종합 생성\n매출·운영효율·리스크·경쟁력"]
+  C --> D["컨설팅 보고서 PDF\n7~8페이지\n자동 생성"]
+  style A fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+  style B fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+  style C fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+  style D fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+              </div>
+            </div>
+          </div>
+          <table style="margin-top:16px;">
+            <thead>
+              <tr><th>구분</th><th>1차년도 목표</th><th>2차년도 목표</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>성과 지표</td>
+                <td>Accuracy 69% (전략 전문가 답안 대비 방향성 일치율)</td>
+                <td>Accuracy 79% (방향성 일치 0.8 이상)</td>
+              </tr>
+              <tr>
+                <td>평가 방법</td>
+                <td>100개 이상 사업장, 9개 항목 × 900개 평가</td>
+                <td>공인시험기관(TTA) + 경영 전문가 자문</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 섹션3: 9개 모델 연계 흐름도 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>9개 모델 연계 흐름도</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('linkage', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="linkage-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('linkage', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('linkage', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('linkage')" title="기본값으로">초기화</button>
+        <span id="linkage-zoom-pct">150%</span>
+      </div>
+
+      <div class="diagram-container" id="diagram-linkage-container">
+        <div class="diagram-inner" id="diagram-linkage-inner">
+          <div class="mermaid">
+flowchart TD
+  DB["🗄️ 데이터 기반\n소상공인365 통합DB + 민간 결제/운영 데이터\n1차년도 7천만 건 → 2차년도 1억 건"]
+
+  subgraph startup["창업 지원 AI (모델1~5)"]
+    M1["모델1\n상권 입지 분석"] --> M2["모델2\n수요 예측"]
+    M1 --> M3["모델3\n고객 특성 분석"]
+    M1 --> M4["모델4\n배달 최적화"]
+    M1 --> M5["모델5\n메뉴 트렌드"]
+  end
+
+  subgraph operation["운영 지원 AI (모델6~8)"]
+    M6["모델6\n생존 예측"]
+    M7["모델7\n재무 진단"] --> M8["모델8\n경영 상태 진단"]
+  end
+
+  M9["⭐ 모델9\n경영 전략 추천\n통합 허브 (모델1~8 결과 통합)"]
+  OUT["📊 출력\n컨설팅 보고서 PDF\n인포그래픽 대시보드"]
+
+  DB --> startup
+  DB --> operation
+  startup --> M9
+  operation --> M9
+  M9 --> OUT
+
+  click M1 "model_descriptions/model1.html"
+  click M2 "model_descriptions/model2.html"
+  click M3 "model_descriptions/model3.html"
+  click M4 "model_descriptions/model4.html"
+  click M5 "model_descriptions/model5.html"
+  click M6 "model_descriptions/model6.html"
+  click M7 "model_descriptions/model7.html"
+  click M8 "model_descriptions/model8.html"
+  click M9 "model_descriptions/model9.html"
+
+  style startup fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+  style operation fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style M9 fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box info" style="margin-top:16px;">
+        각 모델 노드를 클릭하면 해당 모델 상세 페이지로 이동합니다. (Mermaid click 기능 활성화 필요)
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 섹션4: 9개 AI 모델 전체 상세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🤖</span>
+      <h2>9개 AI 모델 전체 상세</h2>
+    </div>
+    <div class="section-body">
+
+      <div style="margin-bottom:16px;">
+        <span class="category-label startup">창업 지원 AI (모델1~5)</span>
+        <span class="category-label operation">운영 지원 AI (모델6~8)</span>
+        <span class="category-label strategy">전략 지원 AI (모델9)</span>
+      </div>
+
+      <div class="model-grid">
+
+        <!-- 모델1 -->
+        <a href="model_descriptions/model1.html" class="model-card startup">
+          <div class="model-number">모델 1 ★ 핵심 — 중요도 가중치 30% | 어니스트에이아이</div>
+          <h3>[창업 지원 AI] 상권 입지 경쟁력 분석</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>창업 후보 지역의 성장성·매출규모·안정성·수익성을 종합 평가하여 성공 확률 높은 입지 추천</td></tr>
+              <tr><td>핵심 기술</td><td>공간제약 클러스터링(SKATER·REDCAP·AZP) / H3 격자 기반 공간 단위 분석 / GBDT·딥러닝 회귀·분류 / XAI 입지 분석 리포트</td></tr>
+              <tr><td>주요 입력</td><td>유동인구, 상주·직장 인구, 매출 밀도, 경쟁 점포 밀도, 교통 접근성</td></tr>
+              <tr><td>성과 지표</td><td>MAPE (매출 크기·증감·변동성)</td></tr>
+              <tr><td>1차년도 목표</td><td>MAPE 30% 이하</td></tr>
+              <tr><td>2차년도 목표</td><td>MAPE 20% 이하</td></tr>
+              <tr><td>역할</td><td>모델2~5(수요·고객·배달·메뉴)의 기초 프레임워크 제공</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델2 -->
+        <a href="model_descriptions/model2.html" class="model-card startup">
+          <div class="model-number">모델 2 | 어니스트에이아이</div>
+          <h3>[창업 지원 AI] 수요 예측 (매출)</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>사업장 단위 시간대별·요일별 매출 수요 예측으로 인력배치·영업시간 최적화 지원</td></tr>
+              <tr><td>핵심 기술</td><td>ARIMA/VAR 시계열 모델 + XGBoost·LightGBM 앙상블 / 계절성 분해·정상성 확보 / Rolling-origin backtest</td></tr>
+              <tr><td>주요 입력</td><td>매출·주문 시계열, 요일·공휴일 정보, 상권 특성</td></tr>
+              <tr><td>성과 지표</td><td>MAPE</td></tr>
+              <tr><td>1차년도 목표</td><td>MAPE 30% 이내</td></tr>
+              <tr><td>2차년도 목표</td><td>MAPE 20% 이내</td></tr>
+              <tr><td>예측 범위</td><td>1일 ~ 2주 단기 예측</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델3 -->
+        <a href="model_descriptions/model3.html" class="model-card startup">
+          <div class="model-number">모델 3 | 핀다</div>
+          <h3>[창업 지원 AI] 고객 특성 분석</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>타겟 고객 군집화·프로파일링 및 군집별 마케팅 전략 제안</td></tr>
+              <tr><td>핵심 기술</td><td>통계적 머신러닝 기반 고객 군집화 / Coverage 최적화 / XAI 기반 고객 특성 분석 / (2차년도) LLM 기반 마케팅 전략 생성</td></tr>
+              <tr><td>주요 입력</td><td>성별·연령대·생활단계·취미/관심사 등 방문고객 특성 데이터</td></tr>
+              <tr><td>성과 지표</td><td>Coverage (각 군집이 전체 고객의 최소 N% 포함)</td></tr>
+              <tr><td>1차년도 목표</td><td>Coverage 8%</td></tr>
+              <tr><td>2차년도 목표</td><td>Coverage 10%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델4 -->
+        <a href="model_descriptions/model4.html" class="model-card startup">
+          <div class="model-number">모델 4 | 핀다</div>
+          <h3>[창업 지원 AI] 배달 최적화</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>시간대별 배달 집중지역 예측 및 배달원 배치·배달 권역 최적화</td></tr>
+              <tr><td>핵심 기술</td><td>지리적·시간대별 배달 패턴 분석 / 통계적 머신러닝 기반 집중지역 예측 / (2차년도) 지식그래프 + LLM 기반 배달 전략 자동 생성</td></tr>
+              <tr><td>주요 입력</td><td>상권 내 배달 관련 데이터, 주문 분포, 시간대별 수요</td></tr>
+              <tr><td>성과 지표</td><td>배달 집중지역 주문건수 포착률</td></tr>
+              <tr><td>1차년도 목표</td><td>포착률 60%</td></tr>
+              <tr><td>2차년도 목표</td><td>포착률 80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델5 -->
+        <a href="model_descriptions/model5.html" class="model-card startup">
+          <div class="model-number">모델 5 | 핀다</div>
+          <h3>[창업 지원 AI] 메뉴 트렌드</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>메뉴별 트렌드 분석·추천으로 메뉴 구성 및 가격 전략 제안</td></tr>
+              <tr><td>핵심 기술</td><td>메뉴명 표준화·카테고리 자동 분류 / 월별 성장률·계절성 분석 / 트렌드 메뉴 식별 기준(성장률 30% 이상) / (2차년도) LLM 기반 메뉴 제안 시스템</td></tr>
+              <tr><td>주요 입력</td><td>POS 상품별 매출 데이터, 메뉴·카테고리·단가·판매수량</td></tr>
+              <tr><td>성과 지표</td><td>추천 메뉴와 실제 매출 추이의 Sales Correlation</td></tr>
+              <tr><td>1차년도 목표</td><td>Correlation 0.5 이내</td></tr>
+              <tr><td>2차년도 목표</td><td>Correlation 0.6 이내</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델6 -->
+        <a href="model_descriptions/model6.html" class="model-card operation">
+          <div class="model-number">모델 6 | 어니스트에이아이</div>
+          <h3>[운영 지원 AI] 생존 예측 (폐업 리스크)</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>6~12개월 후 폐업 위험 조기 진단·경보 및 생존 확률 예측</td></tr>
+              <tr><td>핵심 기술</td><td>이진 분류 기반 생존 예측 모델 / XGBoost·LightGBM·딥러닝 앙상블 / Rolling window 시계열 누수 방지 / 업종별 세그멘테이션 / (2차년도) 앙상블 고도화·업종별 민감도 조정</td></tr>
+              <tr><td>주요 입력</td><td>매출·거래 시계열, 객단가, 고객 방문 패턴, 상권 특성, 경쟁 점포 밀도</td></tr>
+              <tr><td>성과 지표</td><td>Recall (실제 폐업 중 예측 성공률) + C-Index</td></tr>
+              <tr><td>1차년도 목표</td><td>Recall 70%</td></tr>
+              <tr><td>2차년도 목표</td><td>Recall 80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델7 -->
+        <a href="model_descriptions/model7.html" class="model-card operation">
+          <div class="model-number">모델 7 ★ 핵심 — 중요도 가중치 40% | 핀다</div>
+          <h3>[운영 지원 AI] 재무 진단</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>세무 기장 파일 기반 AI 재무 자동 분석, 현금흐름 예측, 경영 의사결정 지원</td></tr>
+              <tr><td>핵심 기술</td><td>재무 데이터 분석 엔진 (거래 검증·계정과목 계층구조화) / 지식그래프 기반 재무 규칙 시스템(RDF 프레임워크·트리플 구조) / AI 환각 방지 제약적 추론 엔진 / 자가 진화 업종별 템플릿 학습 / (2차년도) 시나리오 분기 시스템</td></tr>
+              <tr><td>주요 입력</td><td>국세청 사업자 정보, 여신금융협회 카드 매출, 세무 기장 파일</td></tr>
+              <tr><td>성과 지표</td><td>Accuracy (재무 전문가 답안 대비 논리적 일치율)</td></tr>
+              <tr><td>1차년도 목표</td><td>Accuracy 70%</td></tr>
+              <tr><td>2차년도 목표</td><td>Accuracy 80% (일치율 0.5 이상)</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델8 -->
+        <a href="model_descriptions/model8.html" class="model-card operation">
+          <div class="model-number">모델 8 | 핀다</div>
+          <h3>[전략 지원 AI] 경영 상태 진단</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>종합 경영 상태 점수화, 이상치 탐지, 벤치마크 비교로 개선 영역 도출</td></tr>
+              <tr><td>핵심 기술</td><td>모델7 재무진단 출력 기반 지표 계산 / 경영 상태 점수화 (자금 건전성·수익성·안정성·성장성, 100점 만점) / 급격한 변동 이상치 탐지·원인 분석 / (2차년도) AI 리포트 자동 생성·실시간 대시보드·조기 경보</td></tr>
+              <tr><td>주요 입력</td><td>모델7 재무진단 결과, 과거·미래 예측 재무 데이터</td></tr>
+              <tr><td>성과 지표</td><td>Accuracy (경영 전문가 답안 대비 Z-score Consistency)</td></tr>
+              <tr><td>1차년도 목표</td><td>Accuracy 70%</td></tr>
+              <tr><td>2차년도 목표</td><td>Z-score Consistency 85% 이상</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델9 -->
+        <a href="model_descriptions/model9.html" class="model-card strategy">
+          <div class="model-number">모델 9 ★ 핵심 — 중요도 가중치 30% | 핀다</div>
+          <h3>[전략 지원 AI] 경영 전략 추천 (통합)</h3>
+          <div class="model-meta">
+            <table>
+              <tr><td>목적</td><td>모델1~8의 분석 결과를 통합하여 실행 가능한 종합 경영 전략·컨설팅 보고서 자동 생성</td></tr>
+              <tr><td>핵심 기술</td><td>모델1~8 분석 결과 통합 프레임워크 / LLM 기반 자연어 전략 리포트 생성 / 업종별 성공 사례 DB 유사 사례 추천 / 4대 전략 영역 통합 (매출·운영효율·리스크·장기경쟁력) / (2차년도) 업종별 성공 사례 기반 실시간 전략 추천</td></tr>
+              <tr><td>통합 입력</td><td>모델1~8 전체 분석 결과 (상권입지+수요예측+고객특성+배달최적화+메뉴트렌드+생존예측+재무진단+경영상태)</td></tr>
+              <tr><td>성과 지표</td><td>Accuracy (전략 전문가 답안 대비 방향성 일치율)</td></tr>
+              <tr><td>1차년도 목표</td><td>Accuracy 69%</td></tr>
+              <tr><td>2차년도 목표</td><td>Accuracy 79% (방향성 일치 0.8 이상)</td></tr>
+            </table>
+          </div>
+        </a>
+
+      </div><!-- /model-grid -->
+
+    </div>
+  </div>
+
+  <!-- 섹션5: 모델 간 연계 구조 — 4대 전략 영역 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>모델 간 연계 구조 — 4대 전략 영역</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="info-box success" style="margin-bottom:20px;">
+        <strong>모델9 경영 전략 추천</strong>은 모델1~8의 분석 결과를 <strong>모두 통합</strong>하여 4대 전략 영역별 실행 가이드를 자동 생성합니다.
+      </div>
+
+      <h3 style="margin-top:0;">4대 전략 영역 (모델9 출력)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>전략 영역</th>
+            <th>활용 모델</th>
+            <th>핵심 액션</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>매출 전략</strong></td>
+            <td>
+              <a href="model_descriptions/model3.html">모델3</a>,
+              <a href="model_descriptions/model4.html">모델4</a>,
+              <a href="model_descriptions/model5.html">모델5</a>
+            </td>
+            <td>트렌드 메뉴 도입, 고객 타깃 마케팅, 배달 권역 확대</td>
+          </tr>
+          <tr>
+            <td><strong>운영 효율화</strong></td>
+            <td>
+              <a href="model_descriptions/model2.html">모델2</a>,
+              <a href="model_descriptions/model7.html">모델7</a>,
+              <a href="model_descriptions/model8.html">모델8</a>
+            </td>
+            <td>인력배치 최적화, 영업시간 조정, 불필요한 지출 제거</td>
+          </tr>
+          <tr>
+            <td><strong>리스크 관리</strong></td>
+            <td>
+              <a href="model_descriptions/model6.html">모델6</a>,
+              <a href="model_descriptions/model7.html">모델7</a>,
+              <a href="model_descriptions/model8.html">모델8</a>
+            </td>
+            <td>폐업 위험 대응, 현금흐름 개선, 이상 지출 관리</td>
+          </tr>
+          <tr>
+            <td><strong>장기 경쟁력 강화</strong></td>
+            <td>
+              <a href="model_descriptions/model1.html">모델1</a>,
+              <a href="model_descriptions/model3.html">모델3</a>,
+              <a href="model_descriptions/model5.html">모델5</a>
+            </td>
+            <td>입지 경쟁력 강화, 고객 충성도 향상, 메뉴 포트폴리오 다각화</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션6: 성과 지표 요약 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>성과 지표 요약</h2>
+    </div>
+    <div class="section-body">
+      <table class="metric-table">
+        <thead>
+          <tr>
+            <th>모델</th>
+            <th>지표</th>
+            <th>1차년도 목표 (2026)</th>
+            <th>2차년도 목표 (2027)</th>
+            <th>중요도 가중치</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#e8f5e9;">
+            <td><strong><a href="model_descriptions/model1.html">모델1 상권 입지 분석 ★</a></strong></td>
+            <td>MAPE</td>
+            <td>30% 이하</td>
+            <td>20% 이하</td>
+            <td><strong>30%</strong></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model2.html">모델2 수요 예측</a></td>
+            <td>MAPE</td>
+            <td>30% 이내</td>
+            <td>20% 이내</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model3.html">모델3 고객 특성 분석</a></td>
+            <td>Coverage</td>
+            <td>8%</td>
+            <td>10%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model4.html">모델4 배달 최적화</a></td>
+            <td>포착률</td>
+            <td>60%</td>
+            <td>80%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model5.html">모델5 메뉴 트렌드</a></td>
+            <td>Correlation</td>
+            <td>0.5 이내</td>
+            <td>0.6 이내</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model6.html">모델6 생존 예측</a></td>
+            <td>Recall</td>
+            <td>70%</td>
+            <td>80%</td>
+            <td></td>
+          </tr>
+          <tr style="background:#e3f2fd;">
+            <td><strong><a href="model_descriptions/model7.html">모델7 재무 진단 ★</a></strong></td>
+            <td>Accuracy</td>
+            <td>70%</td>
+            <td>80%</td>
+            <td><strong>40%</strong></td>
+          </tr>
+          <tr>
+            <td><a href="model_descriptions/model8.html">모델8 경영 상태 진단</a></td>
+            <td>Accuracy</td>
+            <td>70%</td>
+            <td>80%</td>
+            <td></td>
+          </tr>
+          <tr style="background:#f3e5f5;">
+            <td><strong><a href="model_descriptions/model9.html">모델9 경영 전략 추천 ★</a></strong></td>
+            <td>Accuracy</td>
+            <td>69%</td>
+            <td>79%</td>
+            <td><strong>30%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box note" style="margin-top:16px;">
+        ★ 핵심 대표 모델 (중요도 가중치 <strong>30:40:30</strong>) — 모든 모델 공인시험기관(TTA) 최종 검증 완료 목표
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션7: 연차별 AI 솔루션 구성 및 사용자 만족도 테스트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📅</span>
+      <h2>연차별 AI 솔루션 구성 및 사용자 만족도 테스트</h2>
+    </div>
+    <div class="section-body">
+
+      <div class="timeline">
+
+        <!-- 1차년도 -->
+        <div class="timeline-item">
+          <div class="timeline-dot year1"></div>
+          <div class="timeline-year-tag year1">1차년도 (2026) — 상권 분석 AI 솔루션</div>
+          <div class="timeline-content year1">
+
+            <div class="info-box success" style="margin-bottom:16px;">
+              음식업 43개 중분류 중심 MVP 수준 구현 → 사전테스트(베타) 운영
+            </div>
+
+            <h3>상권 분석 AI 솔루션 (1건)</h3>
+            <table>
+              <thead>
+                <tr><th>항목</th><th>내용</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>포함 모델</strong></td>
+                  <td>
+                    <a href="model_descriptions/model1.html">모델1 상권 입지 분석</a> +
+                    <a href="model_descriptions/model2.html">모델2 수요 예측</a> +
+                    <a href="model_descriptions/model3.html">모델3 고객 특성 분석</a> +
+                    <a href="model_descriptions/model4.html">모델4 배달 최적화</a> +
+                    <a href="model_descriptions/model5.html">모델5 메뉴 트렌드</a>
+                  </td>
+                </tr>
+                <tr><td><strong>적용 범위</strong></td><td>음식업 중분류 43개 업종</td></tr>
+                <tr><td><strong>서비스 방식</strong></td><td>웹 기반 분석 대시보드 + PDF 리포트 다운로드</td></tr>
+                <tr><td><strong>주요 산출물</strong></td><td>입지 추천 리포트 / 수요 예측 리포트 / 고객 분석 리포트 / 배달 전략 리포트</td></tr>
+              </tbody>
+            </table>
+
+            <h4>현장 적용 방식 — 사전테스트 운영</h4>
+            <ul>
+              <li><strong>대상</strong>: 소상공인 · 예비창업자 · 컨설턴트</li>
+              <li><strong>방법</strong>: 사전테스트(베타 기반) 실시 → 만족도 조사 → 개선사항 도출</li>
+              <li><strong>운영</strong>: 사업장 경영 상태 시각화 통계 + 생성형 AI 기반 컨설팅 보고서 자동 생성 + 분석 이력 저장·비교 기능</li>
+            </ul>
+
+            <h4>사용자 만족도 목표 (1차년도)</h4>
+            <table>
+              <thead>
+                <tr><th>구분</th><th>목표</th><th>측정 방법</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>베타(사전) 전반적 만족도</td>
+                  <td><strong>70점 이상</strong></td>
+                  <td>정량 설문</td>
+                </tr>
+                <tr>
+                  <td>모델1 파일럿 만족도</td>
+                  <td>5점 만점 중 3.5점 이상</td>
+                  <td>추천 정확도·설명 이해도·실용성·전반적 만족도</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+        <!-- 2차년도 -->
+        <div class="timeline-item">
+          <div class="timeline-dot year2"></div>
+          <div class="timeline-year-tag year2">2차년도 (2027) — 2건 신규 구축</div>
+          <div class="timeline-content year2">
+
+            <div class="info-box info" style="margin-bottom:16px;">
+              1차년도 모델 고도화 + 247개 전 업종 확장 + 대국민 서비스 오픈 수준 안정화
+            </div>
+
+            <h4>① 생존 예측 AI 솔루션</h4>
+            <table>
+              <thead>
+                <tr><th>항목</th><th>내용</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>포함 모델</strong></td><td><a href="model_descriptions/model6.html">모델6 생존 예측</a> (고도화)</td></tr>
+                <tr><td><strong>핵심 목표</strong></td><td>폐업 위험 조기 감지 — Recall 80% 달성</td></tr>
+                <tr><td><strong>적용 범위</strong></td><td>전체 업종 소상공인 (전국 서비스)</td></tr>
+                <tr><td><strong>서비스 방식</strong></td><td>웹 기반 실시간 대시보드 + 조기 경보 알림</td></tr>
+                <tr><td><strong>주요 산출물</strong></td><td>생존 위험도 대시보드 / 조기 경보 알림 / 6개월·12개월 단위 폐업 위험 예측</td></tr>
+                <tr><td><strong>고도화 내용</strong></td><td>앙상블 모델 고도화, 업종별 맞춤형 민감도 조정, 실시간 위험 모니터링</td></tr>
+              </tbody>
+            </table>
+
+            <h4>② 경영 분석 AI 솔루션</h4>
+            <table>
+              <thead>
+                <tr><th>항목</th><th>내용</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>포함 모델</strong></td>
+                  <td>
+                    <a href="model_descriptions/model7.html">모델7 재무 진단</a> +
+                    <a href="model_descriptions/model8.html">모델8 경영 상태 진단</a> +
+                    <a href="model_descriptions/model9.html">모델9 경영 전략 추천</a>
+                  </td>
+                </tr>
+                <tr><td><strong>핵심 목표</strong></td><td>재무·경영·전략 통합 시스템 완성 — 각 모델 Accuracy 80% 달성</td></tr>
+                <tr><td><strong>적용 범위</strong></td><td>전체 업종 소상공인 (전국 서비스)</td></tr>
+                <tr><td><strong>서비스 방식</strong></td><td>웹 기반 통합 대시보드 + 실시간 모니터링·알림 + PDF 리포트 + API 연계 서비스</td></tr>
+                <tr><td><strong>주요 산출물</strong></td><td>재무 진단 리포트 / 현금흐름 예측 차트 / 시나리오 분석 결과 / 경영 상태 종합 리포트 / 종합 경영 전략 리포트 / 전략별 실행 계획 / 유사 성공 사례 분석</td></tr>
+                <tr><td><strong>기대 효과</strong></td><td>재무 의사결정 전문가 수준 도달 / 수익성 25% 개선 / 경영 성과 30% 개선</td></tr>
+              </tbody>
+            </table>
+
+            <h4>현장 적용 방식 — 베타운영 → 서비스 오픈 준비</h4>
+            <ul>
+              <li>1차년도 베타 결과 기반 모델 고도화 및 247개 업종 확장</li>
+              <li>베타테스트 운영 → 성과지표 달성 수준 반복 검증 → 현장 피드백 기반 개선 반복</li>
+              <li>'27년 상반기 대국민 오픈을 목표로 모델 모니터링·드리프트 대응·보안 준수 포함 운영 안정화</li>
+            </ul>
+
+            <h4>사용자 만족도 목표 (2차년도)</h4>
+            <table>
+              <thead>
+                <tr><th>구분</th><th>목표</th><th>측정 방법</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>본 서비스 전반적 만족도</td>
+                  <td><strong>80점 이상</strong></td>
+                  <td>정량 설문 + 정성 인터뷰</td>
+                </tr>
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+
+      </div><!-- /timeline -->
+
+      <h3 style="margin-top:32px; margin-bottom:12px;">솔루션 전체 로드맵 요약</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>1차년도 (2026)</th>
+            <th>2차년도 (2027)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>솔루션 수</strong></td>
+            <td>1건 (상권 분석 AI)</td>
+            <td>2건 (생존 예측 AI + 경영 분석 AI)</td>
+          </tr>
+          <tr>
+            <td><strong>적용 모델</strong></td>
+            <td>모델1~5</td>
+            <td>모델6 고도화 / 모델7·8·9 통합</td>
+          </tr>
+          <tr>
+            <td><strong>적용 업종</strong></td>
+            <td>음식업 43개</td>
+            <td>전체 247개</td>
+          </tr>
+          <tr>
+            <td><strong>운영 방식</strong></td>
+            <td>사전테스트(베타)</td>
+            <td>베타→본 서비스 오픈</td>
+          </tr>
+          <tr>
+            <td><strong>만족도 목표</strong></td>
+            <td>70점 이상</td>
+            <td><strong>80점 이상</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- 섹션8: 사업 단계별 로드맵 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🗺️</span>
+      <h2>사업 단계별 로드맵</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>단계</th>
+            <th>시기</th>
+            <th>핵심 내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1차년도 MVP</strong></td>
+            <td>2026</td>
+            <td>음식업(43개 중분류) 중심 9개 모델 MVP 개발·사전테스트 실증</td>
+          </tr>
+          <tr>
+            <td><strong>1차년도 검증</strong></td>
+            <td>2026 하반기</td>
+            <td>성과지표 1차 목표치 달성 + 공인시험기관 검증 준비 완료</td>
+          </tr>
+          <tr>
+            <td><strong>2차년도 고도화</strong></td>
+            <td>2027</td>
+            <td>247개 업종 확장, LLM 설명력 강화, 앙상블 정확도 향상</td>
+          </tr>
+          <tr>
+            <td><strong>2차년도 오픈</strong></td>
+            <td>2027 상반기</td>
+            <td>베타운영 → 공인시험기관 최종 검증 → 소상공인365 대국민 서비스 오픈</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션9: 참여 기관별 담당 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🏢</span>
+      <h2>참여 기관별 담당</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>기관</th>
+            <th>담당 모델</th>
+            <th>역할</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>어니스트에이아이</strong></td>
+            <td>
+              <a href="model_descriptions/model1.html">모델1</a>,
+              <a href="model_descriptions/model2.html">모델2</a>,
+              <a href="model_descriptions/model6.html">모델6</a>
+            </td>
+            <td>상권 분석·수요 예측·생존 예측 (공간·시계열 ML)</td>
+          </tr>
+          <tr>
+            <td><strong>핀다</strong></td>
+            <td>
+              <a href="model_descriptions/model3.html">모델3</a>,
+              <a href="model_descriptions/model4.html">모델4</a>,
+              <a href="model_descriptions/model5.html">모델5</a>,
+              <a href="model_descriptions/model7.html">모델7</a>,
+              <a href="model_descriptions/model8.html">모델8</a>,
+              <a href="model_descriptions/model9.html">모델9</a>
+            </td>
+            <td>고객·배달·메뉴·재무·경영 진단·전략 추천 (지식그래프·LLM)</td>
+          </tr>
+          <tr>
+            <td><strong>쿠콘</strong></td>
+            <td>데이터 인프라</td>
+            <td>POS사 데이터 연계 (1차년도 2개사 → 2차년도 4개사)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 AI 기반 창업·경영 컨설팅 자동화 솔루션
+  <div class="pdf-hint">PDF 저장: 브라우저 메뉴 → 인쇄 (Ctrl+P) → "PDF로 저장" 선택</div>
+</footer>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ──
+   사용법: adjustDiagramZoom('name', ±0.25) / resetDiagramZoom('name')
+   각 Mermaid 다이어그램은 반드시 id="diagram-{name}-container / -inner" 구조를 따른다.
+   범위: 30% ~ 400%, 기본값: 150%
+*/
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+/* Mermaid 렌더링 완료 후 모든 다이어그램 초기 줌 적용 */
+document.addEventListener('DOMContentLoaded', function() {
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  ['m1pipe', 'm7pipe', 'm9pipe', 'linkage'].forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

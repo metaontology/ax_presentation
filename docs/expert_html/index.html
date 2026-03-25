@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>공공AX 프로젝트 개요 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad: true, theme: 'default', securityLevel: 'loose'});</script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="index.html" class="active">프로젝트 개요</a>
+  <a href="ax-solution-detail.html">솔루션 상세</a>
+  <a href="model_descriptions/index.html">모델 개요</a>
+  <a href="qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <span class="current">홈</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>공공AX 프로젝트 — 소상공인 AI 컨설팅 솔루션</h1>
+  <div class="subtitle">데이터로 창업을 결정하고 → AI로 경영을 진단하고 → LLM으로 전략을 만든다</div>
+</div>
+
+<main>
+
+  <!-- 섹션1: 문제-해결 대응표 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>왜 만드나 — 문제와 해결</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>문제</th>
+            <th>AI 해결</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>소상공인 폐업률 9% (연간 약 90만 개 폐업)</td>
+            <td>생존 예측 모델(모델6)로 6~12개월 전 조기 경보</td>
+          </tr>
+          <tr>
+            <td>입지 실패가 조기 폐업 원인의 25%</td>
+            <td>상권 입지 분석(모델1)으로 과학적 입지 선정</td>
+          </tr>
+          <tr>
+            <td>재무 관리 역량 부족 → 현금흐름 악화</td>
+            <td>재무 진단(모델7)으로 AI 자동 분석</td>
+          </tr>
+          <tr>
+            <td>전문 컨설팅 비용 부담 · 접근 어려움</td>
+            <td>경영 전략 추천(모델9)으로 LLM 보고서 자동 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션2: 전체 시스템 구조도 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>전체 구조 한눈에 — 시스템 구조도</h2>
+    </div>
+    <div class="section-body">
+      <!-- 줌 컨트롤 -->
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustSystemZoom(-0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="system-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setSystemZoomFromSlider(this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustSystemZoom(0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetSystemZoom()" title="기본값으로">초기화</button>
+        <span id="system-zoom-pct">150%</span>
+      </div>
+
+      <div class="diagram-container" id="diagram-system-container">
+        <div class="diagram-inner" id="diagram-system-inner">
+        <div class="mermaid">
+flowchart LR
+  DB["🗄️ 데이터 기반\n소상공인365 통합DB\n카드·VAN·POS 민간 데이터\n(1차 7천만 건 → 2차 1억 건)"]
+
+  subgraph startup["창업 지원 AI (모델1~5)"]
+    M1["모델1\n상권 입지 분석"]
+    M2["모델2\n수요 예측"]
+    M3["모델3\n고객 특성 분석"]
+    M4["모델4\n배달 최적화"]
+    M5["모델5\n메뉴 트렌드"]
+  end
+
+  subgraph operation["운영 지원 AI (모델6~8)"]
+    M6["모델6\n생존 예측"]
+    M7["모델7\n재무 진단"]
+    M8["모델8\n경영 상태 진단"]
+  end
+
+  subgraph strategy["전략 지원 AI (모델9)"]
+    M9["모델9\n경영 전략 추천\n(모델1~8 통합)"]
+  end
+
+  OUT["📊 출력\n인포그래픽 대시보드\n컨설팅 보고서(PDF)\n7~8페이지 자동 생성"]
+
+  DB --> startup
+  DB --> operation
+  startup --> strategy
+  operation --> strategy
+  strategy --> OUT
+
+  style startup fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+  style operation fill:#e3f2fd,stroke:#1565c0,color:#0d3a8a
+  style strategy fill:#f3e5f5,stroke:#6a1b9a,color:#4a0e6e
+        </div>
+        </div><!-- /diagram-inner -->
+      </div><!-- /diagram-container -->
+    </div>
+  </div>
+
+  <!-- 섹션3: 9개 모델 개요 카드 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🤖</span>
+      <h2>9개 모델 한눈에</h2>
+    </div>
+    <div class="section-body">
+      <div style="margin-bottom:16px;">
+        <span class="category-label startup">창업 (모델1~5)</span>
+        <span class="category-label operation">운영 (모델6~8)</span>
+        <span class="category-label strategy">전략 (모델9)</span>
+      </div>
+
+      <div class="model-grid">
+
+        <!-- 모델1 -->
+        <a href="model_descriptions/model1.html" class="model-card startup">
+          <div class="model-number">모델 1 ★ 핵심 — 중요도 가중치 30%</div>
+          <h3>상권 입지 경쟁력 분석</h3>
+          <div class="model-org">담당: 어니스트에이아이</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>MAPE</td></tr>
+              <tr><td>1차년도 목표</td><td>30% 이하</td></tr>
+              <tr><td>2차년도 목표</td><td>20% 이하</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델2 -->
+        <a href="model_descriptions/model2.html" class="model-card startup">
+          <div class="model-number">모델 2</div>
+          <h3>수요 예측 (매출)</h3>
+          <div class="model-org">담당: 어니스트에이아이</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>MAPE</td></tr>
+              <tr><td>1차년도 목표</td><td>30% 이내</td></tr>
+              <tr><td>2차년도 목표</td><td>20% 이내</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델3 -->
+        <a href="model_descriptions/model3.html" class="model-card startup">
+          <div class="model-number">모델 3</div>
+          <h3>고객 특성 분석</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Coverage</td></tr>
+              <tr><td>1차년도 목표</td><td>8%</td></tr>
+              <tr><td>2차년도 목표</td><td>10%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델4 -->
+        <a href="model_descriptions/model4.html" class="model-card startup">
+          <div class="model-number">모델 4</div>
+          <h3>배달 최적화</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>포착률</td></tr>
+              <tr><td>1차년도 목표</td><td>60%</td></tr>
+              <tr><td>2차년도 목표</td><td>80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델5 -->
+        <a href="model_descriptions/model5.html" class="model-card startup">
+          <div class="model-number">모델 5</div>
+          <h3>메뉴 트렌드</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Correlation</td></tr>
+              <tr><td>1차년도 목표</td><td>0.5 이내</td></tr>
+              <tr><td>2차년도 목표</td><td>0.6 이내</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델6 -->
+        <a href="model_descriptions/model6.html" class="model-card operation">
+          <div class="model-number">모델 6</div>
+          <h3>생존 예측 (폐업 리스크)</h3>
+          <div class="model-org">담당: 어니스트에이아이</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Recall</td></tr>
+              <tr><td>1차년도 목표</td><td>70%</td></tr>
+              <tr><td>2차년도 목표</td><td>80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델7 -->
+        <a href="model_descriptions/model7.html" class="model-card operation">
+          <div class="model-number">모델 7 ★ 핵심 — 중요도 가중치 40%</div>
+          <h3>재무 진단</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Accuracy</td></tr>
+              <tr><td>1차년도 목표</td><td>70%</td></tr>
+              <tr><td>2차년도 목표</td><td>80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델8 -->
+        <a href="model_descriptions/model8.html" class="model-card operation">
+          <div class="model-number">모델 8</div>
+          <h3>경영 상태 진단</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Accuracy</td></tr>
+              <tr><td>1차년도 목표</td><td>70%</td></tr>
+              <tr><td>2차년도 목표</td><td>80%</td></tr>
+            </table>
+          </div>
+        </a>
+
+        <!-- 모델9 -->
+        <a href="model_descriptions/model9.html" class="model-card strategy">
+          <div class="model-number">모델 9 ★ 핵심 — 중요도 가중치 30%</div>
+          <h3>경영 전략 추천 (통합 LLM)</h3>
+          <div class="model-org">담당: 핀다</div>
+          <div class="model-meta">
+            <table>
+              <tr><td>지표</td><td>Accuracy</td></tr>
+              <tr><td>1차년도 목표</td><td>69%</td></tr>
+              <tr><td>2차년도 목표</td><td>79%</td></tr>
+            </table>
+          </div>
+        </a>
+
+      </div><!-- /model-grid -->
+
+      <div class="info-box note" style="margin-top:20px;">
+        <strong>★ 핵심 3개 모델</strong> — 중요도 가중치 <strong>30:40:30</strong> (창업 대표: 모델1 / 운영 대표: 모델7 / 전략 대표: 모델9)
+      </div>
+
+      <div style="margin-top:16px; text-align:center;">
+        <a href="model_descriptions/index.html" style="display:inline-block; padding:10px 24px; background:var(--nav-bg-end); color:#fff; border-radius:6px; font-size:14px; font-weight:600; text-decoration:none;">
+          전체 모델 목록 보기 →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션4: 핵심 3개 모델 중요도 가중치 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>핵심 3개 모델 중요도 가중치</h2>
+    </div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center;">
+        <div class="chart-container" style="max-width:380px; margin:0 auto;">
+          <canvas id="chart-doughnut-models"></canvas>
+        </div>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>모델</th>
+                <th>지표</th>
+                <th>중요도 가중치</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#e8f5e9;">
+                <td><strong>1 ★</strong></td>
+                <td>상권 입지 분석</td>
+                <td>MAPE</td>
+                <td><strong>30%</strong></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>수요 예측</td>
+                <td>MAPE</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>고객 특성 분석</td>
+                <td>Coverage</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>배달 최적화</td>
+                <td>포착률</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>메뉴 트렌드</td>
+                <td>Correlation</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>생존 예측</td>
+                <td>Recall</td>
+                <td></td>
+              </tr>
+              <tr style="background:#e3f2fd;">
+                <td><strong>7 ★</strong></td>
+                <td>재무 진단</td>
+                <td>Accuracy</td>
+                <td><strong>40%</strong></td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>경영 상태 진단</td>
+                <td>Accuracy</td>
+                <td></td>
+              </tr>
+              <tr style="background:#f3e5f5;">
+                <td><strong>9 ★</strong></td>
+                <td>경영 전략 추천</td>
+                <td>Accuracy</td>
+                <td><strong>30%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 연차별 솔루션 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📅</span>
+      <h2>연차별 솔루션 로드맵</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>1차년도 (2026)</th>
+            <th>2차년도 (2027)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>솔루션</strong></td>
+            <td>상권 분석 AI 솔루션 <strong>(1건)</strong></td>
+            <td>생존 예측 AI + 경영 분석 AI <strong>(2건)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>적용 모델</strong></td>
+            <td>모델1~5</td>
+            <td>모델6 고도화 / 모델7·8·9 통합</td>
+          </tr>
+          <tr>
+            <td><strong>적용 업종</strong></td>
+            <td>음식업 43개 중분류</td>
+            <td>전 업종 247개</td>
+          </tr>
+          <tr>
+            <td><strong>운영 방식</strong></td>
+            <td>사전테스트 (베타)</td>
+            <td>베타운영 → 대국민 서비스 오픈</td>
+          </tr>
+          <tr>
+            <td><strong>만족도 목표</strong></td>
+            <td>70점 이상</td>
+            <td><strong>80점 이상</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션6: 참여 기관 역할 분담 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🏢</span>
+      <h2>참여 기관 역할 분담</h2>
+    </div>
+    <div class="section-body">
+      <table>
+        <thead>
+          <tr>
+            <th>기관</th>
+            <th>담당 모델</th>
+            <th>핵심 기술</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>어니스트에이아이</strong></td>
+            <td>모델1·2·6</td>
+            <td>공간 클러스터링, 시계열 ML, 생존 분석</td>
+          </tr>
+          <tr>
+            <td><strong>핀다</strong></td>
+            <td>모델3·4·5·7·8·9</td>
+            <td>지식그래프(RDF), LLM, 재무 추론 엔진</td>
+          </tr>
+          <tr>
+            <td><strong>쿠콘</strong></td>
+            <td>데이터 인프라</td>
+            <td>POS사 연계 (1차 2개사 → 2차 4개사)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 AI 기반 창업·경영 컨설팅 자동화 솔루션
+  <div class="pdf-hint">PDF 저장: 브라우저 메뉴 → 인쇄 (Ctrl+P) → "PDF로 저장" 선택</div>
+</footer>
+
+<script>
+/* ── 시스템 구조도 줌 컨트롤 ── */
+var systemZoom = 1.5;
+var SYSTEM_ZOOM_DEFAULT = 1.5;
+var SYSTEM_ZOOM_MIN = 0.3;
+var SYSTEM_ZOOM_MAX = 4.0;
+var SYSTEM_ZOOM_STEP = 0.25;
+
+function applySystemZoom() {
+  var inner = document.getElementById('diagram-system-inner');
+  var container = document.getElementById('diagram-system-container');
+  var pctEl = document.getElementById('system-zoom-pct');
+  if (!inner) return;
+
+  inner.style.transform = 'scale(' + systemZoom + ')';
+  inner.style.transformOrigin = 'top center';
+
+  /* container 높이를 scale에 맞게 조정 */
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * systemZoom + 48) + 'px';
+  }
+
+  if (pctEl) pctEl.textContent = Math.round(systemZoom * 100) + '%';
+  var sliderEl = document.getElementById('system-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(systemZoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(systemZoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustSystemZoom(delta) {
+  systemZoom = parseFloat(
+    Math.max(SYSTEM_ZOOM_MIN, Math.min(SYSTEM_ZOOM_MAX, systemZoom + delta)).toFixed(2)
+  );
+  applySystemZoom();
+}
+
+function resetSystemZoom() {
+  systemZoom = SYSTEM_ZOOM_DEFAULT;
+  applySystemZoom();
+}
+
+function setSystemZoomFromSlider(val) {
+  systemZoom = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applySystemZoom();
+}
+
+/* Mermaid 렌더링 완료 후 기본 줌 적용 */
+document.addEventListener('DOMContentLoaded', function() {
+  /* Mermaid는 비동기 렌더링 — 충분한 지연 후 적용 */
+  function tryApplyZoom(attempts) {
+    var inner = document.getElementById('diagram-system-inner');
+    var svg = inner && inner.querySelector('svg');
+    if (svg) {
+      applySystemZoom();
+    } else if (attempts > 0) {
+      setTimeout(function() { tryApplyZoom(attempts - 1); }, 200);
+    }
+  }
+  setTimeout(function() { tryApplyZoom(10); }, 300);
+});
+</script>
+
+<script>
+(function() {
+  var ctx = document.getElementById('chart-doughnut-models');
+  if (!ctx) return;
+
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels: [
+        '모델1 상권 입지 분석 ★ (30%)',
+        '모델7 재무 진단 ★ (40%)',
+        '모델9 경영 전략 추천 ★ (30%)'
+      ],
+      datasets: [{
+        data: [30, 40, 30],
+        backgroundColor: [
+          '#2d8c4e',
+          '#1976d2',
+          '#6a1b9a'
+        ],
+        borderColor: [
+          '#1b5e20',
+          '#0d3a8a',
+          '#4a0e6e'
+        ],
+        borderWidth: 2,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            font: { size: 11, family: "'Segoe UI', 'Noto Sans KR', sans-serif" },
+            padding: 10,
+            boxWidth: 14
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return ' ' + context.label + ': ' + context.parsed + '%';
+            }
+          }
+        }
+      },
+      cutout: '55%'
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

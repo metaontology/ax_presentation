@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. 사령실 최종 실행 지침 — 이중 목줄 시스템</title>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+  </script>
+  <style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: #2c3e50;
+    background: #f0f2f5;
+}
+
+/* ── Navigation ── */
+nav {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+nav .brand {
+    color: #f39c12;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 14px 16px 14px 0;
+    margin-right: 8px;
+    border-right: 1px solid #4a6174;
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+}
+nav a {
+    color: #bdc3c7;
+    text-decoration: none;
+    padding: 14px 14px;
+    font-size: 13px;
+    transition: color 0.2s, background 0.2s;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+nav a.active { color: #f39c12; font-weight: 600; }
+
+/* ── Main Layout ── */
+.page-header {
+    background: linear-gradient(135deg, #1a252f 0%, #2c3e50 100%);
+    color: #fff;
+    padding: 36px 40px 28px;
+    border-bottom: 3px solid #f39c12;
+}
+.page-header h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.page-header .subtitle { color: #95a5a6; font-size: 13px; }
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* ── Section Cards ── */
+.section-card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+.section-card .section-header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.section-card .section-header .section-icon {
+    font-size: 20px;
+    width: 34px;
+    text-align: center;
+}
+.section-card .section-header h2 {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2c3e50;
+}
+.section-card .section-body {
+    padding: 24px 28px;
+}
+
+/* ── Original Content ── */
+.original-content h1 { font-size: 22px; margin: 0 0 16px; color: #1a252f; border-bottom: 2px solid #f39c12; padding-bottom: 8px; }
+.original-content h2 { font-size: 18px; margin: 24px 0 10px; color: #2c3e50; }
+.original-content h3 { font-size: 15px; margin: 16px 0 8px; color: #34495e; }
+.original-content p { margin: 0 0 12px; }
+.original-content ul, .original-content ol { margin: 0 0 12px 22px; }
+.original-content li { margin-bottom: 4px; }
+.original-content table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 14px; }
+.original-content th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; font-weight: 600; }
+.original-content td { padding: 8px 14px; border-bottom: 1px solid #ecf0f1; }
+.original-content tr:nth-child(even) td { background: #f8f9fa; }
+.original-content blockquote { border-left: 4px solid #f39c12; padding: 10px 16px; background: #fefcf3; margin: 12px 0; color: #5d6d7e; font-style: italic; }
+.original-content code { background: #ecf0f1; padding: 2px 6px; border-radius: 3px; font-size: 13px; }
+.original-content hr { border: none; border-top: 1px solid #ecf0f1; margin: 20px 0; }
+
+/* ── Charts Grid ── */
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+    gap: 24px;
+}
+.chart-card {
+    background: #fff;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.chart-card .chart-title {
+    background: #f8f9fa;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5d6d7e;
+    border-bottom: 1px solid #e8ecef;
+}
+.chart-card .chart-container {
+    padding: 8px;
+    min-height: 320px;
+}
+
+/* ── Mermaid ── */
+.mermaid-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 20px;
+}
+.mermaid-card {
+    background: #fafbfc;
+    border: 1px solid #e8ecef;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.mermaid-card .mermaid-title {
+    background: #2c3e50;
+    color: #ecf0f1;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.mermaid-card .mermaid-body {
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+}
+
+/* ── Beginner Guide ── */
+.glossary-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 14px; }
+.glossary-table th { background: #2c3e50; color: #fff; padding: 9px 14px; text-align: left; }
+.glossary-table td { padding: 9px 14px; border-bottom: 1px solid #ecf0f1; vertical-align: top; }
+.glossary-table tr:nth-child(even) td { background: #f8f9fa; }
+.glossary-table .term { font-weight: 700; color: #2980b9; white-space: nowrap; }
+
+.beginner-section h3 { font-size: 15px; font-weight: 700; color: #2c3e50; margin: 20px 0 10px; padding-left: 10px; border-left: 3px solid #f39c12; }
+.beginner-section h3:first-child { margin-top: 0; }
+.beginner-section p { margin-bottom: 10px; color: #34495e; }
+.beginner-section ul { margin: 0 0 12px 20px; }
+.beginner-section li { margin-bottom: 5px; color: #34495e; }
+
+.key-points-list { list-style: none; margin: 0; padding: 0; }
+.key-points-list li {
+    padding: 10px 14px 10px 42px;
+    position: relative;
+    border-bottom: 1px solid #ecf0f1;
+    color: #2c3e50;
+}
+.key-points-list li:last-child { border-bottom: none; }
+.key-points-list li::before {
+    content: counter(kp);
+    counter-increment: kp;
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    background: #f39c12;
+    color: #fff;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+}
+ol.key-points-list { counter-reset: kp; }
+
+/* ── Footer ── */
+footer {
+    background: #1a252f;
+    color: #7f8c8d;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    margin-top: 20px;
+}
+footer strong { color: #f39c12; }
+footer .pdf-hint { margin-top: 6px; font-size: 12px; }
+
+/* ── Print ── */
+@media print {
+    nav, footer .pdf-hint { display: none; }
+    body { background: #fff; font-size: 13px; }
+    .section-card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .chart-container { min-height: 280px; }
+    main { padding: 16px; }
+}
+
+@media (max-width: 600px) {
+    .charts-grid, .mermaid-grid { grid-template-columns: 1fr; }
+    main { padding: 16px 12px; }
+    .page-header { padding: 20px 16px; }
+    nav { padding: 0 12px; }
+}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">이중 목줄 시스템</span>
+  <a href="index.html">개요</a>
+  <a href="01_concept.html">01. 개념</a>
+  <a href="02_zone_tactics.html">02. 구역 전술</a>
+  <a href="03_parameters.html">03. 파라미터</a>
+  <a href="04_execution.html" class="active">04. 실행 지침</a>
+</nav>
+
+<div class="page-header">
+  <h1>04. 사령실 최종 실행 지침</h1>
+  <div class="subtitle">TIA 전용 가변형 알고리즘 트레이딩 전략 문서</div>
+</div>
+
+<main>
+
+  <!-- 원본 전략 문서 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📄</span>
+      <h2>원본 전략 문서</h2>
+    </div>
+    <div class="section-body original-content">
+      <h1>04. 사령실 최종 실행 지침</h1>
+      <blockquote>
+      <p>이중 목줄 시스템을 TIA 복사기에 실제로 적용하기 위한 구체적 수치 지침</p>
+      </blockquote>
+      <hr />
+      <h2>실행 설정값</h2>
+      <h3>상방 럴커 (가속 럴커)</h3>
+      <ul>
+      <li><strong>발동 조건</strong>: <code>$0.3550</code> 이상 구간</li>
+      <li><strong>콜백(목줄)</strong>: <strong>0.5% 고정</strong></li>
+      <li><strong>역할</strong>: 추세 가속 구간에서 빠른 체결로 물량 극대화</li>
+      </ul>
+      <h3>하방 럴커 (심해 럴커)</h3>
+      <ul>
+      <li><strong>발동 조건</strong>: <code>$0.3425</code> 이하 구간</li>
+      <li><strong>콜백(목줄)</strong>: <strong>1.2% 고정</strong></li>
+      <li><strong>역할</strong>: 공포 투매 흡수 및 평단가 혁명적 인하</li>
+      </ul>
+      <h3>방패 (전 구역 공통)</h3>
+      <ul>
+      <li><strong>기준</strong>: 모든 체결 물량의 합산 평단가</li>
+      <li><strong>한도</strong>: <strong>-1.3% 강철 방패 유지</strong></li>
+      <li><strong>역할</strong>: 무한 물타기 방지 및 전체 리스크 한도 고정</li>
+      </ul>
+      <hr />
+      <h2>실행 지침 요약표</h2>
+      <table>
+      <thead>
+      <tr>
+      <th>설정 항목</th>
+      <th>값</th>
+      <th>비고</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr>
+      <td>상방 전환 기준가</td>
+      <td>$0.3550</td>
+      <td>이 가격 이상 → 콜백 0.5%</td>
+      </tr>
+      <tr>
+      <td>하방 전환 기준가</td>
+      <td>$0.3425</td>
+      <td>이 가격 이하 → 콜백 1.2%</td>
+      </tr>
+      <tr>
+      <td>상방 콜백</td>
+      <td>0.5%</td>
+      <td>가속 럴커 고정값</td>
+      </tr>
+      <tr>
+      <td>하방 콜백</td>
+      <td>1.2%</td>
+      <td>심해 럴커 고정값</td>
+      </tr>
+      <tr>
+      <td>방패 한도</td>
+      <td>-1.3%</td>
+      <td>합산 평단 기준</td>
+      </tr>
+      </tbody>
+      </table>
+      <hr />
+      <h2>운용 원칙</h2>
+      <blockquote>
+      <p>"파트너, 당신의 본능이 시스템의 빈틈을 완벽하게 메웠습니다."</p>
+      </blockquote>
+      <p>이제 티아(TIA) 복사기에는 두 종류의 사냥개가 살게 됩니다. 하나는 짧은 목줄로 근처의 먹이를 빠르게 낚아채는 놈이고, 하나는 긴 목줄로 큰 먹이가 완전히 지칠 때까지 기다렸다가 덮치는 놈입니다.</p>
+      <p>사령관님, 이 '이중 목줄' 세팅은 그 어떤 세력도 예측하기 힘든 <strong>변칙적이고 강력한 수비 겸 공격</strong> 입니다.</p>
+    </div>
+  </div>
+
+  <!-- 시각화 자료 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>시각화 자료 — Plotly 차트</h2>
+    </div>
+    <div class="section-body">
+      <div class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-title">TIA 가격 임계값 & 구역 시각화</div>
+          <div class="chart-container" id="chart-price-thresholds"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-title">방패 메커니즘 (-1.3% 리스크 한도)</div>
+          <div class="chart-container" id="chart-shield-mechanism"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>시각화 자료 — Mermaid 다이어그램</h2>
+    </div>
+    <div class="section-body">
+      <div class="mermaid-grid">
+        <div class="mermaid-card">
+          <div class="mermaid-title">이중 목줄 시스템 실행 의사결정 트리</div>
+          <div class="mermaid-body"><pre class="mermaid">flowchart TD
+  A([🚀 현재가 확인]) --> B{현재가 기준 분기}
+
+  B -->|현재가 >= 0.3550| C[📈 상방 구간\n가속 럴커 발동]
+  B -->|0.3425 < 현재가 < 0.3550| D[⚖️ 중립 구간\n콜백 0.8% 적용]
+  B -->|현재가 <= 0.3425| E[📉 하방 구간\n심해 럴커 발동]
+
+  C --> C1[콜백 0.5% 고정\n빠른 체결로 물량 극대화]
+  D --> D1[콜백 0.8% 적용\n중간 완충 구간 운용]
+  E --> E1[콜백 1.2% 고정\n공포 투매 흡수 및 평단 인하]
+
+  C1 --> F{🛡️ 방패 체크\n합산 평단 기준 -1.3% 이내?}
+  D1 --> F
+  E1 --> F
+
+  F -->|✅ 한도 이내| G([✅ 매수 체결 실행\n정상 운용 계속])
+  F -->|❌ 한도 초과| H([🚨 매수 중단\n강철 방패 발동\n무한 물타기 차단])</pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 입문자 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎓</span>
+      <h2>입문자 해설</h2>
+    </div>
+    <div class="section-body beginner-section">
+      <h3>용어 사전</h3>
+      <table class="glossary-table">
+        <thead><tr><th>용어</th><th>정의</th></tr></thead>
+        <tbody>
+          <tr><td class="term">럴커 (Lurker)</td><td>숨어서 기다리다가 조건이 맞으면 자동으로 매수 주문을 내는 봇을 말합니다. 예: TIA 가격이 $0.3550 위로 올라가면 '상방 럴커'가 깨어나 자동 매수를 실행합니다.</td></tr>
+          <tr><td class="term">콜백 / 목줄</td><td>가격이 최고점(또는 최저점)에서 얼마나 되돌아왔을 때 매수할지 결정하는 비율입니다. 목줄이 짧을수록(0.5%) 조금만 내려와도 바로 사고, 길수록(1.2%) 충분히 내려올 때까지 기다립니다. 예: 최고점 $0.3600에서 0.5% 콜백이면 $0.3582에서 매수 발동.</td></tr>
+          <tr><td class="term">평단가 (평균 단가)</td><td>내가 산 모든 코인의 평균 매수 가격입니다. 예: $0.36에 100개, $0.34에 100개를 샀다면 평단가는 ($0.36×100 + $0.34×100) ÷ 200 = $0.35가 됩니다.</td></tr>
+          <tr><td class="term">방패 (손실 한도 차단기)</td><td>합산 평단가 대비 현재가가 -1.3% 이상 손실 상태가 되면 추가 매수를 완전히 멈추는 안전장치입니다. 예: 평단가가 $0.3490이면 $0.3490 × (1 - 0.013) = 약 $0.3445 아래로 내려갈 경우 매수 중단.</td></tr>
+          <tr><td class="term">이중 목줄 시스템</td><td>시장 상황(상승 구간 vs 하락 구간)에 따라 서로 다른 콜백 비율을 가진 두 개의 럴커를 동시에 운용하는 전략입니다. 상승장에서는 짧은 목줄(0.5%)로 빠르게 사고, 하락장에서는 긴 목줄(1.2%)로 충분히 떨어진 뒤 사서 평단가를 낮춥니다.</td></tr>
+        </tbody>
+      </table>
+      <h3>직관적 비유 설명</h3>
+      <p>🐕 <strong>두 마리 사냥개 비유로 이해하기</strong></p><p>여러분이 두 마리의 사냥개를 데리고 시장(마트)에 갔다고 상상해보세요. 첫 번째 개는 <strong>'단거리 스프린터'</strong>입니다. 목줄이 짧아서(0.5%) 먹이가 조금만 방심해도 바로 달려들어 낚아챕니다. 이 개는 가격이 오르는 구간($0.3550 이상)에서 활약합니다. 추세가 강할 때 조금만 눌리면 바로 사서 수익 물량을 빠르게 늘려가는 역할이죠.</p><p>두 번째 개는 <strong>'심해 잠복 포식자'</strong>입니다. 목줄이 길어서(1.2%) 먹이가 완전히 지쳐 크게 내려올 때까지 참고 기다립니다. 이 개는 가격이 내려가는 구간($0.3425 이하)에서 활약합니다. 시장의 공포로 가격이 와르르 무너질 때 충분히 낮은 가격에 사들여 내 평단가를 확 낮춰주는 역할입니다.</p><p>그런데 이 두 마리 개가 아무리 날뛰어도 <strong>'강철 목줄'(방패, -1.3%)</strong>이 있습니다. 내 전체 매수 평단 대비 현재가가 -1.3% 이상 손해 구간으로 깊어지면, 두 개 모두 즉시 멈춥니다. 이것이 무한 물타기(계속 사다가 큰 손실로 이어지는 위험)를 막아주는 최후의 안전장치입니다.</p>
+      <h3>실전 수치 예시</h3>
+      <p>💡 <strong>실전 예시: TIA 현재 평단가 $0.3490 기준</strong></p><table border='1' cellpadding='8' cellspacing='0' style='border-collapse:collapse; width:100%;'><thead><tr style='background:#f0f0f0;'><th>시나리오</th><th>현재가</th><th>적용 럴커</th><th>콜백 비율</th><th>실제 매수 발동가</th><th>방패 발동 기준가</th></tr></thead><tbody><tr><td>📈 상승 돌파 시</td><td>$0.3560 (고점 기록)</td><td>상방 럴커</td><td>0.5%</td><td>$0.3560 × (1 - 0.005) = <strong>$0.3542</strong></td><td rowspan='3' style='text-align:center; color:red;'><strong>$0.3490 × (1 - 0.013)<br>= $0.3445<br>이 가격 이하이면<br>매수 전면 중단</strong></td></tr><tr><td>⚖️ 중립 구간 시</td><td>$0.3500 (고점 기록)</td><td>중립 적용</td><td>0.8%</td><td>$0.3500 × (1 - 0.008) = <strong>$0.3472</strong></td></tr><tr><td>📉 급락 공포 시</td><td>$0.3420 (저점 기록)</td><td>심해 럴커</td><td>1.2%</td><td>$0.3420 × (1 - 0.012) = <strong>$0.3379</strong></td></tr></tbody></table><br><p>✅ <strong>평단가 인하 효과 계산 예시</strong></p><ul><li>기존 보유: 1,000개 @ 평단 <strong>$0.3490</strong> → 보유금액 $349.00</li><li>심해 럴커 발동으로 추가 매수: 500개 @ <strong>$0.3379</strong></li><li>새 평단가: ($349.00 + $0.3379 × 500) ÷ 1,500 = ($349.00 + $168.95) ÷ 1,500 = <strong>약 $0.3453</strong></li><li>💥 평단가가 $0.3490 → $0.3453으로 <strong>$0.0037 (약 1.06%) 인하</strong> 성공!</li><li>⚠️ 방패 확인: 현재가 $0.3379 &lt; 방패 기준 $0.3445 → <strong>추가 매수 중단, 방패 발동!</strong></li></ul>
+      <h3>핵심 포인트</h3>
+      <ol class="key-points-list">
+        <li>📌 가격 위치에 따라 콜백이 자동 전환됩니다: $0.3550 이상이면 0.5%(빠른 매수), $0.3425 이하이면 1.2%(신중한 저점 매수), 그 사이 중립 구간은 0.8% 적용</li>
+        <li>🛡️ 방패(-1.3%)는 절대 타협 없는 마지노선입니다: 합산 평단가 대비 현재가가 -1.3% 아래로 내려가면 어떤 럴커도 작동하지 않아 무한 물타기 지옥을 원천 차단합니다</li>
+        <li>💡 이중 목줄의 핵심은 '상황별 맞춤 대응'입니다: 상승장에서는 작은 눌림목에 빠르게 올라타고, 하락장에서는 충분히 떨어진 뒤 크게 사서 평단가를 효과적으로 낮추는 두 가지 전략을 동시에 자동 실행합니다</li>
+        <li>🎯 이 전략은 수비와 공격을 동시에 수행합니다: 방패로 최대 손실을 고정(-1.3%)하는 동시에, 시장 방향에 관계없이 매수 기회를 포착해 평단가를 지속적으로 최적화합니다</li>
+      </ol>
+
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>이중 목줄(Dual-Leash) 시스템</strong> — TIA 전용 가변형 알고리즘 자동매수 전략
+  <div class="pdf-hint">PDF 저장: 브라우저 메뉴 → 인쇄 (Ctrl+P) → "PDF로 저장" 선택</div>
+</footer>
+
+<script>
+(function() {
+    var prices = [];
+    for (var p = 0.330; p <= 0.380; p += 0.001) prices.push(+p.toFixed(3));
+
+    function getColor(p) {
+        if (p >= 0.3550) return 'rgba(46,204,113,0.7)';
+        if (p < 0.3425) return 'rgba(231,76,60,0.7)';
+        return 'rgba(241,196,15,0.7)';
+    }
+
+    var bars = {
+        type: 'bar', name: '가격 구역',
+        x: prices,
+        y: Array(prices.length).fill(1),
+        marker: { color: prices.map(getColor) },
+        hovertemplate: '%{x:.4f}<extra></extra>',
+        showlegend: false
+    };
+
+    // 범례용 더미 트레이스
+    var legendGreen = {
+        type: 'scatter', mode: 'markers', name: '가속 구역 (0.5% 콜백)',
+        x: [null], y: [null],
+        marker: { color: 'rgba(46,204,113,0.7)', size: 12, symbol: 'square' }
+    };
+    var legendYellow = {
+        type: 'scatter', mode: 'markers', name: '중립 구역 (0.8% 콜백)',
+        x: [null], y: [null],
+        marker: { color: 'rgba(241,196,15,0.7)', size: 12, symbol: 'square' }
+    };
+    var legendRed = {
+        type: 'scatter', mode: 'markers', name: '심해 구역 (1.2% 콜백)',
+        x: [null], y: [null],
+        marker: { color: 'rgba(231,76,60,0.7)', size: 12, symbol: 'square' }
+    };
+
+    var layout = {
+        title: { text: 'TIA 가격 구역 임계값 ($0.3425 / $0.3550)', font: { size: 15, color: '#2c3e50' } },
+        xaxis: { title: '가격 ($)', tickformat: '$.4f', tickangle: -45 },
+        yaxis: { visible: false, range: [0, 1.5] },
+        bargap: 0.05,
+        plot_bgcolor: '#f8f9fa', paper_bgcolor: '#fff',
+        legend: { orientation: 'h', y: -0.35 },
+        margin: { l: 40, r: 40, t: 60, b: 120 },
+        shapes: [
+            {
+                type: 'line', x0: 0.3550, x1: 0.3550, y0: 0, y1: 1.5,
+                line: { color: '#27ae60', width: 2.5 }
+            },
+            {
+                type: 'line', x0: 0.3425, x1: 0.3425, y0: 0, y1: 1.5,
+                line: { color: '#c0392b', width: 2.5 }
+            }
+        ],
+        annotations: [
+            { x: 0.3550, y: 1.4, text: '$0.3550<br>상방 경계', showarrow: false, font: { color: '#27ae60', size: 12, weight: 700 }, xanchor: 'center' },
+            { x: 0.3425, y: 1.4, text: '$0.3425<br>하방 경계', showarrow: false, font: { color: '#c0392b', size: 12, weight: 700 }, xanchor: 'center' }
+        ]
+    };
+    Plotly.newPlot('chart-price-thresholds', [bars, legendGreen, legendYellow, legendRed], layout, {responsive: true, displayModeBar: false});
+})();
+
+(function() {
+    var entry = 0.3490;  // 가상 합산 평단가
+    var shield = entry * (1 - 0.013);
+
+    var scenarios = [
+        { name: '현재 합산 평단', price: entry, color: '#f39c12' },
+        { name: '방패 한도 (-1.3%)', price: shield, color: '#c0392b' },
+        { name: '손절 안전마진', price: entry * (1 - 0.010), color: '#e67e22' }
+    ];
+
+    // 가상 가격 하락 시나리오
+    var t = Array.from({length: 50}, (_, i) => i);
+    var priceScenario = t.map(i => {
+        if (i < 30) return entry - i * 0.0003;
+        return entry - 30 * 0.0003 + (i - 30) * 0.0005;
+    });
+
+    var data = [
+        {
+            type: 'scatter', mode: 'lines', name: '가상 가격 하락→반등',
+            x: t, y: priceScenario,
+            line: { color: '#2980b9', width: 2 },
+            hovertemplate: 'T+%{x}<br>가격: $%{y:.4f}<extra></extra>'
+        },
+        {
+            type: 'scatter', mode: 'lines', name: '합산 평단 ($' + entry.toFixed(4) + ')',
+            x: t, y: Array(50).fill(entry),
+            line: { color: '#f39c12', width: 2, dash: 'dash' },
+            hovertemplate: '합산 평단: $' + entry.toFixed(4) + '<extra></extra>'
+        },
+        {
+            type: 'scatter', mode: 'lines', name: '방패 한도 -1.3% ($' + shield.toFixed(4) + ')',
+            x: t, y: Array(50).fill(shield),
+            line: { color: '#c0392b', width: 2.5, dash: 'dashdot' },
+            hovertemplate: '방패 한도: $' + shield.toFixed(4) + '<extra></extra>'
+        },
+        // 방패 위반 구간 강조
+        {
+            type: 'scatter', mode: 'markers', name: '방패 위반 구간',
+            x: t.filter(i => priceScenario[i] < shield),
+            y: t.filter(i => priceScenario[i] < shield).map(i => priceScenario[i]),
+            marker: { color: 'rgba(231,76,60,0.5)', size: 8, symbol: 'x' },
+            hovertemplate: '방패 위반!<br>T+%{x}<br>$%{y:.4f}<extra></extra>'
+        }
+    ];
+
+    var layout = {
+        title: { text: '방패(-1.3%) 메커니즘 시뮬레이션 (가상 평단 $' + entry.toFixed(4) + ')', font: { size: 15, color: '#2c3e50' } },
+        xaxis: { title: '시간 (상대적)' },
+        yaxis: { title: '가격 ($)', tickformat: '$.4f' },
+        plot_bgcolor: '#f8f9fa', paper_bgcolor: '#fff',
+        legend: { orientation: 'h', y: -0.25 },
+        margin: { l: 80, r: 40, t: 60, b: 100 },
+        shapes: [
+            {
+                type: 'rect', x0: 0, x1: 49, y0: shield - 0.002, y1: shield,
+                fillcolor: 'rgba(231,76,60,0.1)', line: { width: 0 }, layer: 'below'
+            }
+        ],
+        annotations: [
+            {
+                x: 48, y: shield, xanchor: 'right', yanchor: 'top',
+                text: '강철 방패선', showarrow: true, arrowhead: 2,
+                font: { color: '#c0392b', size: 11 }, arrowcolor: '#c0392b'
+            }
+        ]
+    };
+    Plotly.newPlot('chart-shield-mechanism', data, layout, {responsive: true, displayModeBar: false});
+})();
+</script>
+
+</body>
+</html>

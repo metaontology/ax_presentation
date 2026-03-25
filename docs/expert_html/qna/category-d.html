@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — D. 법적·보안·데이터 거버넌스 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #c0392b; --cat-light: #fdecea; }
+    .qna-item { border:1px solid #e8e8e8; border-left:4px solid var(--cat-color); border-radius:8px; margin-bottom:16px; background:#fff; overflow:hidden; }
+    .qna-item-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:14px; user-select:none; transition:background .15s; }
+    .qna-item-header:hover { background:var(--cat-light); }
+    .qna-num { background:var(--cat-color); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .qna-q-text { font-size:14px; font-weight:600; color:#2c3e50; line-height:1.6; flex:1; }
+    .qna-toggle { font-size:18px; color:var(--cat-color); flex-shrink:0; margin-top:1px; transition:transform .2s; }
+    .qna-item.open .qna-toggle { transform:rotate(180deg); }
+    .qna-body { display:none; padding:0 20px 20px; border-top:1px solid #f0f2f5; }
+    .qna-item.open .qna-body { display:block; }
+    .qna-answer { background:var(--cat-light); border-radius:6px; padding:16px 18px; font-size:14px; line-height:1.75; color:#2c3e50; margin-top:14px; white-space:pre-wrap; }
+    .qna-answer h4 { font-size:13px; font-weight:700; color:var(--cat-color); margin:12px 0 6px; }
+    .qna-answer h4:first-child { margin-top:0; }
+    .related-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .related-label { font-size:12px; color:#888; flex-shrink:0; }
+    .related-chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; text-decoration:none; background:#f0f0f0; color:#444; transition:background .15s, color .15s; }
+    .related-chip:hover { background:var(--cat-color); color:#fff; }
+    .keywords-row { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+    .kw-chip { background:#ecf0f1; color:#666; font-size:11px; padding:2px 8px; border-radius:10px; }
+    .summary-text { font-size:13px; color:#777; font-style:italic; margin-top:6px; line-height:1.5; }
+    .expand-all-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-sm { padding:6px 14px; border:1px solid var(--cat-color); background:#fff; color:var(--cat-color); border-radius:5px; font-size:12px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+    .btn-sm:hover { background:var(--cat-color); color:#fff; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span><a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">D. 법적·보안·데이터 거버넌스</span>
+</div>
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">D.</span> 법적·보안·데이터 거버넌스</h1>
+  <div class="subtitle">개인정보보호 · 보안 체계 · 적법성 근거 · 데이터 거버넌스 · 규제 준수 — 7개 질문</div>
+</div>
+<main>
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔐</span><h2>카테고리 내 질문 목록</h2></div>
+    <div class="section-body">
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q15 -->
+      <div class="qna-item" id="q15">
+        <div class="qna-item-header" onclick="toggleItem('q15')">
+          <span class="qna-num">Q15</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">개인정보보호법 및 신용정보법상 적법한 수집·이용 근거는 무엇입니까?</div>
+            <div class="summary-text">가명처리(개인정보보호법 28조2 공익 목적) + RBAC 3단계 + 쿠콘 법적 인프라 + 차등 프라이버시 — 다중 적법성 구조</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">개인정보보호법 28조2</span>
+            <span class="kw-chip">가명처리</span>
+            <span class="kw-chip">RBAC</span>
+            <span class="kw-chip">공익 목적</span>
+            <span class="kw-chip">차등 프라이버시</span>
+            <span class="kw-chip">감사로그</span>
+          </div>
+          <div class="qna-answer"><h4>적법성 확보의 다중 구조</h4><strong>1. 비식별화 기반 분석:</strong>
+본 과제의 모든 학습 데이터는 가명처리를 거칩니다:
+· 매장 ID를 익명 코드로 매핑
+· 원본 데이터와 분리된 매핑 테이블 별도 관리
+개인정보보호법 <strong>제28조의2(가명정보의 처리 등)</strong>에 따라, 가명정보는 통계 작성, 과학적 연구, 공익적 기록보존 목적으로 정보주체 동의 없이 처리 가능합니다. 정부 R&D 과제의 소상공인 정책 지원은 공익적 목적에 해당합니다.
+
+<strong>2. 역할 기반 접근 제어(RBAC):</strong>
+· 데이터 관리자: 전체 데이터 접근 권한
+· 모델 개발자: 비식별화된 학습 데이터만 접근
+· 분석가: 집계된 통계 데이터만 접근
+
+<strong>3. 쿠콘의 데이터 연계 적법성:</strong>
+쿠콘은 홈택스 세무 증빙, 카드/VAN사 매출 내역 등을 스크래핑 및 전용망 기반 API로 연계하는 전문 기업으로, 이미 금융·행정 데이터 연계에 대한 법적 인프라와 계약 체계를 보유하고 있습니다.
+
+<strong>4. 2차년도 보안 강화:</strong>
+· 차등 프라이버시(Differential Privacy) 적용으로 데이터 공개 시 개인 식별 불가능하도록 처리
+· 데이터 최소수집 원칙 및 감사로그 기반 준법체계 적용
+· 온프레미스/폐쇄망 대응 가능한 아키텍처 옵션 확보</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q18" class="related-chip" onclick="openItem('q18')">D/Q18 클라우드·거버넌스 분리</a>
+            <a href="category-b.html#q12" class="related-chip">B/Q12 RBAC·차등 프라이버시</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q18 -->
+      <div class="qna-item" id="q18">
+        <div class="qna-item-header" onclick="toggleItem('q18')">
+          <span class="qna-num">Q18</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">소상공인 민감 재무정보의 클라우드 저장 이슈, 공공·민간 데이터 거버넌스 분리 방안은?</div>
+            <div class="summary-text">AWS 서울 리전 + 온프레미스 병행, 공공/민간 데이터 저장소 분리 관리, RBAC+차등 프라이버시+감사로그</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">AWS 서울 리전</span>
+            <span class="kw-chip">온프레미스</span>
+            <span class="kw-chip">데이터 거버넌스</span>
+            <span class="kw-chip">공공·민간 분리</span>
+            <span class="kw-chip">가명처리</span>
+          </div>
+          <div class="qna-answer"><h4>클라우드 인프라 현황</h4>· 핀다와 어니스트에이아이 모두 AWS Cloud 기반 MLOps 파이프라인 운영 중
+· <strong>AWS 서울 리전</strong> 사용 — 데이터 주권(Data Sovereignty) 이슈 없이 국내 리전에서만 처리
+· 핀다는 추가로 IDC 내 자체 GPU 서버(SuperWorkstation, RTX 3090 x4) 보유 → 민감도가 높은 데이터는 온프레미스에서 처리 가능
+
+<h4>공공·민간 데이터 거버넌스 분리</h4>· <strong>공공 데이터(소상공인365 통합DB):</strong> 소상공인시장진흥공단의 데이터 제공 정책에 따라 활용, 기관 간 데이터 공유 협약에 의거
+· <strong>민간 데이터(카드·VAN·POS):</strong> 쿠콘의 전용망 기반 API를 통해 수집, 수집 즉시 가명처리 후 별도 저장소에 관리
+· 원본-가명 매핑 테이블은 분리 관리 → 모델 개발자는 가명 데이터만 접근
+
+<h4>추가 보안 체계</h4>· 역할 기반 접근 제어(RBAC) 3단계 적용
+· 2차년도 차등 프라이버시(Differential Privacy) 도입
+· 온프레미스/폐쇄망 대응 아키텍처 옵션 확보
+· 데이터 최소수집 원칙 및 감사로그 기반 준법체계 운영</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q15" class="related-chip" onclick="openItem('q15')">D/Q15 개인정보 적법성</a>
+            <a href="category-b.html#q12" class="related-chip">B/Q12 AWS·RBAC 공통</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Q34 -->
+      <div class="qna-item" id="q34">
+        <div class="qna-item-header" onclick="toggleItem('q34')">
+          <span class="qna-num">Q34</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">특정 업종이나 지역에 불리한 분석 결과가 체계적으로 나올 가능성은 없습니까? 알고리즘 공정성(Algorithmic Fairness)을 어떻게 보장합니까?</div>
+            <div class="summary-text">균형 샘플링, XAI 투명성, 동적 가중치 적용, 신뢰도 표시 — 데이터·모델·거버넌스 3단계 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">알고리즘 공정성</span>
+            <span class="kw-chip">Algorithmic Fairness</span>
+            <span class="kw-chip">데이터 편향</span>
+            <span class="kw-chip">균형 샘플링</span>
+            <span class="kw-chip">XAI</span>
+            <span class="kw-chip">신뢰도 표시</span>
+            <span class="kw-chip">업종별 가중치</span>
+          </div>
+          <div class="qna-answer">학습 데이터의 업종·지역 분포 편향이 결과에 반영될 가능성을 인지하고, 다층적 대응 방안을 설계했습니다.
+
+<h4>데이터 수준 대응</h4>· 평가 데이터셋 구축 시 상권 레벨별·업종별 균형 샘플링 수행 — 특정 업종·지역이 과소 대표되지 않도록 설계
+· 소수 업종·농어촌 상권의 경우 데이터 부족 시 "분석 신뢰도" 표시를 제공하여 과신 방지
+
+<h4>모델 수준 대응</h4>· XAI(설명 가능한 AI) 적용으로 "왜 이런 결과가 나왔는지" 근거를 투명하게 제시 — 결과의 투명성 확보
+· 2차년도 업종별 동적 가중치 적용으로 업종 특성을 반영한 공정한 분석
+
+<h4>거버넌스 수준 대응</h4>· 공정성 감사를 위한 업종별·지역별 성능 편차 모니터링 체계 구축
+· 편향 발견 시 모델 재학습 및 데이터 보완 프로세스 운영</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q15" class="related-chip" onclick="openItem('q15')">D/Q15 개인정보 적법성</a>
+            <a href="category-c.html#q08" class="related-chip">C/Q08 데이터 편향</a>
+            <a href="category-c.html#q14" class="related-chip">C/Q14 데이터 품질</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q35 -->
+      <div class="qna-item" id="q35">
+        <div class="qna-item-header" onclick="toggleItem('q35')">
+          <span class="qna-num">Q35</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">생존예측에서 "위험" 등급을 받은 소상공인이 대출 거절 등 2차 불이익을 받을 가능성은 없습니까?</div>
+            <div class="summary-text">정책 지원 목적 한정 사용, RBAC 접근 제어, 집계 통계만 외부 제공, 소상공인보호법 준수로 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">생존예측</span>
+            <span class="kw-chip">위험 등급</span>
+            <span class="kw-chip">대출 거절</span>
+            <span class="kw-chip">RBAC</span>
+            <span class="kw-chip">낙인 효과</span>
+            <span class="kw-chip">집계 통계</span>
+            <span class="kw-chip">소상공인보호법</span>
+            <span class="kw-chip">신용정보법</span>
+          </div>
+          <div class="qna-answer">생존예측 결과의 활용 목적과 접근 권한을 엄격히 제한합니다.
+
+<h4>활용 목적 제한</h4>· 생존예측 결과는 소상공인 정책 지원 목적으로만 활용 — 금융 심사, 신용 평가 용도로 사용 불가
+· "경영 위험도 점검" 프레임으로 제공하여 낙인 효과 최소화
+
+<h4>기술적 접근 제어</h4>· 데이터 접근 권한이 RBAC(역할 기반 접근 제어)으로 분리되어 금융기관에 직접 제공되지 않음
+· 민간 API 연계 시에도 개별 사업장 생존예측 원시 결과가 아닌 집계 통계만 제공
+
+<h4>법적 근거</h4>· 소상공인보호법·신용정보법 준수 체계 내에서 운영
+· 데이터 활용 범위를 법령에서 허용하는 공공 정책 지원 용도로 명시적 한정
+
+<strong>결론:</strong> 금융기관이 본 시스템의 생존예측 결과에 직접 접근할 수 있는 경로가 설계상 존재하지 않으며, 공공 서비스로서 소상공인 보호가 최우선 원칙입니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q15" class="related-chip" onclick="openItem('q15')">D/Q15 개인정보 적법성</a>
+            <a href="#q18" class="related-chip" onclick="openItem('q18')">D/Q18 클라우드·거버넌스</a>
+            <a href="#q34" class="related-chip" onclick="openItem('q34')">D/Q34 알고리즘 공정성</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q36 -->
+      <div class="qna-item" id="q36">
+        <div class="qna-item-header" onclick="toggleItem('q36')">
+          <span class="qna-num">Q36</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">AI가 추천한 전략이 실패할 경우 책임 소재는 어디입니까?</div>
+            <div class="summary-text">의사결정 지원 도구이지 자동화가 아님을 명시 — 공공 무상 서비스로서 유료 컨설팅과 동일한 책임 구조 적용 불가</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">AI 책임</span>
+            <span class="kw-chip">의사결정 지원</span>
+            <span class="kw-chip">의사결정 자동화</span>
+            <span class="kw-chip">오류 피드백</span>
+            <span class="kw-chip">공공 서비스</span>
+            <span class="kw-chip">법적 책임</span>
+            <span class="kw-chip">분석 한계 명시</span>
+          </div>
+          <div class="qna-answer">본 솔루션은 "의사결정 지원 도구"이지 "의사결정 자동화" 시스템이 아닙니다.
+
+<h4>설계 철학</h4>· 리포트에 분석의 근거 데이터, 한계, 주의사항을 명시적으로 포함 — 불확실성을 숨기지 않는 투명한 설계
+· 최종 경영 판단은 소상공인 본인이 수행하는 구조로, 도구는 정보와 인사이트를 제공할 뿐
+
+<h4>법적 성격</h4>· 공공 서비스로서 무상 제공이므로, 유료 컨설팅과 동일한 책임 구조 적용은 부적절
+· 정부 R&D 과제의 결과물로서 공공 인프라 성격을 지님
+
+<h4>오류 발생 시 대응</h4>· 분석 오류로 인한 명백한 피해가 확인된 경우, 모델 개선·피드백 반영 체계로 대응
+· 지속적 모델 모니터링 및 사용자 피드백 수집으로 분석 품질 향상
+· TTA 인증을 통해 분석 성능의 공신력을 확보하여 신뢰도 기반 제공</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q35" class="related-chip" onclick="openItem('q35')">D/Q35 2차 불이익 방지</a>
+            <a href="#q34" class="related-chip" onclick="openItem('q34')">D/Q34 알고리즘 공정성</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q52 -->
+      <div class="qna-item" id="q52">
+        <div class="qna-item-header" onclick="toggleItem('q52')">
+          <span class="qna-num">Q52</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">AWS 서울 리전 장애 시 서비스 가용성은 어떻게 보장합니까? DR(재해복구) 계획은?</div>
+            <div class="summary-text">2차년도 멀티 리전 구조, 핀다 IDC 백업, CDN 캐싱으로 단계적 DR 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">AWS 서울 리전</span>
+            <span class="kw-chip">DR</span>
+            <span class="kw-chip">재해복구</span>
+            <span class="kw-chip">멀티 리전</span>
+            <span class="kw-chip">핀다 IDC</span>
+            <span class="kw-chip">GPU 서버</span>
+            <span class="kw-chip">CDN 캐싱</span>
+            <span class="kw-chip">소상공인365 가용성</span>
+          </div>
+          <div class="qna-answer">단계적 DR 구조로 서비스 연속성을 확보합니다.
+
+<h4>단기 대응 (1차년도)</h4>· 핵심 서비스(PDF 리포트, 대시보드)는 CDN 캐싱으로 가용성 확보 — 백엔드 장애 시에도 최근 결과 제공 가능
+
+<h4>중기 확장 (2차년도)</h4>· 멀티 리전 + 데이터 레이크 구조로 확장 — AWS 서울 리전 단일 의존 해소
+· 핀다 자체 IDC 내 GPU 서버를 백업 인프라로 활용 가능
+
+<h4>공공 서비스 연계</h4>· 소상공인365 플랫폼 자체의 가용성 정책과 연계
+· 공공 서비스 수준의 SLA(서비스 수준 협약)에 맞는 가용성 목표 설정
+
+<h4>근거</h4>· 본 과제는 실시간 트랜잭션 서비스가 아닌 분석 리포트 생성 서비스이므로, 일시적 장애 발생 시에도 비즈니스 연속성 영향이 제한적
+· 리포트 재생성 주기(일별·주별)를 고려하면 단기 장애 허용 범위가 넓음</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q18" class="related-chip" onclick="openItem('q18')">D/Q18 클라우드·거버넌스</a>
+            <a href="#q15" class="related-chip" onclick="openItem('q15')">D/Q15 개인정보 적법성</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q53 -->
+      <div class="qna-item" id="q53">
+        <div class="qna-item-header" onclick="toggleItem('q53')">
+          <span class="qna-num">Q53</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">오픈소스 프레임워크(XGBoost, LightGBM, Prophet 등) 라이선스 이슈는 검토하셨습니까?</div>
+            <div class="summary-text">모든 핵심 라이브러리 Apache 2.0 또는 MIT — 공공·상용 활용 무제한, SBOM 관리 체계 확립</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">XGBoost</span>
+            <span class="kw-chip">LightGBM</span>
+            <span class="kw-chip">Prophet</span>
+            <span class="kw-chip">Kubeflow</span>
+            <span class="kw-chip">MLflow</span>
+            <span class="kw-chip">Apache 2.0</span>
+            <span class="kw-chip">MIT</span>
+            <span class="kw-chip">SBOM</span>
+            <span class="kw-chip">라이선스 준수</span>
+          </div>
+          <div class="qna-answer">모든 핵심 라이브러리는 공공·상용 활용에 제한이 없는 라이선스입니다.
+
+<h4>핵심 라이브러리 라이선스 현황</h4>· XGBoost: Apache 2.0 — 상용·공공 활용 무제한
+· LightGBM: MIT — 상용·공공 활용 무제한
+· Prophet: MIT — 상용·공공 활용 무제한
+· Kubeflow: Apache 2.0 — 상용 라이선스 이슈 없음
+· MLflow: Apache 2.0 — 상용 라이선스 이슈 없음
+
+<h4>관리 체계</h4>· 라이선스 준수 체계(SBOM: Software Bill of Materials)를 프로젝트 초기에 확립
+· 신규 라이브러리 도입 시 라이선스 검토를 의무화하는 프로세스 운영
+· 정부 R&D 과제에서 오픈소스 활용은 표준적 관행이며, 공공 소프트웨어 진흥원 가이드라인 준수
+
+<h4>주의 사항</h4>· GPL 계열 라이선스 라이브러리는 의도적으로 배제하여 소스 공개 의무 문제 방지
+· 상용 플러그인(예: Elasticsearch 상용 기능)은 사용하지 않는 방향으로 아키텍처 설계</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q15" class="related-chip" onclick="openItem('q15')">D/Q15 개인정보 적법성</a>
+            <a href="#q18" class="related-chip" onclick="openItem('q18')">D/Q18 클라우드·거버넌스</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔀</span><h2>다른 카테고리로 이동</h2></div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-a.html" style="padding:8px 16px; background:#e67e22; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">A. 성과지표</a>
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-c.html" style="padding:8px 16px; background:#00796b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">C. 데이터 전략</a>
+        <a href="category-e.html" style="padding:8px 16px; background:#2d8c4e; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">E. 사업 효과</a>
+        <a href="category-f.html" style="padding:8px 16px; background:#6a1b9a; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">F. 예산·비용</a>
+        <a href="category-g.html" style="padding:8px 16px; background:#e65100; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">G. 운영 지속성</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><strong>공공AX 프로젝트</strong> — QnA D. 법적·보안·데이터 거버넌스</footer>
+<script>
+function toggleItem(id) { var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function openItem(id) { var el=document.getElementById(id); if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },50); } }
+function expandAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.remove('open'); }); }
+(function(){ var hash=window.location.hash.replace('#',''); if(hash) openItem(hash); })();
+</script>
+</body>
+</html>

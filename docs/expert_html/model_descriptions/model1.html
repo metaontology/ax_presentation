@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델1: 상권 입지 경쟁력 분석 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn active">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델1 — 상권 입지 경쟁력 분석</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델1: 상권 입지 경쟁력 분석
+    <span class="badge startup">창업</span>
+    <span class="badge startup">★ 핵심 모델</span>
+  </h1>
+  <p class="subtitle">Location Intelligence Model | 담당: 어니스트에이아이 | 목표 성능: MAPE 30% 이하 (1차) → 20% 이하 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>창업 예정 지역의 <strong>성장성·매출규모·안정성·수익성</strong>을 종합 평가하여 소상공인에게 최적 창업 입지를 추천하는 AI 기반 공간 분석 시스템이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 전국 소상공인 폐업 원인 중 25%가 창업 초기 잘못된 입지 선정에서 기인한다.
+      </div>
+      <p style="margin-top:12px;">기존에는 창업자가 개인 경험이나 단순 유동인구 수치에 의존하여 입지를 결정했으나, 이 모델은 수천만 건의 실거래 데이터를 바탕으로 상권을 과학적으로 분석해 창업 성공 확률을 사전에 예측한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+      <p>모델은 크게 <strong>4단계 파이프라인</strong>으로 구성된다.</p>
+
+      <h3 style="margin-top:20px;">3-1. 상권 경계 자동 탐지 (공간 클러스터링)</h3>
+      <p><strong>알고리즘</strong>: Spatially Constrained Clustering — SKATER, REDCAP, AZP</p>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 일반적인 클러스터링(K-Means 등)은 데이터 속성만으로 그룹을 묶지만, 공간 제약 클러스터링은 "지리적으로 붙어 있는 지역끼리만 같은 상권으로 묶는다"는 제약을 추가한다. 마치 지도 위에서 색칠 공부를 할 때 같은 색이 반드시 서로 연결된 영역에만 칠해지도록 강제하는 방식이다.
+      </div>
+      <p><strong>처리 흐름</strong>:</p>
+      <ol>
+        <li>전국을 <strong>H3 육각형 격자</strong>(Uber의 오픈소스 공간 인덱스)로 분할</li>
+        <li>각 격자에 유동인구, 매출 밀도, 경쟁 점포 수, 상주 인구 등 <strong>특성 벡터</strong> 생성</li>
+        <li>격자 간 <strong>인접 그래프</strong> 구성 (공간 연결성 정의)</li>
+        <li>공간 인접성을 만족하면서 특성이 유사한 격자들을 병합 → <strong>상권 경계 자동 생성</strong></li>
+      </ol>
+      <p><strong>출력</strong>: 행정동별 자연스러운 상권 경계 (동질적 상권 단위)</p>
+
+      <hr>
+
+      <h3>3-2. 입지 점수 산출 (머신러닝 기반 다축 평가)</h3>
+      <p><strong>알고리즘</strong>: PCA, Factor Analysis, AutoEncoder (비지도학습) + GBDT, Deep Learning (지도학습)</p>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 수십 개의 상권 특성 변수들은 서로 상관관계가 높아 직접 사용하면 중복 정보가 많다. PCA/AutoEncoder는 이 변수들을 압축해 본질적인 잠재 변수(Latent Variable)를 추출한다. 이는 마치 수십 개의 센서 신호에서 주요 진동 모드를 찾아내는 구조 동역학 분석과 유사한 개념이다. 이후 GBDT가 이 잠재 변수를 이용해 실제 매출/폐업률을 예측한다.
+      </div>
+      <p><strong>4가지 평가 축(Axis)</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>축</th><th>대표 타겟 변수</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>성장성</td><td>매출 증감률(YoY)</td></tr>
+          <tr><td>매출규모</td><td>총매출, 거래건수, 객단가</td></tr>
+          <tr><td>안정성</td><td>월별 매출 변동계수(CV), 폐업률</td></tr>
+          <tr><td>수익성</td><td>임대료 대비 매출 효율, 업종 평균 대비 수익성</td></tr>
+        </tbody>
+      </table>
+      <p>각 축 점수를 앙상블(Ensemble)하여 <strong>통합 입지 점수</strong> 산출 및 등급화.</p>
+
+      <hr>
+
+      <h3>3-3. 유사 상권 검색 (벡터 유사도 검색)</h3>
+      <p>상권 특성을 수치 벡터로 표현한 후, <strong>코사인 유사도</strong> 또는 <strong>벡터 DB 기반 ANN(Approximate Nearest Neighbor) 검색</strong>으로 유사 성공 상권 Top-K를 탐색한다.</p>
+      <p>2차년도에는 벡터 임베딩을 고도화하여 <strong>시멘틱(Semantic) 유사 상권 검색</strong> 기능을 추가한다.</p>
+
+      <hr>
+
+      <h3>3-4. 설명 가능한 AI (Explainable AI) 리포트 생성</h3>
+      <p><strong>기법</strong>: SHAP (SHapley Additive exPlanations)</p>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: SHAP는 게임이론의 Shapley 값에서 유래한 방법으로, 각 입력 변수가 예측 결과에 기여한 정도를 정량적으로 분해한다. 예를 들어 "유동인구 +5점, 경쟁 점포 수 -3점, 임대료 -2점" 식으로 예측 근거를 수치로 설명한다. 이는 엔지니어링의 기여도 분석(Contribution Analysis)과 유사하다.
+      </div>
+      <p><strong>자동 생성되는 컨설팅 리포트 항목</strong>:</p>
+      <ul>
+        <li>상권 등급 및 특성 요약</li>
+        <li>주요 기여 요인별 영향도 (SHAP 차트)</li>
+        <li>유사 성공 상권 사례</li>
+        <li>주의사항 및 리스크 요인</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m1pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m1pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m1pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m1pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m1pipe')" title="기본값으로">초기화</button>
+        <span id="m1pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m1pipe-container">
+        <div class="diagram-inner" id="diagram-m1pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["🗄️ OUB 데이터\n(7천만 건)\n매출·유동인구·\n경쟁점포 등"]
+    B["H3 육각형\n격자 분할\n(공간 인덱스)"]
+    C["SKATER\n공간 클러스터링\n(인접 그래프 기반\n상권 경계 탐지)"]
+    D["PCA /\nAutoEncoder\n(잠재 변수 추출\n차원 축소)"]
+    E["GBDT\n입지 점수 산출\n(4축: 성장성·\n매출·안정성·수익성)"]
+    F["SHAP\nXAI 분석\n(변수 기여도\n정량화)"]
+    G["📋 입지 등급\n+ 컨설팅\n리포트\n(PDF/웹 대시보드)"]
+    H["벡터 유사도\n검색 (코사인)\n유사 상권 Top-K"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    E --> H
+    H --> G
+
+    style A fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style B fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style C fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style D fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style E fill:#a5d6a7,stroke:#1b5e20,color:#1b5e20
+    style F fill:#81c784,stroke:#1b5e20,color:#1b5e20
+    style H fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style G fill:#2d8c4e,stroke:#1b5e20,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 핵심 수식 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📐</span>
+      <h2>5. 핵심 수식 — MAPE</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>MAPE (Mean Absolute Percentage Error, 평균 절대 백분율 오차)</strong></p>
+      <div class="math-block">
+        $$MAPE = \frac{1}{n} \sum_{i=1}^{n} \left| \frac{y_i - \hat{y}_i}{y_i} \right| \times 100$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>기호</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$n$</td><td>평가 표본 수 (상권 단위)</td></tr>
+          <tr><td>$y_i$</td><td>$i$번째 상권의 실제 매출 (또는 입지 점수)</td></tr>
+          <tr><td>$\hat{y}_i$</td><td>$i$번째 상권의 모델 예측값</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box success" style="margin-top:16px;">
+        <strong>선택 이유</strong>: 비율 기반 지표이므로 매출 규모가 다른 상권들을 동일한 기준으로 비교 가능. MAPE 30%: 예측값이 실제값과 평균적으로 30% 이내의 오차. 일반 머신러닝 기반 선행연구(2022) MAPE: 약 35% → 1차 목표 30% (5%p 개선)
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션6: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>6. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터 유형</th><th>항목</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>공간 데이터</td><td>매장 위치 좌표, 행정동 경계</td></tr>
+          <tr><td>유동인구</td><td>시간대별·연령대별 유동/상주/직장 인구</td></tr>
+          <tr><td>매출 데이터</td><td>거래 금액, 건수, 시간대별/요일별 패턴 (OUB 7천만 건)</td></tr>
+          <tr><td>경쟁 정보</td><td>경쟁 점포 수, 업종 구성 비율</td></tr>
+          <tr><td>부동산</td><td>임대료 수준</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>입지 점수</td><td>성장성·매출규모·안정성·수익성 4개 축별 점수 및 통합 입지 등급</td></tr>
+          <tr><td>추천 리스트</td><td>전국 주요 상권 대상 음식업 업종 추천 리스트 (Top-K)</td></tr>
+          <tr><td>분석 리포트</td><td>XAI 기반 입지 분석 리포트 (PDF/웹 대시보드)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션7: 성능 지표 및 목표 비교 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>7. 성능 지표 및 1·2차년도 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">MAPE 목표 비교 — 1차년도(2026) vs 2차년도(2027)</div>
+        <div class="chart-container" style="max-width:480px; height:260px;">
+          <canvas id="m1-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>MAPE는 낮을수록 좋습니다</strong>: 1차년도 30% 이하 → 2차년도 20% 이하로 10%p 향상 목표. 선행연구 대비 5%p(1차년도), 15%p(2차년도) 개선.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션8: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>8. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>동적 상권 분할</strong>: 정적 경계에서 시간대·요일별로 변화하는 동적 상권 경계로 전환</li>
+        <li>
+          <strong>GMM 기반 상권 유형화</strong>: 오피스형·주거형·관광형·배달형 등 잠재 상권 유형 확률적 분류
+          <div class="info-box note" style="margin:8px 0 0;">
+            <strong>GMM (Gaussian Mixture Model)</strong>: K-Means가 각 데이터를 하나의 클러스터에 확정 배정하는 반면, GMM은 여러 클러스터에 소속 확률을 부여 → 혼합 성격의 상권 표현 가능
+          </div>
+        </li>
+        <li><strong>목표</strong>: MAPE <strong>20% 이내</strong> + 247개 업종 맞춤형 추천</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 섹션9: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>9. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델1은 전체 파이프라인의 출발점</strong>: 모델1이 생성한 상권 특성 데이터는 후속 4개 모델에 공급됩니다.
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model2.html">모델2 — 수요 예측</a></td>
+            <td>모델1의 상권 특성(유동인구 패턴, 매출 밀도)을 입력 변수로 활용하여 해당 상권의 매출 수요를 예측</td>
+          </tr>
+          <tr>
+            <td><a href="model3.html">모델3 — 고객 특성 분석</a></td>
+            <td>모델1의 상권 유형(오피스형·주거형 등) 정보를 고객 세그멘테이션 특성 벡터에 통합</td>
+          </tr>
+          <tr>
+            <td><a href="model4.html">모델4 — 배달 최적화</a></td>
+            <td>모델1의 배달형 상권 분류 결과를 배달 수요 예측의 공간 특성으로 활용</td>
+          </tr>
+          <tr>
+            <td><a href="model5.html">모델5 — 메뉴 트렌드</a></td>
+            <td>모델1의 업종 구성 비율 및 상권 특성을 메뉴 트렌드 분석의 맥락 변수로 활용</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>입지 분석 결과를 포함한 모든 모델1~8 출력이 통합 전략 추천의 입력으로 수렴</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델1: 상권 입지 경쟁력 분석 | 담당: 어니스트에이아이</div>
+</footer>
+
+<script>
+/* ── Chart.js: MAPE 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m1-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)', '선행연구 기준 (2022)'],
+      datasets: [{
+        label: 'MAPE (%) — 낮을수록 좋음',
+        data: [30, 20, 35],
+        backgroundColor: [
+          'rgba(44, 142, 78, 0.75)',
+          'rgba(243, 156, 18, 0.85)',
+          'rgba(149, 165, 166, 0.6)'
+        ],
+        borderColor: [
+          'rgba(27, 94, 32, 1)',
+          'rgba(214, 137, 16, 1)',
+          'rgba(100, 110, 112, 1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return 'MAPE: ' + context.parsed.y + '% ' + (context.dataIndex < 2 ? '(목표)' : '(기준)');
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 45,
+          title: { display: true, text: 'MAPE (%) — 낮을수록 좋음' },
+          ticks: {
+            callback: function(value) { return value + '%'; }
+          }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m1pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

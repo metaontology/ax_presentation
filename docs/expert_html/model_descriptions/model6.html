@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델6: 생존 예측 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn active">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델6 — 생존 예측</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델6: 생존 예측
+    <span class="badge operation">운영</span>
+  </h1>
+  <p class="subtitle">Business Survival Prediction Model | 담당: 어니스트에이아이 | 목표 성능: Recall 0.7 이상 (1차) → 0.8 이상 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>사업장의 매출·거래·고객·상권 데이터를 분석하여 <strong>6개월/12개월 후 폐업 위험도를 예측</strong>하고, 폐업 위험 사업장을 조기에 발견하여 선제적 지원을 가능하게 하는 이진 분류 + 생존 분석 모델이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 전국 소상공인 평균 폐업률은 약 9%(연간 약 90만 개). 폐업 직전까지 위기 징후를 인식하지 못하다가 자금 고갈 시점에서야 대응하는 경우가 많다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 폐업에 이르는 전조 패턴을 사전에 탐지하여 <strong>골든 타임 내 개입</strong>을 가능하게 한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 문제 정의: 이진 분류 (Binary Classification)</h3>
+      <pre class="formula-box operation">입력: 현재 시점의 사업장 특성 데이터
+출력: P(폐업 | 6개월 후) 및 P(폐업 | 12개월 후)
+임계값(Threshold) 이상이면 "폐업 위험" 경보 발생</pre>
+      <div class="info-box info" style="margin-top:12px;">
+        <strong>직관적 이해</strong>: 설비 보전(Predictive Maintenance) 분야에서 센서 신호를 분석해 기계 고장을 사전 예측하는 것과 동일한 구조이다. 매출 감소 추세, 객단가 하락, 고객 수 감소 등이 "고장 전조 신호"에 해당한다.
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 입력 특성 생성 (Feature Engineering)</h3>
+      <p>시계열에서 추출한 <strong>예측 변수(Predictor)</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>특성 그룹</th><th>변수 예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>매출 추세</td><td>최근 3개월 매출 증감률, 월별 매출 변동계수(CV)</td></tr>
+          <tr><td>거래 패턴</td><td>거래 건수 추세, 객단가 변화율</td></tr>
+          <tr><td>고객 특성</td><td>재방문율 변화, 신규/기존 고객 비율</td></tr>
+          <tr><td>상권 환경</td><td>인근 경쟁 점포 수 변화, 상권 유동인구 추세</td></tr>
+          <tr><td>운영 패턴</td><td>영업일수 변화, 영업시간 단축 여부</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px;"><strong>데이터 전처리 기법</strong>:</p>
+      <ul>
+        <li><strong>Missing Imputation</strong>: 영업 중단 구간 결측값 보간</li>
+        <li><strong>Temporal Disaggregation</strong>: 월별 집계를 일별 시계열로 분해</li>
+        <li><strong>Rolling Window</strong>: 최근 N일 이동 평균/표준편차로 추세 특성 생성</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 1차년도 모델: Gradient Boosted Decision Tree (GBDT)</h3>
+      <p><strong>알고리즘</strong>: XGBoost, LightGBM</p>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: GBDT는 약한 결정 트리(Decision Tree) 수백 개를 순차적으로 학습하며 이전 모델의 오차를 보완하는 앙상블 방법이다. 다수의 전문가가 순차적으로 검토하며 의견을 수정·보완하는 프로세스와 유사하다.
+      </div>
+      <p style="margin-top:12px;"><strong>업종별 세분화 전략</strong>:</p>
+      <ul>
+        <li>업종마다 폐업 패턴이 다름 (예: 카페는 유행 민감, 한식은 임대료 민감)</li>
+        <li>업종별 독립 모델 학습 또는 업종 특성 변수를 모델에 포함하여 세그멘테이션 반영</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>클래스 불균형 처리</strong>:</p>
+      <ul>
+        <li>폐업 사업장은 전체의 소수 → 불균형 데이터 문제</li>
+        <li>SMOTE(합성 소수 오버샘플링), 클래스 가중치 조정으로 보정</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-4. 2차년도 고도화: 생존 분석 (Survival Analysis)</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 재료 피로 수명(Fatigue Life) 분석과 동일한 개념이다. 재료가 반드시 파손되지는 않지만, 파손까지 남은 사이클 수(또는 시간)를 확률적으로 예측한다. 생존 분석에서는 이것이 "폐업까지 남은 개월 수"에 해당한다.
+      </div>
+      <p style="margin-top:12px;"><strong>핵심 개념</strong>:</p>
+      <pre class="formula-box operation">생존 함수 S(t) = P(사업장이 시점 t 이후에도 살아있을 확률)
+위험 함수 h(t) = 시점 t에서 폐업할 순간 위험률</pre>
+      <p style="margin-top:12px;"><strong>적용 알고리즘</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>알고리즘</th><th>특징</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Random Survival Forest</td><td>비모수 앙상블 방법, 복잡한 비선형 패턴 포착</td></tr>
+          <tr><td>XGBoost Cox Survival</td><td>Cox 비례 위험 모델을 GBDT로 확장, 해석 용이</td></tr>
+          <tr><td>DeepHit</td><td>딥러닝 기반, 여러 경쟁 위험(폐업 원인 유형)을 동시 모델링</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m6pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m6pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m6pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m6pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m6pipe')" title="기본값으로">초기화</button>
+        <span id="m6pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m6pipe-container">
+        <div class="diagram-inner" id="diagram-m6pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["매출·거래·고객\n상권 데이터\n(시계열)"]
+    B["특성 생성\n(Feature Engineering)\nRolling Window\n이동평균/표준편차"]
+    C["SMOTE\n불균형 처리\n(클래스 가중치\n조정)"]
+    D["GBDT 분류\n(XGBoost / LightGBM)\n업종별 세분화\n모델 학습"]
+    E["SHAP 설명\n(위험 요인 분석\n상위 기여 변수\n시각화)"]
+    F["위험 등급 경보\n(안전 / 주의\n위험 / 긴급)\n6·12개월 예측"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+
+    style A fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style B fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style C fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+    style D fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+    style E fill:#90caf9,stroke:#0d47a1,color:#0d47a1
+    style F fill:#1565c0,stroke:#0d47a1,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>5. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>매출/거래 시계열</td><td>일별·월별 매출, 거래 건수, 객단가</td></tr>
+          <tr><td>고객 방문 패턴</td><td>방문 빈도, 재방문율, 고객 특성 분포</td></tr>
+          <tr><td>상권 특성</td><td>모델1 결과 (경쟁 점포 밀도, 상권 유형)</td></tr>
+          <tr><td>(2차년도) 경제 지표</td><td>금리, 소비심리지수, 지역 경기 지표</td></tr>
+          <tr><td>(2차년도) 업종별 경기 민감도</td><td>거시 경기 변화에 대한 업종별 반응 계수</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>폐업 위험 확률</td><td>6개월/12개월 후 폐업 위험 확률 (0~100%)</td></tr>
+          <tr><td>위험도 등급 분류</td><td>안전·주의·위험·긴급</td></tr>
+          <tr><td>폐업 주요 위험 요인</td><td>SHAP 기반 주요 기여 변수 분석</td></tr>
+          <tr><td>(2차년도) 생존 확률 곡선</td><td>시간에 따른 생존 확률 시각화</td></tr>
+          <tr><td>유사 위험 패턴 비교</td><td>유사 위험 패턴 사업장 대비 현재 상태 비교</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션6: 핵심 수식 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📐</span>
+      <h2>6. 핵심 수식</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>생존 함수 S(t)</h3>
+      <p>사업장이 시점 $t$ 이후에도 살아있을 확률을 위험 함수 $h(u)$의 누적 적분으로 정의한다.</p>
+      <div class="math-block">
+        $$S(t) = P(T > t) = \exp\!\left(-\int_0^t h(u)\,du\right)$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>기호</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$S(t)$</td><td>시점 $t$에서의 생존 확률 (1에 가까울수록 생존 가능성 높음)</td></tr>
+          <tr><td>$T$</td><td>폐업까지 남은 시간 (확률 변수)</td></tr>
+          <tr><td>$h(u)$</td><td>시점 $u$에서의 순간 위험률 (Hazard Function)</td></tr>
+        </tbody>
+      </table>
+
+      <hr style="margin:20px 0;">
+
+      <h3>성능 지표: Recall (재현율)</h3>
+      <p>실제 폐업 사업장 중 모델이 올바르게 예측한 비율.</p>
+      <div class="math-block">
+        $$\text{Recall} = \frac{TP}{TP + FN}$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>기호</th><th>의미</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>$TP$ (True Positive)</td><td>실제 폐업 + 폐업 예측 (올바른 경보)</td></tr>
+          <tr><td>$FN$ (False Negative)</td><td>실제 폐업 + 생존 예측 (놓친 경보 = 미탐)</td></tr>
+          <tr><td>1차년도 목표</td><td>Recall ≥ 0.7 (실제 폐업 예정 10개 중 7개 이상 사전 탐지)</td></tr>
+          <tr><td>2차년도 목표</td><td>Recall ≥ 0.8</td></tr>
+        </tbody>
+      </table>
+      <div class="info-box info" style="margin-top:12px;">
+        <strong>Recall을 핵심 지표로 선택한 이유</strong>: 폐업 위험 탐지에서는 위험을 놓치는 것(FN)이 오탐(FP)보다 훨씬 해롭다. 고위험 사업장을 놓치면 골든 타임 내 개입 기회를 상실하기 때문이다. 의료 진단에서 암 환자를 정상으로 오진하는 것이 더 위험한 것과 동일한 원리다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션7: 혼동 행렬 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🧮</span>
+      <h2>7. 혼동 행렬 (Confusion Matrix)</h2>
+    </div>
+    <div class="section-body">
+      <p>이진 분류 모델의 예측 결과를 4가지 경우로 분류하여 성능을 측정한다.</p>
+      <table style="text-align:center;min-width:400px;">
+        <thead>
+          <tr>
+            <th style="background:#e3f2fd;">예측 \ 실제</th>
+            <th style="background:#ffcdd2;color:#b71c1c;">실제 폐업</th>
+            <th style="background:#e8f5e9;color:#1b5e20;">실제 생존</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="background:#ffcdd2;font-weight:600;color:#b71c1c;">폐업 예측</td>
+            <td style="background:#fff9c4;font-weight:700;color:#1565c0;">TP<br><small style="font-weight:400;color:#555;">(올바른 경보)</small></td>
+            <td style="background:#fff;">FP<br><small style="color:#555;">(불필요한 경보)</small></td>
+          </tr>
+          <tr>
+            <td style="background:#e8f5e9;font-weight:600;color:#1b5e20;">생존 예측</td>
+            <td style="background:#fce4ec;font-weight:700;color:#c62828;">FN<br><small style="font-weight:400;color:#555;">(놓친 경보 — 최악)</small></td>
+            <td style="background:#fff9c4;font-weight:700;color:#1565c0;">TN<br><small style="font-weight:400;color:#555;">(올바른 안전)</small></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box warning" style="margin-top:14px;">
+        <strong>FN(False Negative)을 최소화</strong>하는 것이 이 모델의 핵심 목표다. 폐업할 사업장을 "생존"으로 오예측하는 경우가 가장 위험하다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션8: 생존 곡선 차트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📈</span>
+      <h2>8. 생존 함수 S(t) 곡선 (개념 시각화)</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">위험군별 생존 확률 S(t) — 시간에 따른 생존 확률 변화 (가상 데이터)</div>
+        <div class="chart-container" style="max-width:620px; height:300px;">
+          <canvas id="m6-survival-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box note" style="margin-top:12px;">
+        S(t) 곡선이 가파르게 하락할수록 폐업 위험이 높은 사업장이다. 긴급 등급 사업장은 6개월 내 생존 확률이 0.5 이하로 떨어지며, 즉시 개입이 필요하다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션9: 성능 목표 비교 차트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>9. 1·2차년도 Recall 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">폐업 위험 탐지 Recall — 1차년도(2026) vs 2차년도(2027)</div>
+        <div class="chart-container" style="max-width:420px; height:240px;">
+          <canvas id="m6-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>Recall은 높을수록 좋습니다</strong>: 1차년도 0.7 이상 → 2차년도 0.8 이상. 실제 폐업 위기 사업장 10개 중 7~8개 이상을 골든 타임 내 탐지합니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션10: 2차년도 추가 지표 — C-Index -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📏</span>
+      <h2>10. 2차년도 추가 지표 — C-Index</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>Concordance Index (생존 기간 예측 정확도)</strong></p>
+      <pre class="formula-box operation">C-Index = 실제 더 오래 생존한 쌍을 모델도 더 오래 생존으로 예측한 비율
+값 범위: 0.5(무작위 예측) ~ 1.0(완벽 예측)</pre>
+      <p style="margin-top:10px;">생존 순서를 얼마나 잘 예측하는지 측정하는 지표. 이진 분류의 Recall과 함께 생존 분석 모델의 종합적 예측 품질을 평가한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션11: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>11. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델6은 모델1의 상권 특성 정보와 모델7·8의 재무·경영 진단 결과를 핵심 입력값으로 활용하며, 폐업 위험 탐지 결과를 모델9에 전달합니다.</strong>
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model1.html">모델1 — 상권 입지 경쟁력 분석</a></td>
+            <td>상권 유형·경쟁 강도를 생존 예측 입력 변수로 활용</td>
+          </tr>
+          <tr>
+            <td><a href="model7.html">모델7 — 재무 진단</a></td>
+            <td>재무 악화 신호(현금흐름 감소, Burn Rate 증가)가 생존 예측의 핵심 위험 요인으로 연결</td>
+          </tr>
+          <tr>
+            <td><a href="model8.html">모델8 — 경영 상태 진단</a></td>
+            <td>경영 상태 진단 결과(4축 스코어카드)가 생존 예측 입력 변수로 활용</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>생존 위험 사업장에 대한 긴급 경영 전략이 모델9에서 자동 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션12: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>12. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>경기 반응 동적 모델</strong>: 금리·소비심리 등 거시 변수를 실시간으로 반영한 동적 생존 예측</li>
+        <li><strong>SHAP 기반 위험 요인 설명</strong>: "매출 감소가 위험의 60% 기여" 식의 구체적 원인 분석</li>
+        <li><strong>목표</strong>: Recall <strong>0.8 이상</strong> + C-Index 기반 생존 기간 예측 정확도 추가 달성</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델6: 생존 예측 | 담당: 어니스트에이아이</div>
+</footer>
+
+<script>
+/* ── Chart.js: 생존 함수 S(t) 꺾은선 차트 ── */
+(function() {
+  var ctx = document.getElementById('m6-survival-chart').getContext('2d');
+  var months = ['0', '3', '6', '9', '12', '15', '18', '21', '24'];
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: months,
+      datasets: [
+        {
+          label: '안전 등급 (저위험)',
+          data: [1.0, 0.98, 0.95, 0.93, 0.90, 0.88, 0.86, 0.84, 0.82],
+          borderColor: '#2d8c4e',
+          backgroundColor: 'rgba(44,142,78,0.07)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.3
+        },
+        {
+          label: '주의 등급 (중위험)',
+          data: [1.0, 0.92, 0.84, 0.76, 0.70, 0.65, 0.60, 0.56, 0.52],
+          borderColor: '#f57c00',
+          backgroundColor: 'rgba(245,124,0,0.07)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.3
+        },
+        {
+          label: '긴급 등급 (고위험)',
+          data: [1.0, 0.82, 0.65, 0.52, 0.42, 0.34, 0.27, 0.22, 0.18],
+          borderColor: '#c62828',
+          backgroundColor: 'rgba(198,40,40,0.07)',
+          borderWidth: 2.5,
+          pointRadius: 4,
+          tension: 0.3
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return context.dataset.label + ': S(t) = ' + context.parsed.y.toFixed(2);
+            }
+          }
+        }
+      },
+      scales: {
+        x: {
+          title: { display: true, text: '시간 t (개월)' }
+        },
+        y: {
+          min: 0,
+          max: 1.0,
+          title: { display: true, text: '생존 확률 S(t)' },
+          ticks: { callback: function(v) { return v.toFixed(1); } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── Chart.js: Recall 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m6-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)'],
+      datasets: [{
+        label: 'Recall (재현율)',
+        data: [0.7, 0.8],
+        backgroundColor: [
+          'rgba(21,101,192,0.75)',
+          'rgba(243,156,18,0.85)'
+        ],
+        borderColor: [
+          'rgba(13,71,161,1)',
+          'rgba(214,137,16,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return 'Recall: ' + context.parsed.y + ' 이상 (목표)';
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 1.0,
+          title: { display: true, text: 'Recall — 높을수록 좋음' },
+          ticks: { callback: function(v) { return v.toFixed(1); } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m6pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

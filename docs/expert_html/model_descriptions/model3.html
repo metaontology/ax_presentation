@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델3: 고객 특성 분석 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn active">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델3 — 고객 특성 분석</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델3: 고객 특성 분석
+    <span class="badge startup">창업</span>
+  </h1>
+  <p class="subtitle">Customer Profiling &amp; Segmentation Model | 담당: 핀다 | 목표 성능: Coverage 8% 이상 (1차) → 10% 이상 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>사업장 방문 고객의 인구통계학적·행동적 특성을 분석하여 <strong>고객 군집(Segment)을 자동 생성</strong>하고, 각 군집에 맞는 마케팅 전략을 제안하는 고객 프로파일링 모델이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 소상공인은 "내 가게에 어떤 손님이 오는가"에 대한 체계적 분석 없이 마케팅을 진행한다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 카드 결제, 방문 패턴 데이터를 분석하여 주요 고객층을 정량적으로 파악하고 타겟 마케팅을 가능하게 한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 고객 특성 데이터 수집</h3>
+      <p>OUB(오픈업) 플랫폼에서 수집되는 방문 고객 특성 데이터:</p>
+      <ul>
+        <li>성별, 연령대</li>
+        <li>생활 단계 (학생, 직장인, 주부 등)</li>
+        <li>취미·관심사 태그</li>
+      </ul>
+      <div class="info-box info">
+        이 데이터는 개인 식별이 불가능한 <strong>비식별화(Anonymization)</strong> 처리 후 사용한다.
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 고객 군집화 (Clustering)</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 고객 군집화는 공장 품질 관리에서 불량품을 유형별로 분류하는 것과 유사하다. 수많은 고객을 "비슷한 행동 패턴"을 가진 그룹으로 자동 분류하여 각 그룹에 맞는 대응 전략을 설계한다.
+      </div>
+
+      <p style="margin-top:14px;"><strong>활용 기법</strong>:</p>
+      <ul>
+        <li><strong>K-Means / 계층적 클러스터링</strong>: 고객 특성 벡터를 기반으로 초기 군집 생성</li>
+        <li><strong>통계적 머신러닝</strong>: 군집 간 경계를 통계적으로 검증하고, 의미 있는 군집 수를 자동 결정 (실루엣 계수, BIC 기준)</li>
+        <li><strong>설명 가능한 AI(XAI)</strong>: 각 군집의 특징을 해석 가능한 형태로 표현</li>
+      </ul>
+
+      <h4 style="margin-top:16px;">Coverage 지표</h4>
+      <pre class="formula-box">Coverage = 가장 작은 군집의 고객 비율
+목표: 각 군집이 전체 고객의 최소 8% 이상 포함</pre>
+      <div class="info-box note" style="margin-top:8px;">
+        Coverage가 낮으면 일부 극소수 고객만 포함하는 의미 없는 군집이 생성되는 문제가 발생한다. Coverage 8% 이상을 요구함으로써 모든 군집이 실질적인 마케팅 대상 규모를 갖추도록 강제한다.
+      </div>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 군집 프로파일링 및 전략 생성</h3>
+      <p>각 군집에 대해 다음 정보를 자동 생성한다:</p>
+      <table>
+        <thead>
+          <tr><th>프로파일 항목</th><th>예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>대표 인구통계</td><td>30대 여성, 직장인 비중 70%</td></tr>
+          <tr><td>방문 패턴</td><td>평일 점심 집중, 월 3회 방문</td></tr>
+          <tr><td>선호 메뉴 카테고리</td><td>건강식, 샐러드 계열</td></tr>
+          <tr><td>객단가 수준</td><td>1만 2천원 내외</td></tr>
+          <tr><td>마케팅 채널 제안</td><td>SNS 인스타그램, 점심 할인 쿠폰</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m3pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m3pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m3pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m3pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m3pipe')" title="기본값으로">초기화</button>
+        <span id="m3pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m3pipe-container">
+        <div class="diagram-inner" id="diagram-m3pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["🗄️ 고객 특성 데이터\n(성별·연령대\n생활단계·관심사)"]
+    B["비식별화\n(Anonymization)\n개인정보 제거"]
+    C["K-Means /\n계층적 클러스터링\n(군집 수 자동 결정\n실루엣·BIC 기준)"]
+    D["XAI\n군집 프로파일링\n(각 군집 특성\n해석 가능 표현)"]
+    E["군집별\n타겟 전략 생성\n(채널·타이밍\n프로모션 제안)"]
+    F["📋 마케팅 전략\n(군집별 맞춤\n고객 유지\nRetention)"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+
+    style A fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style B fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style C fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style D fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style E fill:#a5d6a7,stroke:#1b5e20,color:#1b5e20
+    style F fill:#2d8c4e,stroke:#1b5e20,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>5. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>방문 고객 특성</td><td>성별, 연령대, 생활단계, 관심사 (비식별화)</td></tr>
+          <tr><td>거래 데이터</td><td>방문 시간, 객단가, 방문 빈도</td></tr>
+          <tr><td>상권 특성</td><td>모델1 결과 연계 (상권 유형, 인근 경쟁 점포)</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>고객 군집 분류</td><td>사업장별 고객 군집 분류 결과 (N개 세그먼트)</td></tr>
+          <tr><td>군집 프로파일</td><td>군집별 인구통계 및 행동 프로파일</td></tr>
+          <tr><td>마케팅 전략</td><td>군집별 추천 마케팅 채널, 최적 프로모션 타이밍, 고객 유지(Retention) 전략</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션6: 성능 지표 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📏</span>
+      <h2>6. 성능 지표 해설 — Coverage</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>Coverage (군집 최소 포함 비율)</strong></p>
+      <div class="math-block">
+        $$\text{Coverage} = \frac{\text{가장 작은 군집의 고객 수}}{\text{전체 고객 수}} \times 100\,(\%)$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>정의</td><td>생성된 군집 중 가장 작은 군집이 전체 고객에서 차지하는 비율</td></tr>
+          <tr><td>1차년도 목표</td><td>8% 이상</td></tr>
+          <tr><td>2차년도 목표</td><td>10% 이상</td></tr>
+          <tr><td>의미</td><td>Coverage가 높을수록 균형 잡힌 군집이 생성됨을 의미하며, 모든 군집이 마케팅 실행 가치가 있는 규모임을 보장</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션7: 성능 목표 비교 차트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>7. 1·2차년도 Coverage 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">Coverage 목표 비교 — 1차년도(2026) vs 2차년도(2027)</div>
+        <div class="chart-container" style="max-width:420px; height:240px;">
+          <canvas id="m3-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>Coverage는 높을수록 좋습니다</strong>: 1차년도 8% 이상 → 2차년도 10% 이상. Coverage 8%: 가장 작은 군집이 전체 고객의 8% 이상을 포함하여 모든 세그먼트가 실질적 마케팅 대상 규모를 보장.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션8: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>8. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델3은 모델1의 상권 유형 정보를 기반으로 고객 특성을 분석하고, 군집 결과를 모델9의 타겟 마케팅 전략 생성에 제공합니다.</strong>
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model1.html">모델1 — 상권 입지 경쟁력 분석</a></td>
+            <td>상권 유형(오피스형·주거형 등)에 따라 고객 특성 분석의 기준이 달라짐. 오피스 상권은 직장인 비중, 주거 상권은 가족 단위 방문 패턴 중심으로 군집 설계</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>분석된 고객 군집 정보를 경영 전략 추천 모델에 입력하여 "주 고객층 30대 여성 직장인 대상 점심 세트 메뉴 기획" 등 타겟 마케팅 전략 자동 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션9: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>9. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>동적 군집화</strong>: 계절·이벤트에 따라 군집이 시간적으로 변화하는 양상 모니터링</li>
+        <li><strong>LLM 기반 마케팅 전략 자동 생성</strong>: 군집 특성을 입력받아 구체적인 마케팅 문구·채널·타이밍을 자연어로 생성</li>
+        <li><strong>목표</strong>: Coverage <strong>10% 이상</strong> + 상권/업종별 최적 군집 수 자동 결정</li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델3: 고객 특성 분석 | 담당: 핀다</div>
+</footer>
+
+<script>
+/* ── Chart.js: Coverage 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m3-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)'],
+      datasets: [{
+        label: 'Coverage (%) — 높을수록 좋음',
+        data: [8, 10],
+        backgroundColor: [
+          'rgba(44,142,78,0.75)',
+          'rgba(243,156,18,0.85)'
+        ],
+        borderColor: [
+          'rgba(27,94,32,1)',
+          'rgba(214,137,16,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return 'Coverage: ' + context.parsed.y + '% 이상 (목표)';
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 15,
+          title: { display: true, text: 'Coverage (%) — 높을수록 좋음' },
+          ticks: { callback: function(v) { return v + '%'; } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m3pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

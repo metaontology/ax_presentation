@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — E. 사업 효과 및 차별성 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #2d8c4e; --cat-light: #e8f5e9; }
+    .qna-item { border:1px solid #e8e8e8; border-left:4px solid var(--cat-color); border-radius:8px; margin-bottom:16px; background:#fff; overflow:hidden; }
+    .qna-item-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:14px; user-select:none; transition:background .15s; }
+    .qna-item-header:hover { background:var(--cat-light); }
+    .qna-num { background:var(--cat-color); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .qna-q-text { font-size:14px; font-weight:600; color:#2c3e50; line-height:1.6; flex:1; }
+    .qna-toggle { font-size:18px; color:var(--cat-color); flex-shrink:0; margin-top:1px; transition:transform .2s; }
+    .qna-item.open .qna-toggle { transform:rotate(180deg); }
+    .qna-body { display:none; padding:0 20px 20px; border-top:1px solid #f0f2f5; }
+    .qna-item.open .qna-body { display:block; }
+    .qna-answer { background:var(--cat-light); border-radius:6px; padding:16px 18px; font-size:14px; line-height:1.75; color:#2c3e50; margin-top:14px; white-space:pre-wrap; }
+    .qna-answer h4 { font-size:13px; font-weight:700; color:var(--cat-color); margin:12px 0 6px; }
+    .qna-answer h4:first-child { margin-top:0; }
+    .related-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .related-label { font-size:12px; color:#888; flex-shrink:0; }
+    .related-chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; text-decoration:none; background:#f0f0f0; color:#444; transition:background .15s, color .15s; }
+    .related-chip:hover { background:var(--cat-color); color:#fff; }
+    .keywords-row { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+    .kw-chip { background:#ecf0f1; color:#666; font-size:11px; padding:2px 8px; border-radius:10px; }
+    .summary-text { font-size:13px; color:#777; font-style:italic; margin-top:6px; line-height:1.5; }
+    .expand-all-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-sm { padding:6px 14px; border:1px solid var(--cat-color); background:#fff; color:var(--cat-color); border-radius:5px; font-size:12px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+    .btn-sm:hover { background:var(--cat-color); color:#fff; }
+    .comparison-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+    .comparison-table th { background:#2c3e50; color:#fff; padding:8px 12px; text-align:left; }
+    .comparison-table td { padding:8px 12px; border:1px solid #dde4ea; vertical-align:top; }
+    .comparison-table tr:nth-child(even) td { background:#f9f9f9; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span><a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">E. 사업 효과 및 차별성</span>
+</div>
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">E.</span> 사업 효과 및 차별성</h1>
+  <div class="subtitle">인과관계 입증 · 사회적 영향 · 민간 대비 차별점 · 이해관계 중립성 — 7개 질문</div>
+</div>
+<main>
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">📈</span><h2>카테고리 내 질문 목록</h2></div>
+    <div class="section-body">
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q04 -->
+      <div class="qna-item" id="q04">
+        <div class="qna-item-header" onclick="toggleItem('q04')">
+          <span class="qna-num">Q04</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">"소상공인 폐업률 감소"를 과제 목적으로 명시하셨는데, 본 솔루션 도입과 실제 폐업률 감소 사이의 인과관계를 어떻게 입증할 계획인가요?</div>
+            <div class="summary-text">2년 내 직접 입증의 어려움을 솔직히 인정 + 중간 경로 지표 측정 + 생존예측 비교·경영 행동 변화 추적으로 간접 검증</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">폐업률</span>
+            <span class="kw-chip">인과관계</span>
+            <span class="kw-chip">중간 경로 지표</span>
+            <span class="kw-chip">간접 검증</span>
+            <span class="kw-chip">장기 추적</span>
+          </div>
+          <div class="qna-answer"><h4>솔직히 인정할 부분</h4>본 과제 기간(2년) 내에 솔루션 도입과 폐업률 감소 간 직접적 인과관계를 통계적으로 입증하기는 어렵습니다. 폐업률은 경기, 정책, 업종 트렌드 등 다수의 외부 변수에 의해 영향받기 때문입니다.
+
+<h4>본 과제가 측정하는 것</h4>본 과제의 성과지표는 폐업률 자체가 아니라, 폐업률 감소로 이어지는 <strong>중간 경로의 품질</strong>을 측정합니다:
+· 입지 오류율 감소(30%→20%) → 잘못된 입지 선정으로 인한 조기 폐업 가능성 축소
+· 재무진단 정확도(70%→80%) → 재무 위기의 조기 감지 및 대응력 향상
+· 경영전략추천 정확도(69%→79%) → 의사결정 품질 향상
+
+즉, "폐업률 감소"는 과제의 <strong>궁극적 지향점(vision)</strong>이며, 과제 내 측정 가능한 성과는 그 경로상의 핵심 지표들입니다.
+
+<h4>인과 경로의 간접 검증 방안</h4>· 생존예측 모델(모델6)을 통해 솔루션 이용자 vs 미이용자 간 위험도 변화 추이 비교
+· 사전테스트·베타테스트 참여 소상공인 대상 경영 행동 변화 추적 (운영시간 조정, 메뉴 변경, 배달권역 최적화 등 실행 여부)
+· 만족도 조사 시 "전략 제안을 실제 경영에 반영했는가" 항목 포함
+· 과제 종료 후 소상공인365 운영 데이터를 통한 장기 추적 분석 가능 구조 설계</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q10" class="related-chip" onclick="openItem('q10')">E/Q10 생존예측 간접 검증</a>
+            <a href="category-a.html#q25" class="related-chip">A/Q25 베타테스트 행동 추적</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="qna-item" id="q10">
+        <div class="qna-item-header" onclick="toggleItem('q10')">
+          <span class="qna-num">Q10</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">생존예측 모델에서 Precision은 고려하지 않으셨습니까? False Positive가 소상공인에게 미치는 심리적·경제적 영향이 클 수 있는데요.</div>
+            <div class="summary-text">1차 사용 주체는 지원 기관(Recall 중심) + Precision-Recall 트레이드오프 관리 + SHAP 근거 명시 + "경영 위험도 점검" 프레임</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">Precision</span>
+            <span class="kw-chip">Recall</span>
+            <span class="kw-chip">False Positive</span>
+            <span class="kw-chip">C-Index</span>
+            <span class="kw-chip">SHAP</span>
+            <span class="kw-chip">경영 위험도 점검</span>
+          </div>
+          <div class="qna-answer"><h4>지적에 동의하며, 이를 이미 설계에 반영하고 있습니다</h4><h4>Recall 중심 설계의 의도</h4>생존예측 모델의 1차 사용 주체는 <strong>소상공인 본인이 아니라 지원 기관(소상공인진흥공단, 지역 신용보증재단 등)</strong>입니다. 지원 기관 관점에서는 실제 폐업 위험 사업장을 놓치지 않는 것(Recall)이 가장 중요합니다.
+
+Recall 0.7(1차)→0.8(2차)은 "실제 폐업 중 예측 성공률"로, 위기 사업장을 80% 조기 감지하는 것이 목표입니다.
+
+<h4>False Positive 관리 방안</h4>· 2차년도에 업종/기관별 맞춤형 민감도 조정 시스템 구축 — 기관별 정책 목적에 맞게 임계값을 자동 조정하여 Precision-Recall 트레이드오프 관리
+· <strong>C-Index 0.7 이상 목표</strong>를 병행 설정하여 생존 기간 예측의 정확도도 함께 확보
+  단순 "폐업/생존" 이진 분류가 아니라 생존 확률 곡선을 제공하므로, 사용자가 위험 수준을 연속적으로 판단 가능
+· SHAP 기반 폐업 위험 요인 분석과 유사 사업장 비교 분석을 함께 제공하여, "왜 위험하다고 판단했는지" 근거를 명시
+  근거가 명확하면 False Positive라 해도 소상공인이 불필요한 불안을 느끼기보다 점검 기회로 활용 가능
+
+<h4>소상공인에게 직접 전달 시</h4>"폐업 예측"이라는 직접적 표현 대신, <strong>"경영 위험도 점검" 프레임</strong>으로 리포트를 제공하여 심리적 부담을 최소화하고, 조기 경보는 선제적 대응 기회로 포지셔닝합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q04" class="related-chip" onclick="openItem('q04')">E/Q04 폐업률 인과관계</a>
+            <a href="category-a.html#q03" class="related-chip">A/Q03 생존예측 성과지표 맥락</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q30 -->
+      <div class="qna-item" id="q30">
+        <div class="qna-item-header" onclick="toggleItem('q30')">
+          <span class="qna-num">Q30</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">본 과제의 핵심 차별점이 무엇입니까? 네이버 스마트플레이스, 배달의민족 사장님광장 등 민간 서비스 대비 정부 R&amp;D로 별도 개발해야 하는 이유는?</div>
+            <div class="summary-text">분석 단위(행정동 vs 사업장) · 통합 범위 · 데이터 · 접근성 · 이해관계 중립성 · TTA 공인 검증 — 6가지 차별점</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">민간 서비스 한계</span>
+            <span class="kw-chip">이해관계 중립성</span>
+            <span class="kw-chip">보편적 접근성</span>
+            <span class="kw-chip">XAI 전 모델</span>
+            <span class="kw-chip">TTA 공인 검증</span>
+          </div>
+          <div class="qna-answer"><h4>기존 민간 서비스 대비 비교표</h4></div>
+          <table class="comparison-table">
+            <thead>
+              <tr><th>구분</th><th>기존 민간 서비스</th><th>본 과제</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>분석 단위</strong></td><td>행정동·상권 단위 통계</td><td>개별 사업장 단위 정밀 진단</td></tr>
+              <tr><td><strong>분석 범위</strong></td><td>단일 영역(상권 or 매출 or 배달)</td><td>창업-운영-전략 9개 모델 통합</td></tr>
+              <tr><td><strong>산출물</strong></td><td>시각화 대시보드, 기술 통계</td><td>실행 가능한 경영전략 자동 생성(PDF)</td></tr>
+              <tr><td><strong>데이터</strong></td><td>자사 플랫폼 데이터만</td><td>공공+민간 다중 소스 통합</td></tr>
+              <tr><td><strong>대상</strong></td><td>자사 플랫폼 가입자</td><td>전체 소상공인 (무상)</td></tr>
+              <tr><td><strong>설명가능성</strong></td><td>제한적</td><td>XAI 전 모델 적용</td></tr>
+            </tbody>
+          </table>
+          <div class="qna-answer" style="margin-top:12px;"><h4>정부 R&D가 필요한 4가지 이유</h4>1. <strong>데이터 통합의 공공적 필요:</strong>
+   민간 서비스는 자사 플랫폼 데이터만 활용 가능. 소상공인365 통합DB + 다수 민간 결제/운영 데이터를 교차 분석하는 것은 정부 과제만이 가능한 구조
+
+2. <strong>보편적 접근성:</strong>
+   민간 서비스는 해당 플랫폼 이용자에게만 제공. 고령자·전통시장·디지털 리터러시가 낮은 소상공인은 민간 플랫폼에 접근하지 못함
+
+3. <strong>이해관계 중립성:</strong>
+   민간 플랫폼의 분석은 자사 서비스 이용 유도와 결합 (배민→배달주문, 네이버→스마트플레이스). 본 과제는 플랫폼 중립적 입장에서 소상공인의 이익만을 위한 분석 제공
+
+4. <strong>공인 검증 기반 신뢰성:</strong>
+   TTA 공인시험기관 검증을 통해 객관적 성능이 입증된 AI 컨설팅. 민간 서비스는 이러한 제3자 검증을 거치지 않음</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q04" class="related-chip" onclick="openItem('q04')">E/Q04 정부 R&D 사회적 영향</a>
+            <a href="category-g.html#q06" class="related-chip">G/Q06 소상공인365 서비스 지속</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Q40 -->
+      <div class="qna-item" id="q40">
+        <div class="qna-item-header" onclick="toggleItem('q40')">
+          <span class="qna-num">Q40</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">소상공인365에서 이미 상권분석 서비스를 제공하고 있습니다. 기존 공공 서비스와의 중복 투자 아닙니까?</div>
+            <div class="summary-text">기존 서비스는 행정동 단위 기술 통계 수준이며, 본 과제는 점포 단위 정밀 분석과 9개 모델 통합의 고도화</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">소상공인365</span>
+            <span class="kw-chip">중복 투자</span>
+            <span class="kw-chip">행정동 단위</span>
+            <span class="kw-chip">점포 단위</span>
+            <span class="kw-chip">9개 모델 통합</span>
+            <span class="kw-chip">고도화</span>
+            <span class="kw-chip">공공 인프라</span>
+          </div>
+          <div class="qna-answer"><h4>대체가 아닌 "고도화"</h4>기존 서비스를 "대체"가 아니라 "고도화"하는 것으로, 분석 해상도와 기능 수준이 근본적으로 다릅니다.
+
+<h4>기존 소상공인365의 한계</h4>· 행정동 단위의 기술 통계 수준 제공 — 동 내 개별 점포의 경쟁 구도, 매출 변동성, 생존 가능성은 분석 불가
+· 정적 통계 제공으로 실행 가능한 전략 제안 기능 부재
+
+<h4>본 과제의 차별점</h4>· <strong>점포 단위 정밀 분석</strong> — 행정동이 아닌 개별 사업장 수준의 분석
+· <strong>9개 AI 모델 통합</strong> — 상권 분석부터 경영전략 추천까지 end-to-end 지원
+· <strong>실행 가능한 전략 자동 생성</strong> — 수치가 아닌 "무엇을 해야 하는가"를 제시
+
+<h4>인프라 활용 구조</h4>· 소상공인365 통합DB를 입력으로 활용하므로, 기존 인프라를 레버리지하는 구조
+· 기존 공공 데이터 인프라 + 핀다 OUB 민간 데이터의 결합으로 시너지 창출</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q10" class="related-chip" onclick="openItem('q10')">E/Q10 생존예측 간접 검증</a>
+            <a href="#q30" class="related-chip" onclick="openItem('q30')">E/Q30 민간 서비스 차별점</a>
+            <a href="#q41" class="related-chip" onclick="openItem('q41')">E/Q41 유사 과제 차별점</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q41 -->
+      <div class="qna-item" id="q41">
+        <div class="qna-item-header" onclick="toggleItem('q41')">
+          <span class="qna-num">Q41</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">유사한 정부 R&amp;D 과제(AI 기반 소상공인 지원)가 과거에 수행된 적이 있습니까? 기존 과제 대비 차별점은?</div>
+            <div class="summary-text">기존 과제들이 단일 영역 중심인 반면 본 과제는 9개 모델 통합·1억 건 데이터·TTA 전수 검증과 지식그래프 기반 환각 방지로 차별화</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">유사 과제</span>
+            <span class="kw-chip">단일 영역</span>
+            <span class="kw-chip">9개 모델 통합</span>
+            <span class="kw-chip">1억 건 데이터</span>
+            <span class="kw-chip">TTA 전수 검증</span>
+            <span class="kw-chip">지식그래프</span>
+            <span class="kw-chip">국내 최초</span>
+          </div>
+          <div class="qna-answer"><h4>기존 과제들과 규모·범위·기술 모두에서 차별화</h4><h4>기존 과제의 한계</h4>· 과거 유사 과제들은 단일 영역(상권분석 OR 매출예측 OR 재무진단) 중심
+· 개별 모델 개발 수준으로 end-to-end 통합 서비스로 연결되지 못함
+
+<h4>본 과제의 3대 차별점</h4>1. <strong>규모:</strong> 9개 모델 통합, 1억 건 데이터, TTA 전수 검증 — 선행 과제와 질적으로 다른 규모
+2. <strong>기술 혁신:</strong> 재무진단의 지식그래프 기반 AI 환각 방지 — 선행 과제에 없는 기술로, RDF 프레임워크와 회계 규칙 체계 결합
+3. <strong>통합 아키텍처:</strong> 경영전략추천(M9)의 모델 1~8 통합 구조 — 국내 최초 시도로 개별 분석 결과를 하나의 전략 제안으로 통합
+
+<strong>결론:</strong> 기존 과제들이 퍼즐 조각을 개별 개발했다면, 본 과제는 완성된 퍼즐(통합 서비스)을 구현하는 것</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q10" class="related-chip" onclick="openItem('q10')">E/Q10 생존예측 간접 검증</a>
+            <a href="#q30" class="related-chip" onclick="openItem('q30')">E/Q30 민간 서비스 차별점</a>
+            <a href="#q40" class="related-chip" onclick="openItem('q40')">E/Q40 소상공인365 중복 투자</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q47 -->
+      <div class="qna-item" id="q47">
+        <div class="qna-item-header" onclick="toggleItem('q47')">
+          <span class="qna-num">Q47</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">핀다의 경쟁사(토스, 뱅크샐러드 등)도 소상공인 데이터를 보유하고 있습니다. 경쟁 우위가 지속 가능합니까?</div>
+            <div class="summary-text">Openub 점포 단위 상권 빅데이터 차별성, 공공 서비스로서의 성격, 민간 플랫폼과의 협력 구조로 설명</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">핀다</span>
+            <span class="kw-chip">Openub</span>
+            <span class="kw-chip">300만 사업장</span>
+            <span class="kw-chip">토스</span>
+            <span class="kw-chip">뱅크샐러드</span>
+            <span class="kw-chip">공공 서비스</span>
+            <span class="kw-chip">API 연계</span>
+          </div>
+          <div class="qna-answer"><h4>영역이 다르고, 경쟁이 아닌 협력 구조를 지향</h4><h4>데이터 차별점</h4>· 핀다의 핵심 차별점은 Openub 300만+ 사업장 상권 빅데이터 — 점포 단위 고해상도 데이터
+· 토스·뱅크샐러드는 개인 금융 데이터(결제, 송금 등) 중심이며, 사업장 단위 상권 분석은 전문 영역이 다름
+
+<h4>사업 성격의 차이</h4>· 본 과제는 공공 서비스 구축이므로 민간 경쟁이 아니라 공공 인프라 구축
+· 민간 플랫폼이 API로 본 시스템에 연계하여 활용하는 구조 — 경쟁 관계가 아닌 협력 관계
+
+<h4>경쟁 우위 지속 근거</h4>· 1억 건 상권 데이터와 9개 모델 통합 분석 체계는 단기간에 복제하기 어려운 진입 장벽
+· 정부 인증(TTA)과 공공 기관 연계로 공식 공공 인프라 지위 확보
+· 데이터 자산이 서비스 운영을 통해 지속 증가하는 선순환 구조</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q10" class="related-chip" onclick="openItem('q10')">E/Q10 생존예측 간접 검증</a>
+            <a href="#q30" class="related-chip" onclick="openItem('q30')">E/Q30 민간 서비스 차별점</a>
+            <a href="#q40" class="related-chip" onclick="openItem('q40')">E/Q40 소상공인365 중복 투자</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q48 -->
+      <div class="qna-item" id="q48">
+        <div class="qna-item-header" onclick="toggleItem('q48')">
+          <span class="qna-num">Q48</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">생성형 AI 기술이 빠르게 발전하고 있는데, 2년 후 과제 종료 시점에 기술이 이미 구식이 될 가능성은?</div>
+            <div class="summary-text">LLM은 도구로만 활용하며 핵심 자산은 ML 모델·데이터·지식 체계이고, MLOps로 모델 교체·업그레이드가 가능</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">기술 구식화</span>
+            <span class="kw-chip">LLM 도구화</span>
+            <span class="kw-chip">9개 ML 모델</span>
+            <span class="kw-chip">MLOps 교체</span>
+            <span class="kw-chip">데이터 자산 1억 건</span>
+            <span class="kw-chip">업종 템플릿</span>
+            <span class="kw-chip">모듈형 아키텍처</span>
+          </div>
+          <div class="qna-answer"><h4>LLM은 "도구"이며, 핵심 자산은 기술 변화와 무관</h4><h4>핵심 아키텍처 설계 철학</h4>· LLM은 분석 결과를 자연어로 설명하는 "번역기" 역할로만 활용
+· 과제의 핵심 기술은 9개 ML 모델의 분석 로직, 데이터 파이프라인, 지식그래프 규칙 체계
+
+<h4>LLM 발전이 오히려 유리</h4>· LLM 성능이 향상되면 자연어 설명의 품질이 오히려 향상 — 호환 가능한 구조
+· 특정 LLM 벤더에 종속되지 않는 인터페이스 설계로 LLM 교체 가능
+
+<h4>MLOps 기반 업그레이드</h4>· MLOps 파이프라인으로 모델 교체·업그레이드가 가능한 아키텍처
+· 새로운 기술(예: 더 나은 시계열 모델)이 나와도 파이프라인 교체로 반영 가능
+
+<h4>기술 변화와 무관한 핵심 자산</h4>· 데이터 자산(1억 건 상권·매출·거래 데이터)은 기술 변화와 무관하게 가치 유지
+· 도메인 지식(업종별 템플릿 43→247개, 지식그래프 규칙)은 AI 기술 트렌드와 무관한 경쟁력</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q10" class="related-chip" onclick="openItem('q10')">E/Q10 생존예측 간접 검증</a>
+            <a href="category-b.html#q57" class="related-chip">B/Q57 LLM 의존도 리스크</a>
+            <a href="#q47" class="related-chip" onclick="openItem('q47')">E/Q47 경쟁 우위 지속가능성</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔀</span><h2>다른 카테고리로 이동</h2></div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-a.html" style="padding:8px 16px; background:#e67e22; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">A. 성과지표</a>
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-c.html" style="padding:8px 16px; background:#00796b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">C. 데이터 전략</a>
+        <a href="category-d.html" style="padding:8px 16px; background:#c0392b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">D. 법적·보안</a>
+        <a href="category-f.html" style="padding:8px 16px; background:#6a1b9a; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">F. 예산·비용</a>
+        <a href="category-g.html" style="padding:8px 16px; background:#e65100; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">G. 운영 지속성</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><strong>공공AX 프로젝트</strong> — QnA E. 사업 효과 및 차별성</footer>
+<script>
+function toggleItem(id) { var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function openItem(id) { var el=document.getElementById(id); if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },50); } }
+function expandAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.remove('open'); }); }
+(function(){ var hash=window.location.hash.replace('#',''); if(hash) openItem(hash); })();
+</script>
+</body>
+</html>

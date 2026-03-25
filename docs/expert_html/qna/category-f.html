@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — F. 예산 및 비용 효율성 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #6a1b9a; --cat-light: #f3e5f5; }
+    .qna-item { border:1px solid #e8e8e8; border-left:4px solid var(--cat-color); border-radius:8px; margin-bottom:16px; background:#fff; overflow:hidden; }
+    .qna-item-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:14px; user-select:none; transition:background .15s; }
+    .qna-item-header:hover { background:var(--cat-light); }
+    .qna-num { background:var(--cat-color); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .qna-q-text { font-size:14px; font-weight:600; color:#2c3e50; line-height:1.6; flex:1; }
+    .qna-toggle { font-size:18px; color:var(--cat-color); flex-shrink:0; margin-top:1px; transition:transform .2s; }
+    .qna-item.open .qna-toggle { transform:rotate(180deg); }
+    .qna-body { display:none; padding:0 20px 20px; border-top:1px solid #f0f2f5; }
+    .qna-item.open .qna-body { display:block; }
+    .qna-answer { background:var(--cat-light); border-radius:6px; padding:16px 18px; font-size:14px; line-height:1.75; color:#2c3e50; margin-top:14px; white-space:pre-wrap; }
+    .qna-answer h4 { font-size:13px; font-weight:700; color:var(--cat-color); margin:12px 0 6px; }
+    .qna-answer h4:first-child { margin-top:0; }
+    .related-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .related-label { font-size:12px; color:#888; flex-shrink:0; }
+    .related-chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; text-decoration:none; background:#f0f0f0; color:#444; transition:background .15s, color .15s; }
+    .related-chip:hover { background:var(--cat-color); color:#fff; }
+    .keywords-row { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+    .kw-chip { background:#ecf0f1; color:#666; font-size:11px; padding:2px 8px; border-radius:10px; }
+    .summary-text { font-size:13px; color:#777; font-style:italic; margin-top:6px; line-height:1.5; }
+    .expand-all-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-sm { padding:6px 14px; border:1px solid var(--cat-color); background:#fff; color:var(--cat-color); border-radius:5px; font-size:12px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+    .btn-sm:hover { background:var(--cat-color); color:#fff; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span><a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">F. 예산 및 비용 효율성</span>
+</div>
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">F.</span> 예산 및 비용 효율성</h1>
+  <div class="subtitle">투자 근거 · 예산 배분 · 비용 효율 · 모델별 개발 비용 · ROI — 4개 질문</div>
+</div>
+<main>
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">💰</span><h2>카테고리 내 질문 목록</h2></div>
+    <div class="section-body">
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q19 -->
+      <div class="qna-item" id="q19">
+        <div class="qna-item-header" onclick="toggleItem('q19')">
+          <span class="qna-num">Q19</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">경영전략추천 2.27억, 재무진단 2.04억에 집중 투자하는 근거는? 투자 대비 성과 목표치(69%, 70%)가 낮은 것은 아닙니까?</div>
+            <div class="summary-text">기술적 복잡도·현장 영향력 가장 높은 두 모델 — 기준선(60~63%, 64~67%) 대비 +7~10%p 개선이 기술적으로 도전적</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">집중 투자 근거</span>
+            <span class="kw-chip">기술적 복잡도</span>
+            <span class="kw-chip">기준선 60~63%</span>
+            <span class="kw-chip">LLM 통합</span>
+            <span class="kw-chip">지식그래프</span>
+          </div>
+          <div class="qna-answer"><h4>집중 투자의 논리</h4><strong>1. 기술적 복잡도가 가장 높은 모델:</strong>
+· 경영전략추천(모델9): 모델 1~8의 분석 결과를 통합하여 4가지 전략 영역의 실행 가능한 전략을 자동 생성. LLM 기반 자연어 생성, 성공 사례 DB 구축, 9개 항목 단위 평가 체계 등 가장 복잡한 통합 모델
+· 재무진단(모델7): 지식그래프 기반 재무 규칙 시스템, AI 환각 방지 추론 엔진, 6~12개월 재무 예측 등 도메인 전문성이 가장 요구되는 모델. 세무 기장 파일 자동 분석, 거래 데이터 검증, 계정과목 계층구조화까지 포함
+
+<strong>2. 현장 영향력이 가장 큰 모델:</strong>
+이 두 모델이 최종 산출물(컨설팅 리포트)의 핵심 내용을 생성합니다. 다른 모델은 분석 입력을 제공하지만, 소상공인이 실제 받아보는 리포트의 질은 이 두 모델이 결정합니다.
+
+<h4>목표치 69%, 70%가 낮지 않은 이유</h4>기준선이 낮기 때문입니다:
+· 재무진단: 파일럿 테스트 결과 기준선 64~67%
+· 경영전략추천: 단일 모델 기준 60~63%
+
+1차년도에 +6~7%p 개선은 대규모 데이터·지식그래프·LLM 통합이라는 방법론적 전환의 효과이며, 기술적으로 도전적인 목표입니다.
+
+2차년도에 각각 80%, 79%로 추가 10%p 향상을 목표로 하여, 최종적으로 <strong>준전문가 수준</strong>에 도달합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="category-a.html#q02" class="related-chip">A/Q02 경영전략추천 정확도</a>
+            <a href="category-b.html#q07" class="related-chip">B/Q07 재무진단 복잡도</a>
+            <a href="#q20" class="related-chip" onclick="openItem('q20')">F/Q20 전체 예산 배분</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q20 -->
+      <div class="qna-item" id="q20">
+        <div class="qna-item-header" onclick="toggleItem('q20')">
+          <span class="qna-num">Q20</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">2차년도 예산 증가(예: 배달최적화 1.36억→2.52억)는 업종 확장 비용인지, 1차년도 미완 보완인지?</div>
+            <div class="summary-text">업종 6배 확장 + 성능 고도화(딥러닝) + 서비스 운영 비용 + TTA 검증 비용 — 계획된 단계적 확장</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">업종 확장</span>
+            <span class="kw-chip">Temporal Fusion Transformer</span>
+            <span class="kw-chip">서비스 운영 비용</span>
+            <span class="kw-chip">TTA 검증 비용</span>
+            <span class="kw-chip">계획된 증가</span>
+          </div>
+          <div class="qna-answer"><h4>업종 확장에 따른 계획된 예산 증가입니다</h4><h4>2차년도 예산 증가의 주요 원인 4가지</h4>1. <strong>업종 확장(43개→247개):</strong> 음식업 전용 모델을 도소매·서비스업까지 이식하는 데 업종별 특화 로직 추가, 표준화 사전 확장, 재학습 등의 추가 비용 발생
+
+2. <strong>성능 고도화:</strong> 배달최적화의 경우 정확도 60%→80%로 20%p 향상 목표. Temporal Fusion Transformer, N-HiTS 등 딥러닝 모델 도입, 외부 환경 변수(금리, 이벤트, 유동인구, 경쟁 점포) 추가 등 기술적 고도화 필요
+
+3. <strong>서비스 운영 비용:</strong> 2차년도에는 베타테스트 운영, 모델 모니터링·드리프트 대응, 보안 준수 등 서비스 운영 안정화 비용 추가
+
+4. <strong>공인시험기관 검증:</strong> TTA 검증 대응을 위한 평가 프로토콜 확정, 재현성 확보, 지표 자동 리포팅 체계 구축 비용 포함
+
+<h4>전체 사업비 구조</h4>· 1차년도: 정부출연금 12.5억 + 민간부담금 4.17억 = <strong>16.67억</strong>
+· 2차년도: 정부출연금 17.5억 + 민간부담금 5.83억 = <strong>23.33억</strong>
+
+2차년도 증가분은 업종 6배 확장 + 성능 고도화 + 서비스 안정화라는 명확한 추가 업무에 대응합니다. <strong>1차년도 미완 보완이 아니라, 계획된 단계적 확장입니다.</strong></div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="category-b.html#q05" class="related-chip">B/Q05 업종 확장 기술 근거</a>
+            <a href="#q19" class="related-chip" onclick="openItem('q19')">F/Q19 전체 예산 배분</a>
+            <a href="category-a.html#q23" class="related-chip">A/Q23 TTA 검증 비용</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q21 -->
+      <div class="qna-item" id="q21">
+        <div class="qna-item-header" onclick="toggleItem('q21')">
+          <span class="qna-num">Q21</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">클라우드 GPU 대비 MacBook Pro 직접 구매의 비용 효율성을 비교 분석하셨습니까?</div>
+            <div class="summary-text">MacBook Pro는 GPU 학습용이 아닌 신규 채용 단말 + 현장 실증 도구 — 클라우드 대체 시 오히려 비용 높음</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">MacBook Pro</span>
+            <span class="kw-chip">신규 채용</span>
+            <span class="kw-chip">현장 실증</span>
+            <span class="kw-chip">EC2 인스턴스 비용</span>
+            <span class="kw-chip">비용 효율성</span>
+          </div>
+          <div class="qna-answer"><h4>장비 구입의 목적이 학습용 GPU 서버가 아닙니다</h4>본 과제의 대규모 모델 학습은 기존 보유 인프라에서 수행합니다:
+· 핀다: AWS Cloud MLOps + IDC 내 GPU 서버(RTX 3090 x4, 40-Core CPU, 1TB RAM)
+· 어니스트에이아이: AWS Cloud MLOps + 네이버 클라이두 AutoML
+
+<h4>MacBook Pro 구입(연간 250만원)의 목적</h4>· <strong>신규 채용 인력의 독립적 개발 환경 보장</strong> (1차년도 10명, 2차년도 11명 신규 채용)
+· 공공 데이터 전처리 알고리즘 설계, AI 모델 아키텍처 구현 및 로컬 테스트
+· <strong>외부 실증 시 기동성 확보</strong> (소상공인 현장 방문, 사전테스트 등)
+· 클라우드(AWS) 연동 개발 환경 구축을 위한 클라이언트 단말
+
+<h4>비용 효율성</h4>· 250만원/대는 신규 채용 개발자의 업무 도구로서 합리적인 수준
+· 클라우드 인스턴스로 대체 시: 개발용 EC2 인스턴스 기준 <strong>월 30~50만원 × 24개월 = 720만~1,200만원</strong>으로 오히려 더 높음
+· 외부 현장 실증에서 클라우드 인스턴스는 네트워크 의존성 문제가 있어 로컬 단말이 필수</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q19" class="related-chip" onclick="openItem('q19')">F/Q19 예산 배분 맥락</a>
+            <a href="#q20" class="related-chip" onclick="openItem('q20')">F/Q20 전체 예산 구조</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Q55 -->
+      <div class="qna-item" id="q55">
+        <div class="qna-item-header" onclick="toggleItem('q55')">
+          <span class="qna-num">Q55</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">16.7억 원이면 스타트업 시리즈A 수준인데, 이 예산으로 9개 AI 모델 + TTA 인증 + 전국 서비스까지 가능합니까?</div>
+            <div class="summary-text">2개년 합산 40억, 기존 자산(MLOps·데이터) 레버리지, 공통 아키텍처 공유, 민간 부담금 추가 레버리지로 실현 가능성 설명</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">16.7억</span>
+            <span class="kw-chip">2개년 40억</span>
+            <span class="kw-chip">기존 자산</span>
+            <span class="kw-chip">OUB 데이터</span>
+            <span class="kw-chip">MLOps</span>
+            <span class="kw-chip">공통 아키텍처</span>
+            <span class="kw-chip">XGBoost</span>
+            <span class="kw-chip">LightGBM</span>
+            <span class="kw-chip">민간 부담금</span>
+            <span class="kw-chip">스타트업 시리즈A</span>
+          </div>
+          <div class="qna-answer">2개년 합산 예산과 기존 자산 레버리지를 함께 보면 충분합니다.
+
+<h4>총 예산 규모</h4>· 1차년도 16.7억 + 2차년도 23.3억 = 2개년 합산 약 <strong>40억 원</strong>
+
+<h4>기존 자산 레버리지 (핵심)</h4>· 핀다 OUB 7천만 건 데이터 — 신규 데이터 구축 비용 절감
+· 어니스트AI MLOps 인프라 — 인프라 구축 비용 절감
+· 쿠콘 데이터 파이프라인 — 데이터 수집 인프라 비용 절감
+· 0에서 시작이 아닌 기존 자산 위에 신규 개발을 추가하는 구조
+
+<h4>비용 효율 설계</h4>· 9개 모델이 공통 아키텍처(XGBoost, LightGBM 등)를 공유하므로, 개별 개발 비용이 9배가 아님 (1.5~2배 수준)
+· 모델 간 공유 가능한 피처 엔지니어링·파이프라인으로 중복 개발 최소화
+
+<h4>추가 레버리지</h4>· 3개 기관의 기존 인프라·인력 기여분(민간 부담금)이 정부 지원금 외 추가 투입
+· 정부 지원금 + 민간 부담금 합산 실질 투입 규모는 표면 예산을 상회</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q19" class="related-chip" onclick="openItem('q19')">F/Q19 집중 투자 근거</a>
+            <a href="#q20" class="related-chip" onclick="openItem('q20')">F/Q20 예산 증가 원인</a>
+            <a href="#q21" class="related-chip" onclick="openItem('q21')">F/Q21 장비 비용 효율성</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔀</span><h2>다른 카테고리로 이동</h2></div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-a.html" style="padding:8px 16px; background:#e67e22; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">A. 성과지표</a>
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-c.html" style="padding:8px 16px; background:#00796b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">C. 데이터 전략</a>
+        <a href="category-d.html" style="padding:8px 16px; background:#c0392b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">D. 법적·보안</a>
+        <a href="category-e.html" style="padding:8px 16px; background:#2d8c4e; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">E. 사업 효과</a>
+        <a href="category-g.html" style="padding:8px 16px; background:#e65100; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">G. 운영 지속성</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><strong>공공AX 프로젝트</strong> — QnA F. 예산 및 비용 효율성</footer>
+<script>
+function toggleItem(id) { var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function openItem(id) { var el=document.getElementById(id); if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },50); } }
+function expandAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.remove('open'); }); }
+(function(){ var hash=window.location.hash.replace('#',''); if(hash) openItem(hash); })();
+</script>
+</body>
+</html>

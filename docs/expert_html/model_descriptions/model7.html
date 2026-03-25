@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델7: 재무 진단 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn active">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델7 — 재무 진단</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델7: 재무 진단
+    <span class="badge operation">운영</span>
+    <span class="badge operation" style="background:var(--color-operation);opacity:0.85;">★ 핵심 모델</span>
+  </h1>
+  <p class="subtitle">AI Financial Diagnostics Model | 담당: 핀다 | 목표 성능: Accuracy 0.7 이상 (1차) → 0.8 이상 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>소상공인의 세무 기장 데이터, 카드 매출, 국세청 자료를 자동으로 분석하여 <strong>현금흐름·손익·비용 구조를 정밀 진단</strong>하고, 6~12개월 미래 재무 상태를 예측하는 AI 재무 전문가 시스템이다.</p>
+      <div class="info-box success" style="margin-top:12px;">
+        <strong>핵심 모델 (가중치 40%)</strong>: 운영 단계 대표 모델로, 모델8(경영 상태 진단)의 선행 조건이며 모델9(경영 전략 추천)의 핵심 입력값을 제공한다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 소상공인의 대다수는 전문 세무사나 회계사의 정기적 재무 진단을 받지 못한다. 현금흐름 위기를 사전에 파악하지 못하고 자금 고갈 시점에서야 문제를 인식한다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 비정형 회계 데이터를 자동 정제·분석하여 <strong>전문가 수준의 재무 진단 리포트를 자동 생성</strong>한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 재무 데이터 분석 엔진</h3>
+      <p>소상공인의 재무 데이터는 다양한 형식으로 존재한다(엑셀 가계부, POS 정산 내역, 카드 매출 명세서 등). 이를 통일된 형식으로 변환하는 것이 첫 번째 과제이다.</p>
+      <p style="margin-top:10px;"><strong>처리 과정</strong>:</p>
+      <ol style="line-height:1.9;">
+        <li>다양한 형식의 거래 데이터 <strong>자동 파싱 및 정형화</strong></li>
+        <li>거래 데이터 <strong>계정과목 자동 분류</strong> (인건비/임대료/식재료비/기타 등)</li>
+        <li><strong>계정과목 계층구조화</strong>: 원장(Ledger) → 분개(Journal Entry) → 재무제표(Financial Statement)로 자동 매핑</li>
+        <li>교차 검증으로 데이터 정합성 검증 (예: 매출액 = 카드 매출 + 현금 매출 합계 일치 확인)</li>
+      </ol>
+      <p style="margin-top:12px;"><strong>AI 환각 방지 제약 추론</strong>:</p>
+      <ul>
+        <li>LLM 기반 시스템의 가장 큰 위험은 존재하지 않는 수치를 생성(환각, Hallucination)하는 것</li>
+        <li>이 엔진은 <strong>입력 데이터와 재무 규칙을 벗어난 추론을 원천 금지</strong>하는 제약 추론 시스템 적용</li>
+        <li>모든 수치 계산에 <strong>검증 모듈</strong>이 내장되어 산출 결과의 수학적 일관성을 실시간 확인</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 지식그래프(Knowledge Graph) 기반 재무 규칙 시스템</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 재무회계에는 수많은 규칙과 상호 관계가 있다 (예: "매출원가 = 기초재고 + 당기매입 - 기말재고"). 지식그래프는 이 규칙들을 <strong>노드와 관계로 구조화한 데이터베이스</strong>로, 새로운 규칙 추가나 예외 처리가 유연하다. 제어 시스템에서 규칙 기반 전문가 시스템(Rule-based Expert System)과 유사한 역할이다.
+      </div>
+      <p style="margin-top:12px;"><strong>구현 방식</strong>: WWW 표준 RDF(Resource Description Framework) 활용</p>
+      <pre class="formula-box operation">[Subject] → [Predicate] → [Object] 트리플 구조</pre>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 미래 재무 예측 엔진</h3>
+      <p><strong>방법론</strong>:</p>
+      <ul>
+        <li>과거 거래 데이터의 패턴을 기반으로 <strong>시계열 예측 모델</strong> 적용</li>
+        <li>계절성, 추세, 불규칙 성분을 분리하여 각각 예측 후 재결합</li>
+        <li>사전 정의된 재무 로직(손익분기점, Burn Rate 계산 등)을 예측에 결합</li>
+      </ul>
+      <p style="margin-top:10px;"><strong>예측 항목</strong>:</p>
+      <ul>
+        <li>월별 매출 예측 (6~12개월)</li>
+        <li>비용 구조 변화 예측</li>
+        <li>현금흐름(Cash Flow) 예측</li>
+        <li>Burn Rate (현재 보유 자금으로 영업 가능한 잔여 기간)</li>
+        <li>손익분기점(BEP) 달성 시점</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-4. AI 재무 추론 엔진 (자가 진화 시스템)</h3>
+      <ul>
+        <li><strong>업종별 템플릿 학습</strong>: 동일 업종 사업장들의 재무 패턴을 학습하여 업종 표준 모델 구축</li>
+        <li><strong>분류 오류 학습</strong>: 잘못 분류된 계정과목 사례를 축적하여 지속적으로 분류 정확도 향상</li>
+        <li><strong>사용자 피드백 반영</strong> (2차년도): 전문가가 수정한 결과를 재학습 데이터로 활용</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m7pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m7pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m7pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m7pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m7pipe')" title="기본값으로">초기화</button>
+        <span id="m7pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m7pipe-container">
+        <div class="diagram-inner" id="diagram-m7pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["재무 데이터 파싱\n(엑셀/POS/카드매출\n국세청 자료\n자동 정형화)"]
+    B["계정과목 분류\n(인건비/임대료\n식재료비/기타\n원장→재무제표)"]
+    C["RDF 지식그래프\n(재무 규칙 엔진\n환각 방지\n제약 추론)"]
+    D["미래 재무\n예측 엔진\n(6~12개월\nBurn Rate / BEP)"]
+    E["재무 진단\n리포트 생성\n(현금흐름표\n손익계산서\n자연어 권고)"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    style A fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style B fill:#e3f2fd,stroke:#1565c0,color:#0d47a1
+    style C fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+    style D fill:#bbdefb,stroke:#1565c0,color:#0d47a1
+    style E fill:#1565c0,stroke:#0d47a1,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>5. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>세무 기장 파일</td><td>엑셀, CSV 형태의 거래 내역 (매출·비용 항목)</td></tr>
+          <tr><td>국세청 사업자 정보</td><td>현금영수증 내역, 전자세금계산서 통계, 부가가치세 납부내역</td></tr>
+          <tr><td>여신금융협회 데이터</td><td>카드사별 매출 승인/매입 내역, 정산 일정</td></tr>
+          <tr><td>매출 시계열</td><td>OUB 기반 일별 매출 데이터</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>재무 진단 리포트</td><td>현금흐름표, 손익계산서, 비용 구조 분석 (자동 생성)</td></tr>
+          <tr><td>6~12개월 재무 예측</td><td>월별 현금흐름, 매출, 비용 예측값 및 신뢰구간</td></tr>
+          <tr><td>위험 지표</td><td>Burn Rate, 유동성 비율, 부채비율 등 핵심 재무 건전성 지표</td></tr>
+          <tr><td>의사결정 지원</td><td>"현 추세라면 4개월 후 운전자금 부족 예상, 월 OO만원 비용 절감 필요" 형태의 자연어 권고</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션6: RDF 지식그래프 트리플 예시 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🕸️</span>
+      <h2>6. RDF 지식그래프 트리플 구조 예시</h2>
+    </div>
+    <div class="section-body">
+      <p>재무 규칙을 <strong>[주체(Subject)] → [관계(Predicate)] → [객체(Object)]</strong> 트리플 구조로 저장하여 AI 추론의 제약 조건으로 활용한다.</p>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr>
+            <th style="background:#e3f2fd;color:#0d47a1;">주체 (Subject)</th>
+            <th style="background:#e3f2fd;color:#0d47a1;">관계 (Predicate)</th>
+            <th style="background:#e3f2fd;color:#0d47a1;">객체 (Object)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>매출총이익</strong></td>
+            <td>계산방법</td>
+            <td>매출액 − 매출원가</td>
+          </tr>
+          <tr>
+            <td><strong>영업이익</strong></td>
+            <td>계산방법</td>
+            <td>매출총이익 − 판매관리비</td>
+          </tr>
+          <tr>
+            <td><strong>임대료</strong></td>
+            <td>분류</td>
+            <td>고정비</td>
+          </tr>
+          <tr>
+            <td><strong>식재료비</strong></td>
+            <td>분류</td>
+            <td>변동비</td>
+          </tr>
+          <tr>
+            <td><strong>음식업 평균 원가율</strong></td>
+            <td>업종기준값</td>
+            <td>30~40%</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="info-box info" style="margin-top:12px;">
+        이 지식 구조를 기반으로 AI가 추론할 때 재무 규칙을 벗어난 결론을 낼 수 없도록 제약한다. "영업이익이 매출총이익보다 크다"는 식의 논리적 오류가 원천 차단된다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션7: 성능 지표 해설 및 KaTeX -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📐</span>
+      <h2>7. 성능 지표 해설 — Accuracy</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>Accuracy (전문가 답안 대비 일치율)</strong></p>
+      <div class="math-block">
+        $$\text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}$$
+      </div>
+      <p style="margin-top:12px;"><strong>평가 방식</strong>:</p>
+      <ol style="line-height:1.9;">
+        <li>100개 이상 사업장을 선정하여 재무전문가(공인회계사 등)가 수동으로 재무 분석 리포트 작성 (기준 답안)</li>
+        <li>AI가 동일 데이터를 분석하여 리포트 자동 생성</li>
+        <li>사업장당 10개 항목 × 100개 사업장 = 총 1,000개 항목 단위 비교</li>
+        <li>"논리적 일치 여부" 판정 (수치 정확도 + 결론 타당성 모두 평가)</li>
+      </ol>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1차년도 목표</td><td>Accuracy ≥ 70% (전문가 수준의 70% 이상 일치 — 준전문가 수준 재무 진단 자동화)</td></tr>
+          <tr><td>2차년도 목표</td><td>Accuracy ≥ 80%</td></tr>
+          <tr><td>최종 외부 검증</td><td>공인시험기관(TTA) + 회계법인 전문가 자문</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션8: 성능 목표 비교 차트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>8. 1·2차년도 Accuracy 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">재무 진단 Accuracy — 1차년도(2026) vs 2차년도(2027)</div>
+        <div class="chart-container" style="max-width:420px; height:240px;">
+          <canvas id="m7-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>Accuracy는 높을수록 좋습니다</strong>: 1차년도 70% 이상 → 2차년도 80% 이상. 전문가(공인회계사) 수준의 재무 분석 리포트와 AI 자동 생성 리포트 간의 항목별 일치율입니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션9: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>9. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델7은 운영 단계의 핵심 허브입니다.</strong> 재무 진단 결과(현금흐름, 비용 구조)가 모델8(경영 상태 진단)의 선행 조건이 되고, 재무 악화 신호는 모델6(생존 예측)의 위험 요인으로, 재무 진단 결과는 모델9(경영 전략 추천)의 전략 도출 핵심 입력값이 됩니다.
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model8.html">모델8 — 경영 상태 진단</a></td>
+            <td>재무 진단 결과(현금흐름, 비용 구조)가 경영 상태 진단 모델의 핵심 입력값 — 모델7 완료 후 모델8 실행</td>
+          </tr>
+          <tr>
+            <td><a href="model6.html">모델6 — 생존 예측</a></td>
+            <td>재무 악화 신호(Burn Rate 증가, 현금흐름 감소)가 생존 예측 모델의 위험 요인으로 연결</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>재무 진단 결과 기반 "현금흐름 개선 전략", "불필요한 지출 제거" 전략 자동 생성</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션10: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>10. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>시나리오 분기 시스템</strong>: 사용자가 "만약 임대료가 20% 오른다면?" 같은 자연어 질문 입력 → 자동으로 시나리오 로직 생성 후 재무 시뮬레이션</li>
+        <li><strong>경제 지표 반영</strong>: 금리, 환율, 물가 변동이 현금흐름에 미치는 영향 시뮬레이션</li>
+        <li><strong>다층 검증 체계</strong>: 분석 단계별 중간 검증으로 환각 발생 가능성 최소화</li>
+        <li><strong>목표</strong>: Accuracy <strong>0.8 이상</strong></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델7: 재무 진단 | 담당: 핀다 | ★ 핵심 모델 (가중치 40%)</div>
+</footer>
+
+<script>
+/* ── Chart.js: Accuracy 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m7-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)'],
+      datasets: [{
+        label: 'Accuracy (일치율)',
+        data: [70, 80],
+        backgroundColor: [
+          'rgba(21,101,192,0.75)',
+          'rgba(243,156,18,0.85)'
+        ],
+        borderColor: [
+          'rgba(13,71,161,1)',
+          'rgba(214,137,16,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return 'Accuracy: ' + context.parsed.y + '% 이상 (목표)';
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          title: { display: true, text: 'Accuracy (%) — 높을수록 좋음' },
+          ticks: { callback: function(v) { return v + '%'; } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m7pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

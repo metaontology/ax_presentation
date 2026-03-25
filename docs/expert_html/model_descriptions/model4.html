@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>모델4: 배달 최적화 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <!-- KaTeX CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+  <!-- Mermaid.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({startOnLoad:true, theme:'default'});</script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <style>
+    /* H3 격자 CSS 그리드 시각화 */
+    .h3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      grid-template-rows: repeat(3, 80px);
+      gap: 4px;
+      margin: 20px auto;
+      width: fit-content;
+    }
+    .h3-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+      text-align: center;
+      padding: 4px;
+    }
+    .h3-cell.low    { background: #a5d6a7; color: #1b5e20; }
+    .h3-cell.mid    { background: #66bb6a; color: #1b5e20; }
+    .h3-cell.high   { background: #2d8c4e; color: #fff; }
+    .h3-cell.hotspot {
+      background: #e53935;
+      color: #fff;
+      box-shadow: 0 0 10px rgba(229,57,53,0.7);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(229,57,53,0.7); }
+      50%       { box-shadow: 0 0 18px rgba(229,57,53,1); }
+    }
+    .h3-cell .cell-label { font-size: 0.65rem; opacity: 0.85; }
+    .grid-legend {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 0.82rem;
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+
+<!-- 네비게이션 -->
+<nav class="site-nav">
+  <a href="../index.html" class="brand">공공AX 프로젝트</a>
+  <a href="../index.html">홈</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="index.html">모델 개요</a>
+  <a href="../qna/index.html">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="model1.html" class="model-btn">모델1</a>
+  <a href="model2.html" class="model-btn">모델2</a>
+  <a href="model3.html" class="model-btn">모델3</a>
+  <a href="model4.html" class="model-btn active">모델4</a>
+  <a href="model5.html" class="model-btn">모델5</a>
+  <a href="model6.html" class="model-btn">모델6</a>
+  <a href="model7.html" class="model-btn">모델7</a>
+  <a href="model8.html" class="model-btn">모델8</a>
+  <a href="model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="../index.html">홈</a>
+  <span class="sep">›</span>
+  <a href="index.html">모델 개요</a>
+  <span class="sep">›</span>
+  <span class="current">모델4 — 배달 최적화</span>
+</div>
+
+<!-- 페이지 헤더 -->
+<div class="page-header">
+  <h1>모델4: 배달 최적화
+    <span class="badge startup">창업</span>
+  </h1>
+  <p class="subtitle">Delivery Zone Optimization Model | 담당: 핀다 | 목표 성능: 배달 집중지역 예측 정확도 60% 이상 (1차) → 80% 이상 (2차)</p>
+</div>
+
+<main>
+
+  <!-- 섹션1: 모델 개요 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📌</span>
+      <h2>1. 모델 개요</h2>
+    </div>
+    <div class="section-body">
+      <p>시간대·지역별 배달 주문 패턴을 분석하여 <strong>배달 집중 수요 지역을 사전 예측</strong>하고, 배달원 배치 및 배달 권역 최적화 전략을 제시하는 공간-시간 분석 모델이다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션2: 해결하는 문제 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🎯</span>
+      <h2>2. 해결하는 문제</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box warning">
+        <strong>문제 정의</strong>: 배달 수요는 시간대, 날씨, 요일, 상권 특성에 따라 급격히 변동한다. 사전 예측 없이 운영하면 배달원이 집중 수요 지역에서 벗어난 곳에 대기하거나, 주문 폭증 시 배달 지연이 발생한다.
+      </div>
+      <p style="margin-top:12px;">이 모델은 배달 주문이 어디서 얼마나 발생할지를 사전에 예측하여 운영 효율을 극대화한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션3: 핵심 기술 및 알고리즘 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">⚙️</span>
+      <h2>3. 핵심 기술 및 알고리즘</h2>
+    </div>
+    <div class="section-body">
+
+      <h3>3-1. 배달 패턴 데이터 분석</h3>
+      <p>모델1(상권 분석)에서 추출한 <strong>배달 관련 데이터</strong>를 기반으로 분석을 수행한다.</p>
+      <p><strong>분석 차원</strong>:</p>
+      <ul>
+        <li><strong>지리적 분포</strong>: 어느 격자(H3)에서 주문이 집중되는가</li>
+        <li><strong>시간대별 패턴</strong>: 점심·저녁·야간 등 시간대별 주문 분포</li>
+        <li><strong>요일별 패턴</strong>: 평일 vs. 주말 수요 차이</li>
+        <li><strong>업종별 수요</strong>: 치킨, 피자, 한식 등 업종에 따른 배달 패턴 차이</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-2. 배달 집중지역 예측 (통계적 머신러닝)</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 이 문제는 본질적으로 <strong>공간 분류/회귀 문제</strong>이다. 전국 지도를 격자로 나눈 뒤, 각 격자가 특정 시간대에 "배달 집중 지역인가 아닌가"를 예측한다. 이는 열화상 카메라 이미지에서 열점(Hot Spot)을 탐지하는 것과 구조적으로 유사하다.
+      </div>
+      <p style="margin-top:14px;"><strong>활용 기법</strong>:</p>
+      <ul>
+        <li><strong>공간 자기상관 분석 (Spatial Autocorrelation)</strong>: 인근 격자의 주문 밀도가 현재 격자 예측에 영향을 미치는 정도 정량화 (Moran's I 지수 활용)</li>
+        <li><strong>시공간 특성 생성</strong>: 위치 좌표 + 시간대 + 요일 + 날씨를 결합한 복합 특성 벡터</li>
+        <li><strong>통계적 머신러닝 분류 모델</strong>: XGBoost, LightGBM 기반 배달 집중 지역 예측</li>
+      </ul>
+
+      <hr style="margin:20px 0;">
+
+      <h3>3-3. 2차년도: 지식그래프(Knowledge Graph) 기반 패턴 모델링</h3>
+      <div class="info-box info">
+        <strong>직관적 이해</strong>: 지식그래프는 "매장 위치 → 배달 권역 → 주문 집중도", "시간대 → 고객 특성 → 선호 메뉴" 같은 복잡한 <strong>관계(Relation)를 노드(Node)와 엣지(Edge)로 표현한 네트워크</strong>이다. 단순 테이블 데이터로는 표현하기 어려운 다차원 상호작용을 모델링할 수 있다. 전기 회로에서 노드와 엣지로 전류 흐름을 표현하는 것과 유사한 방식이다.
+      </div>
+      <p style="margin-top:14px;"><strong>지식그래프 구조 예시</strong>:</p>
+      <table>
+        <thead>
+          <tr><th>주체(Subject)</th><th>관계(Relation)</th><th>객체(Object)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>매장 A</td><td>배달권역</td><td>강남구 역삼동</td></tr>
+          <tr><td>강남구 역삼동</td><td>시간대_최고수요</td><td>저녁 18~20시</td></tr>
+          <tr><td>저녁 18~20시</td><td>고객특성</td><td>30대 직장인</td></tr>
+          <tr><td>30대 직장인</td><td>선호메뉴</td><td>한식 도시락, 치킨</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px;">이 그래프를 이용해 다차원 요인 간 복잡한 상호작용을 모델링하고, 이상 패턴(예: 특정 날씨에 특정 지역 주문 급감)을 자동 탐지한다.</p>
+    </div>
+  </div>
+
+  <!-- 섹션4: 기술 파이프라인 다이어그램 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔀</span>
+      <h2>4. 기술 파이프라인</h2>
+    </div>
+    <div class="section-body">
+      <div class="diagram-toolbar">
+        <span class="diagram-zoom-label">크기 조절:</span>
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m4pipe', -0.25)" title="축소 (−25%)">−</button>
+        <input type="range" id="m4pipe-zoom-slider" class="diagram-zoom-slider"
+          min="30" max="400" value="150" step="5"
+          oninput="setDiagramZoomFromSlider('m4pipe', this.value)">
+        <button class="diagram-zoom-btn" onclick="adjustDiagramZoom('m4pipe', 0.25)" title="확대 (+25%)">+</button>
+        <button class="diagram-zoom-reset" onclick="resetDiagramZoom('m4pipe')" title="기본값으로">초기화</button>
+        <span id="m4pipe-zoom-pct" class="diagram-zoom-pct">150%</span>
+      </div>
+      <div class="diagram-container" id="diagram-m4pipe-container">
+        <div class="diagram-inner" id="diagram-m4pipe-inner">
+          <div class="mermaid">
+flowchart LR
+    A["배달 주문 이력\n(위치 시간 금액\n업종 정보)"]
+    B["H3 격자 분할\n(Hexagonal Grid)\n공간 단위 표준화"]
+    C["공간 자기상관\n(Moran's I)\n인근 격자 밀도\n상관관계 정량화"]
+    D["시공간 특성 생성\n(위치+시간대\n요일+날씨\n복합 특성 벡터)"]
+    E["XGBoost 분류\n(집중지역 예측\nLightGBM 앙상블)"]
+    F["집중지역\n히트맵\n(배달원 최적\n배치 권고)"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+
+    style A fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style B fill:#e8f5e9,stroke:#2d8c4e,color:#1b5e20
+    style C fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style D fill:#c8e6c9,stroke:#2d8c4e,color:#1b5e20
+    style E fill:#a5d6a7,stroke:#1b5e20,color:#1b5e20
+    style F fill:#2d8c4e,stroke:#1b5e20,color:#fff
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션5: H3 격자 개념 시각화 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🗺️</span>
+      <h2>5. H3 격자(Grid) 배달 집중지역 개념 시각화</h2>
+    </div>
+    <div class="section-body">
+      <p>전국 지도를 <strong>H3 육각 격자(Hexagonal Grid)</strong>로 분할하여 각 격자 단위로 주문 집중도를 예측한다. 아래는 3×3 개념도로, 빨간 셀이 배달 <strong>핫스팟(Hotspot)</strong> 예측 구역이다.</p>
+      <div class="h3-grid">
+        <div class="h3-cell low">낮음<br><span class="cell-label">주문 5건</span></div>
+        <div class="h3-cell mid">중간<br><span class="cell-label">주문 18건</span></div>
+        <div class="h3-cell low">낮음<br><span class="cell-label">주문 7건</span></div>
+        <div class="h3-cell mid">중간<br><span class="cell-label">주문 22건</span></div>
+        <div class="h3-cell hotspot">핫스팟<br><span class="cell-label">주문 61건</span></div>
+        <div class="h3-cell high">높음<br><span class="cell-label">주문 45건</span></div>
+        <div class="h3-cell low">낮음<br><span class="cell-label">주문 9건</span></div>
+        <div class="h3-cell high">높음<br><span class="cell-label">주문 38건</span></div>
+        <div class="h3-cell mid">중간<br><span class="cell-label">주문 14건</span></div>
+      </div>
+      <div class="grid-legend">
+        <span><span class="legend-dot" style="background:#a5d6a7;"></span>낮음 (10건 이하)</span>
+        <span><span class="legend-dot" style="background:#66bb6a;"></span>중간 (11~30건)</span>
+        <span><span class="legend-dot" style="background:#2d8c4e;"></span>높음 (31~50건)</span>
+        <span><span class="legend-dot" style="background:#e53935;"></span>핫스팟 (50건 초과, 배달원 집중 배치)</span>
+      </div>
+      <div class="info-box note" style="margin-top:16px;">
+        Moran's I 공간 자기상관 분석으로 인근 격자의 밀도가 서로 영향을 미침을 확인 후, XGBoost 분류기가 각 격자의 핫스팟 여부를 예측한다. 예측 결과는 배달원 실시간 배치 권고로 연결된다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션6: 입력/출력 데이터 명세 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📥</span>
+      <h2>6. 입력 / 출력 데이터 명세</h2>
+    </div>
+    <div class="section-body">
+      <h3>입력 데이터</h3>
+      <table>
+        <thead>
+          <tr><th>데이터</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>배달 주문 이력</td><td>주문 위치, 시간, 금액, 업종</td></tr>
+          <tr><td>상권 특성</td><td>모델1 결과 (상권 유형, 유동인구 등)</td></tr>
+          <tr><td>날씨 정보</td><td>강수, 기온 (배달 수요에 직접 영향)</td></tr>
+          <tr><td>지리 정보</td><td>도로망, 행정동 경계</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin-top:20px;">출력</h3>
+      <table>
+        <thead>
+          <tr><th>출력 유형</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>집중지역 예측 지도</td><td>시간대별 배달 집중 지역 예측 히트맵</td></tr>
+          <tr><td>배달원 배치 권고</td><td>배달원 최적 대기 위치 추천</td></tr>
+          <tr><td>권역 설정 권고안</td><td>배달 권역 설정 권고안</td></tr>
+          <tr><td>(2차년도) 전략 리포트</td><td>LLM 기반 배달 운영 전략 자동 생성 리포트</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션7: 성능 지표 해설 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📏</span>
+      <h2>7. 성능 지표 해설 — 배달 집중지역 예측 정확도</h2>
+    </div>
+    <div class="section-body">
+      <p><strong>배달 집중지역 예측 정확도 (Accuracy)</strong></p>
+      <div class="math-block">
+        $$\text{Accuracy} = \frac{\text{정확히 예측한 집중지역 수}}{\text{실제 집중지역 수}} \times 100\,(\%)$$
+      </div>
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>항목</th><th>내용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>집중지역 기준</td><td>상위 N% 주문 밀도 격자로 정의</td></tr>
+          <tr><td>1차년도 목표</td><td>60% 이상 — 배달 집중 지역 10개 중 6개 이상 사전 예측</td></tr>
+          <tr><td>2차년도 목표</td><td>80% 이상 — 10개 중 8개 이상 예측</td></tr>
+          <tr><td>의미</td><td>정확도가 높을수록 배달원을 사전에 수요 지역에 배치하여 배달 지연을 최소화</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션8: 성능 목표 비교 차트 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <h2>8. 1·2차년도 예측 정확도 목표 비교</h2>
+    </div>
+    <div class="section-body">
+      <div class="chart-wrapper">
+        <div class="chart-title">배달 집중지역 예측 정확도 — 1차년도(2026) vs 2차년도(2027)</div>
+        <div class="chart-container" style="max-width:420px; height:240px;">
+          <canvas id="m4-perf-chart"></canvas>
+        </div>
+      </div>
+      <div class="info-box info" style="margin-top:16px;">
+        <strong>정확도는 높을수록 좋습니다</strong>: 1차년도 60% 이상 → 2차년도 80% 이상. 집중지역 10개 중 6개→8개 이상 사전 예측하여 배달원 배치 효율을 극대화합니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- 섹션9: 모델 간 연계 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🔗</span>
+      <h2>9. 모델 간 연계</h2>
+    </div>
+    <div class="section-body">
+      <div class="info-box success">
+        <strong>모델4는 모델1의 상권 유형 정보를 기반으로 배달 수요를 예측하고, 예측 결과를 모델9의 경영 전략 추천에 제공합니다.</strong>
+      </div>
+      <table style="margin-top:16px;">
+        <thead>
+          <tr><th>연계 모델</th><th>활용 방식</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="model1.html">모델1 — 상권 입지 경쟁력 분석</a></td>
+            <td>상권 유형(배달형 상권 분류)을 기반으로 배달 수요 예측 정확도 향상</td>
+          </tr>
+          <tr>
+            <td><a href="model9.html">모델9 — 경영 전략 추천</a></td>
+            <td>배달 최적화 결과가 경영 전략 추천에서 "배달 권역 확대/축소" 전략으로 통합</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 섹션10: 2차년도 고도화 방향 -->
+  <div class="section-card">
+    <div class="section-header">
+      <span class="section-icon">🚀</span>
+      <h2>10. 2차년도 고도화 방향</h2>
+    </div>
+    <div class="section-body">
+      <ul>
+        <li><strong>지식그래프 + LLM 통합</strong>: 다차원 배달 패턴을 그래프로 모델링 후 LLM이 자연어 전략 생성</li>
+        <li><strong>이상 패턴 탐지</strong>: 급증/급감 주문 이상 상황 자동 감지 및 경보</li>
+        <li><strong>목표</strong>: 예측 정확도 <strong>80% 이상</strong></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>공공AX 프로젝트</strong> — 소상공인 경영지원 AI 솔루션
+  <div class="pdf-hint">모델4: 배달 최적화 | 담당: 핀다</div>
+</footer>
+
+<script>
+/* ── Chart.js: 배달 집중지역 예측 정확도 목표 비교 막대 차트 ── */
+(function() {
+  var ctx = document.getElementById('m4-perf-chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['1차년도 목표 (2026)', '2차년도 목표 (2027)'],
+      datasets: [{
+        label: '배달 집중지역 예측 정확도 (%)',
+        data: [60, 80],
+        backgroundColor: [
+          'rgba(44,142,78,0.75)',
+          'rgba(243,156,18,0.85)'
+        ],
+        borderColor: [
+          'rgba(27,94,32,1)',
+          'rgba(214,137,16,1)'
+        ],
+        borderWidth: 1,
+        borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function(context) {
+              return '예측 정확도: ' + context.parsed.y + '% 이상 (목표)';
+            }
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          max: 100,
+          title: { display: true, text: '예측 정확도 (%) — 높을수록 좋음' },
+          ticks: { callback: function(v) { return v + '%'; } }
+        }
+      }
+    }
+  });
+})();
+</script>
+
+<script>
+/* ── 공통 다이어그램 줌 시스템 ── */
+var diagramZooms = {};
+var DIAGRAM_ZOOM_DEFAULT = 1.5;
+var DIAGRAM_ZOOM_MIN = 0.30;
+var DIAGRAM_ZOOM_MAX = 4.0;
+
+function applyDiagramZoom(name) {
+  var inner     = document.getElementById('diagram-' + name + '-inner');
+  var container = document.getElementById('diagram-' + name + '-container');
+  var pctEl     = document.getElementById(name + '-zoom-pct');
+  if (!inner) return;
+  var zoom = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  inner.style.transform = 'scale(' + zoom + ')';
+  inner.style.transformOrigin = 'top center';
+  var origH = inner.scrollHeight;
+  if (origH > 0) {
+    container.style.minHeight = Math.round(origH * zoom + 48) + 'px';
+  }
+  if (pctEl) pctEl.textContent = Math.round(zoom * 100) + '%';
+  var sliderEl = document.getElementById(name + '-zoom-slider');
+  if (sliderEl) {
+    sliderEl.value = Math.round(zoom * 100);
+    sliderEl.style.setProperty('--slider-fill', ((Math.round(zoom * 100) - 30) / 370 * 100).toFixed(1) + '%');
+  }
+}
+
+function adjustDiagramZoom(name, delta) {
+  var current = (diagramZooms[name] !== undefined) ? diagramZooms[name] : DIAGRAM_ZOOM_DEFAULT;
+  diagramZooms[name] = parseFloat(
+    Math.max(DIAGRAM_ZOOM_MIN, Math.min(DIAGRAM_ZOOM_MAX, current + delta)).toFixed(2)
+  );
+  applyDiagramZoom(name);
+}
+
+function resetDiagramZoom(name) {
+  diagramZooms[name] = DIAGRAM_ZOOM_DEFAULT;
+  applyDiagramZoom(name);
+}
+
+function setDiagramZoomFromSlider(name, val) {
+  diagramZooms[name] = parseFloat((parseInt(val, 10) / 100).toFixed(2));
+  applyDiagramZoom(name);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var names = ['m4pipe'];
+  function initZoom(name) {
+    function tryApply(attempts) {
+      var inner = document.getElementById('diagram-' + name + '-inner');
+      var svg   = inner && inner.querySelector('svg');
+      if (svg) {
+        applyDiagramZoom(name);
+      } else if (attempts > 0) {
+        setTimeout(function() { tryApply(attempts - 1); }, 200);
+      }
+    }
+    setTimeout(function() { tryApply(10); }, 300);
+  }
+  names.forEach(initZoom);
+});
+</script>
+
+</body>
+</html>

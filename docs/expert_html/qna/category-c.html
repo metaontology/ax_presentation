@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — C. 데이터 전략 및 품질 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #00796b; --cat-light: #e0f2f1; }
+    .qna-item { border:1px solid #e8e8e8; border-left:4px solid var(--cat-color); border-radius:8px; margin-bottom:16px; background:#fff; overflow:hidden; }
+    .qna-item-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:14px; user-select:none; transition:background .15s; }
+    .qna-item-header:hover { background:var(--cat-light); }
+    .qna-num { background:var(--cat-color); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .qna-q-text { font-size:14px; font-weight:600; color:#2c3e50; line-height:1.6; flex:1; }
+    .qna-toggle { font-size:18px; color:var(--cat-color); flex-shrink:0; margin-top:1px; transition:transform .2s; }
+    .qna-item.open .qna-toggle { transform:rotate(180deg); }
+    .qna-body { display:none; padding:0 20px 20px; border-top:1px solid #f0f2f5; }
+    .qna-item.open .qna-body { display:block; }
+    .qna-answer { background:var(--cat-light); border-radius:6px; padding:16px 18px; font-size:14px; line-height:1.75; color:#2c3e50; margin-top:14px; white-space:pre-wrap; }
+    .qna-answer h4 { font-size:13px; font-weight:700; color:var(--cat-color); margin:12px 0 6px; }
+    .qna-answer h4:first-child { margin-top:0; }
+    .related-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .related-label { font-size:12px; color:#888; flex-shrink:0; }
+    .related-chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; text-decoration:none; background:#f0f0f0; color:#444; transition:background .15s, color .15s; }
+    .related-chip:hover { background:var(--cat-color); color:#fff; }
+    .keywords-row { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+    .kw-chip { background:#ecf0f1; color:#666; font-size:11px; padding:2px 8px; border-radius:10px; }
+    .summary-text { font-size:13px; color:#777; font-style:italic; margin-top:6px; line-height:1.5; }
+    .expand-all-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-sm { padding:6px 14px; border:1px solid var(--cat-color); background:#fff; color:var(--cat-color); border-radius:5px; font-size:12px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+    .btn-sm:hover { background:var(--cat-color); color:#fff; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span><a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">C. 데이터 전략 및 품질</span>
+</div>
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">C.</span> 데이터 전략 및 품질</h1>
+  <div class="subtitle">데이터 확보 리스크 · 품질 관리 · 편향 보정 · 결측치 처리 — 4개 질문</div>
+</div>
+<main>
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🗄️</span><h2>카테고리 내 질문 목록</h2></div>
+    <div class="section-body">
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q08 -->
+      <div class="qna-item" id="q08">
+        <div class="qna-item-header" onclick="toggleItem('q08')">
+          <span class="qna-num">Q08 ★ 허브</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">7천만 건 OUB 데이터의 시간적 범위, 결측치 비율, 업종 간 불균형 정도는 어떻습니까?</div>
+            <div class="summary-text">EDA 기반 데이터 품질 관리 파이프라인 + 1차년도 음식업 집중 전략 + 2차년도 균형 샘플링</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">OUB 데이터</span>
+            <span class="kw-chip">결측치 처리</span>
+            <span class="kw-chip">Missing Imputation</span>
+            <span class="kw-chip">차등 프라이버시</span>
+            <span class="kw-chip">균형 샘플링</span>
+          </div>
+          <div class="qna-answer"><h4>데이터 개요</h4>OUB(Openub) 데이터는 핀다가 보유한 점포 단위 고해상도 상권 빅데이터로, 상권·인구·교통·배달·정책수혜 등 다차원 정보를 포함합니다.
+· 1차년도: 7천만 건 / 2차년도: 1억 건으로 확대 계획
+· 여기에 카드·VAN·POS 결제 데이터가 쿠콘을 통해 추가 연계
+
+<h4>데이터 품질 관리 체계</h4>결측치·이상치 문제는 1차년도 데이터 가공 파이프라인에서 체계적으로 처리:
+· 탐색적 분석(EDA) 후 결측치 처리, 이상치 제거, 중복 데이터 제거
+· Missing Imputation, Temporal Disaggregation, Temporal Interpolation 등 시계열 특화 결측 보정
+· 교차검증·이상치 탐지 자동화 파이프라인 구축
+· 2차년도: 차등 프라이버시(Differential Privacy) 적용으로 데이터 품질과 보안 동시 강화
+
+<h4>업종 간 불균형 대응</h4>· 1차년도: 의도적으로 음식업 43개 중분류에 집중하여 데이터 충분성 확보
+· 평가 데이터셋 구축 시 상권 레벨별·업종별 균형 샘플링 명시적 수행
+  (상권입지분석: 1,000개 이상 입지 / 경영전략추천: 100개 이상 사업장)
+· 2차년도 247개 업종 확장 시 데이터 불균형은 업종별 성능 편차를 TTA 검증에서 업종별로 세분화 평가하여 관리</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q14" class="related-chip" onclick="openItem('q14')">C/Q14 현금 결제 편향</a>
+            <a href="#q16" class="related-chip" onclick="openItem('q16')">C/Q16 POS 데이터 리스크</a>
+            <a href="category-b.html#q05" class="related-chip">B/Q05 업종 확장</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q14 -->
+      <div class="qna-item" id="q14">
+        <div class="qna-item-header" onclick="toggleItem('q14')">
+          <span class="qna-num">Q14</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">현금 결제 비중이 높은 업종이나 지역에서 데이터 편향이 발생할 수 있습니다. 이 한계를 어떻게 보정합니까?</div>
+            <div class="summary-text">세무 데이터 교차검증 · 업종별 보정 계수 · 상대적 지표 활용 · 한계의 투명한 명시 — 4가지 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">현금 결제</span>
+            <span class="kw-chip">데이터 편향</span>
+            <span class="kw-chip">세무 데이터 교차</span>
+            <span class="kw-chip">보정 계수</span>
+            <span class="kw-chip">과소 추정</span>
+          </div>
+          <div class="qna-answer"><h4>현금 결제 데이터 누락 문제 인지</h4>카드·VAN·POS 결제 데이터 기반으로 매출을 추정하면, 현금 결제 비중이 높은 전통시장·재래시장·노인 고객 비중 높은 업종에서 <strong>매출 과소 추정 편향</strong>이 발생할 수 있습니다.
+
+<h4>보정 방안 4가지</h4>1. <strong>다중 데이터 소스 교차 검증:</strong>
+   소상공인365 통합DB + 홈택스 세무 증빙(현금 매출 포함) + 4대보험 정보를 쿠콘 파이프라인으로 연계. 카드 데이터와 세무 데이터의 교차 비교로 현금 비중 추정 가능
+
+2. <strong>업종별 현금 비중 보정 계수:</strong>
+   통계청 등 공공 통계에서 업종별 현금/카드 결제 비율을 참조하여 업종별 보정 계수를 피처 엔지니어링에 반영
+
+3. <strong>모델 설계 단계의 대응:</strong>
+   상권입지분석 모델은 매출 절대값뿐 아니라 매출 증감, 변동성 등 <strong>상대적 지표</strong>도 Target으로 사용. 현금 비중이 일정하다면 증감·변동성 패턴은 카드 데이터만으로도 유효하게 포착
+
+4. <strong>한계의 투명한 명시:</strong>
+   리포트 생성 시 "카드 결제 기반 추정치이므로 실제 매출과 차이가 있을 수 있음"을 명시하여 현장 불신을 방지</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q08" class="related-chip" onclick="openItem('q08')">C/Q08 OUB 데이터 품질</a>
+            <a href="#q16" class="related-chip" onclick="openItem('q16')">C/Q16 POS 데이터 전략</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q16 -->
+      <div class="qna-item" id="q16">
+        <div class="qna-item-header" onclick="toggleItem('q16')">
+          <span class="qna-num">Q16 ★ 허브</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">POS사별 데이터 제공 합의는 이미 체결되었습니까? 미체결 시 데이터 확보 불가 리스크를 어떻게 관리합니까?</div>
+            <div class="summary-text">쿠콘 기존 인프라 활용 + OUB·소상공인365 독립 확보로 POS 미체결 시에도 핵심 데이터 보장</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">POS사</span>
+            <span class="kw-chip">쿠콘 인프라</span>
+            <span class="kw-chip">OUB 독립 확보</span>
+            <span class="kw-chip">다중 경로</span>
+            <span class="kw-chip">점진적 확대</span>
+          </div>
+          <div class="qna-answer"><h4>쿠콘의 기존 인프라 활용</h4>쿠콘은 POS·카드/VAN 등 민간 실거래 데이터 수집·연계 파이프라인을 본업으로 보유한 전문 기업입니다. 이미 다수 금융기관·행정기관과의 데이터 연계 API 인프라를 운영 중이며, POS사 데이터 연계는 쿠콘의 기존 사업 영역의 확장입니다.
+
+1차년도 목표인 "상위 POS사 2개사 연계"는 시장점유율이 높은 대형 POS사를 대상으로 하며, 쿠콘의 기존 네트워크를 활용한 연계입니다.
+
+<h4>리스크 관리 방안</h4>· POS 데이터가 확보되지 않더라도, 핵심 학습 데이터인 <strong>OUB 7천만 건(핀다 자체 보유)</strong>과 <strong>소상공인365 통합DB(공공 데이터)</strong>는 독립적으로 확보됩니다. POS 데이터는 보완·강화 데이터의 성격입니다.
+· 1차년도에 데이터 표준 레이아웃 및 개발가이드를 먼저 수립하여, POS사 연계 시 신속한 통합이 가능하도록 사전 준비
+· 2차년도 "신흥 POS사 4개사 연계"는 1차년도 2개사 연계 경험을 바탕으로 확장하는 구조이므로, 점진적 확대 전략으로 리스크를 분산합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q17" class="related-chip" onclick="openItem('q17')">C/Q17 POS사명·점유율</a>
+            <a href="#q08" class="related-chip" onclick="openItem('q08')">C/Q08 데이터 충분성</a>
+            <a href="#q14" class="related-chip" onclick="openItem('q14')">C/Q14 현금 편향</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q17 -->
+      <div class="qna-item" id="q17">
+        <div class="qna-item-header" onclick="toggleItem('q17')">
+          <span class="qna-num">Q17</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">구체적으로 어떤 POS사인지, 해당 POS사의 시장점유율과 데이터 커버리지는 어느 정도입니까?</div>
+            <div class="summary-text">계약 협의 중으로 특정 POS사명 공개 어렵지만, 음식업 집중+다채널 데이터 확보로 특정 POS사 지연이 치명적이지 않음</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">POS사명</span>
+            <span class="kw-chip">시장점유율</span>
+            <span class="kw-chip">음식업 집중</span>
+            <span class="kw-chip">다채널 데이터</span>
+            <span class="kw-chip">커버리지 전략</span>
+          </div>
+          <div class="qna-answer"><h4>현시점 공개 범위</h4>구체적 POS사명은 계약 협의 진행 중이므로 본 발표에서 특정하기 어렵습니다. 다만 "상위 POS사 2개사"는 시장점유율 상위권의 POS 사업자를 의미하며, 쿠콘의 기존 데이터 연계 네트워크를 기반으로 선정합니다.
+
+<h4>커버리지 전략</h4>· 1차년도는 음식업 43개 중분류에 집중하므로, 음식업 분야에서 점유율이 높은 POS사를 우선 연계. 상위 2개사만으로도 음식업 POS 시장의 상당 비율 커버 가능
+· 2차년도 신흥 POS사 4개사 추가는 도소매·서비스 업종 확장에 맞춰, 해당 업종에서 활용도가 높은 POS사를 대상으로 선정
+
+<h4>데이터 확보의 다중 경로</h4>POS 데이터 외에도 카드/VAN사 매출 내역, 홈택스 세무 증빙, 금융권 계좌 거래 내역, 4대보험 정보 등 다채널 데이터를 쿠콘이 연계하므로, <strong>특정 POS사 연계 지연이 전체 데이터 확보에 치명적이지 않습니다.</strong></div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q16" class="related-chip" onclick="openItem('q16')">C/Q16 POS사 합의 현황</a>
+            <a href="#q08" class="related-chip" onclick="openItem('q08')">C/Q08 데이터 충분성</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔀</span><h2>다른 카테고리로 이동</h2></div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-a.html" style="padding:8px 16px; background:#e67e22; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">A. 성과지표</a>
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-d.html" style="padding:8px 16px; background:#c0392b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">D. 법적·보안</a>
+        <a href="category-e.html" style="padding:8px 16px; background:#2d8c4e; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">E. 사업 효과</a>
+        <a href="category-f.html" style="padding:8px 16px; background:#6a1b9a; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">F. 예산·비용</a>
+        <a href="category-g.html" style="padding:8px 16px; background:#e65100; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">G. 운영 지속성</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><strong>공공AX 프로젝트</strong> — QnA C. 데이터 전략 및 품질</footer>
+<script>
+function toggleItem(id) { var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function openItem(id) { var el=document.getElementById(id); if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },50); } }
+function expandAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.remove('open'); }); }
+(function(){ var hash=window.location.hash.replace('#',''); if(hash) openItem(hash); })();
+</script>
+</body>
+</html>

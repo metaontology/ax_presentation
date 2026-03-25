@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QnA — G. 운영 지속성 및 확장 | 공공AX 프로젝트</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    :root { --cat-color: #e65100; --cat-light: #fff3e0; }
+    .qna-item { border:1px solid #e8e8e8; border-left:4px solid var(--cat-color); border-radius:8px; margin-bottom:16px; background:#fff; overflow:hidden; }
+    .qna-item-header { padding:16px 20px; cursor:pointer; display:flex; align-items:flex-start; gap:14px; user-select:none; transition:background .15s; }
+    .qna-item-header:hover { background:var(--cat-light); }
+    .qna-num { background:var(--cat-color); color:#fff; font-size:11px; font-weight:700; padding:3px 8px; border-radius:12px; white-space:nowrap; flex-shrink:0; margin-top:2px; }
+    .qna-q-text { font-size:14px; font-weight:600; color:#2c3e50; line-height:1.6; flex:1; }
+    .qna-toggle { font-size:18px; color:var(--cat-color); flex-shrink:0; margin-top:1px; transition:transform .2s; }
+    .qna-item.open .qna-toggle { transform:rotate(180deg); }
+    .qna-body { display:none; padding:0 20px 20px; border-top:1px solid #f0f2f5; }
+    .qna-item.open .qna-body { display:block; }
+    .qna-answer { background:var(--cat-light); border-radius:6px; padding:16px 18px; font-size:14px; line-height:1.75; color:#2c3e50; margin-top:14px; white-space:pre-wrap; }
+    .qna-answer h4 { font-size:13px; font-weight:700; color:var(--cat-color); margin:12px 0 6px; }
+    .qna-answer h4:first-child { margin-top:0; }
+    .related-row { margin-top:14px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .related-label { font-size:12px; color:#888; flex-shrink:0; }
+    .related-chip { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:600; text-decoration:none; background:#f0f0f0; color:#444; transition:background .15s, color .15s; }
+    .related-chip:hover { background:var(--cat-color); color:#fff; }
+    .keywords-row { margin-top:12px; display:flex; gap:6px; flex-wrap:wrap; }
+    .kw-chip { background:#ecf0f1; color:#666; font-size:11px; padding:2px 8px; border-radius:10px; }
+    .summary-text { font-size:13px; color:#777; font-style:italic; margin-top:6px; line-height:1.5; }
+    .expand-all-row { display:flex; gap:10px; margin-bottom:16px; }
+    .btn-sm { padding:6px 14px; border:1px solid var(--cat-color); background:#fff; color:var(--cat-color); border-radius:5px; font-size:12px; font-weight:600; cursor:pointer; transition:background .15s, color .15s; }
+    .btn-sm:hover { background:var(--cat-color); color:#fff; }
+  </style>
+  <!-- Pagefind Search -->
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+  <script src="/pagefind/pagefind-ui.js"></script>
+</head>
+<body>
+<nav class="site-nav">
+  <span class="brand">공공AX</span>
+  <a href="../index.html">프로젝트 개요</a>
+  <a href="../ax-solution-detail.html">솔루션 상세</a>
+  <a href="../model_descriptions/index.html">모델 개요</a>
+  <a href="index.html" class="active">QnA</a>
+  <div class="nav-divider"></div>
+  <a href="../model_descriptions/model1.html" class="model-btn">모델1</a>
+  <a href="../model_descriptions/model2.html" class="model-btn">모델2</a>
+  <a href="../model_descriptions/model3.html" class="model-btn">모델3</a>
+  <a href="../model_descriptions/model4.html" class="model-btn">모델4</a>
+  <a href="../model_descriptions/model5.html" class="model-btn">모델5</a>
+  <a href="../model_descriptions/model6.html" class="model-btn">모델6</a>
+  <a href="../model_descriptions/model7.html" class="model-btn">모델7</a>
+  <a href="../model_descriptions/model8.html" class="model-btn">모델8</a>
+  <a href="../model_descriptions/model9.html" class="model-btn">모델9</a>
+</nav>
+<div class="search-bar-wrap">
+  <div id="search"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  if (window.PagefindUI) {
+    new PagefindUI({ element: '#search', showImages: false, resetStyles: false });
+  }
+});
+</script>
+
+<div class="breadcrumb">
+  <a href="../index.html">홈</a><span class="sep">›</span><a href="index.html">QnA</a><span class="sep">›</span>
+  <span class="current">G. 운영 지속성 및 확장</span>
+</div>
+<div class="page-header">
+  <h1><span style="opacity:.7;font-weight:400;font-size:18px;">G.</span> 운영 지속성 및 확장</h1>
+  <div class="subtitle">과제 종료 후 운영 · 고용 지속성 · 시스템 연계 · 해외 확장 · IP 귀속 — 13개 질문</div>
+</div>
+<main>
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔄</span><h2>카테고리 내 질문 목록</h2></div>
+    <div class="section-body">
+      <div class="expand-all-row">
+        <button class="btn-sm" onclick="expandAll()">전체 펼치기</button>
+        <button class="btn-sm" onclick="collapseAll()">전체 접기</button>
+      </div>
+
+      <!-- Q06 -->
+      <div class="qna-item" id="q06">
+        <div class="qna-item-header" onclick="toggleItem('q06')">
+          <span class="qna-num">Q06 ★ 허브</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">'27년 상반기 대국민 서비스 오픈을 목표로 하셨는데, 과제 종료 시점과 실제 서비스 오픈 사이의 운영 주체, 유지보수 책임, 예산 확보 계획은 어떻게 되어 있습니까?</div>
+            <div class="summary-text">소상공인시장진흥공단이 운영 주체 + 표준 패키지 인계 + MLOps 자동화 + 민간 연계 지속가능성</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">소상공인시장진흥공단</span>
+            <span class="kw-chip">표준 패키지</span>
+            <span class="kw-chip">MLOps 자동화</span>
+            <span class="kw-chip">민간 연계</span>
+            <span class="kw-chip">지속가능성</span>
+          </div>
+          <div class="qna-answer"><h4>서비스 운영 체계</h4>본 과제의 결과물은 소상공인365 플랫폼에 통합되는 구조입니다. 소상공인365는 소상공인시장진흥공단이 운영하는 기존 플랫폼이므로, 과제 종료 후 운영 주체는 <strong>소상공인시장진흥공단</strong>이 됩니다.
+
+핀다(주관기관)가 과제 기간 중 소상공인시장진흥공단과의 커뮤니케이션 총괄 및 소상공인365 연계 안정성 지원을 담당하고 있으며, 이는 과제 종료 후 원활한 이관을 위한 사전 협업입니다.
+
+<h4>지속 운영을 위한 산출물 설계</h4>· 과제 종료 시 <strong>표준 패키지(데이터셋·모델·리포트 템플릿·운영가이드)</strong>를 자산화하여 인계
+· 모델 모니터링·드리프트 대응·보안 준수를 포함한 운영 안정화 체계를 2차년도에 구축 완료
+· MLOps 파이프라인이 자동화되어 있어, 모델 재학습·평가·배포가 운영 인력만으로 가능한 수준으로 설계
+
+<h4>민간 연계를 통한 지속가능성</h4>· 표준 API/리포트 템플릿 기반으로 민간 플랫폼(금융·유통·배달·상권)과의 연계 구조를 마련하여, 과제 종료 후에도 민간 채널을 통한 확산과 유지보수 동기를 확보
+· 지자체·유관기관(지역 신용보증재단, 창업지원기관 등)에도 확산 가능한 구조이므로, 다채널 운영 수요가 유지보수 지속의 근거</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q27" class="related-chip" onclick="openItem('q27')">G/Q27 소상공인365 연계</a>
+            <a href="#q22" class="related-chip" onclick="openItem('q22')">G/Q22 고용 지속성</a>
+            <a href="#q29" class="related-chip" onclick="openItem('q29')">G/Q29 수익 모델</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q22 -->
+      <div class="qna-item" id="q22">
+        <div class="qna-item-header" onclick="toggleItem('q22')">
+          <span class="qna-num">Q22</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">과제 종료 후 신규 채용 인력 10~11명의 고용 지속성은 어떻게 담보합니까?</div>
+            <div class="summary-text">핀다·어니스트에이아이·쿠콘 각 기관의 기존 사업 연속성 — 100% 정규직, 과제 역량이 자사 사업 강화로 직결</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">고용 지속성</span>
+            <span class="kw-chip">100% 정규직</span>
+            <span class="kw-chip">사업 연속성</span>
+            <span class="kw-chip">민간 채널 확산</span>
+          </div>
+          <div class="qna-answer"><h4>참여기관의 사업 지속성 기반</h4><strong>핀다(주관):</strong>
+Openub(점포 단위 상권 빅데이터)과 유니콘(금융 행동 인사이트) 서비스를 기존에 운영하는 기업입니다. 본 과제는 핀다의 기존 사업 역량을 공공 영역으로 확장하는 것이므로, 과제 종료 후에도 해당 인력은 핀다의 상권 분석·금융 AI 사업에서 지속 활용됩니다.
+
+<strong>어니스트에이아이(참여1):</strong>
+금융 데이터 기반 ML/수리최적화 모델 개발이 본업이며, 과제를 통해 확보한 MLOps 인프라와 도메인 경험은 기존 사업의 경쟁력 강화로 직결됩니다.
+
+<strong>쿠콘(참여2):</strong>
+POS·카드/VAN 데이터 연계 파이프라인이 본업이므로, 과제에서 구축한 표준 레이아웃·API는 기존 사업 자산이 됩니다.
+
+<h4>사업 확산을 통한 고용 유지</h4>· 과제 종료 후 민간 연계(금융/유통/배달 플랫폼 표준 API), 지자체/유관기관 확산, 해외 PoC 등 추가 사업 기회 존재
+· 소상공인365 운영 유지보수, 모델 고도화 등 후속 운영 사업 수주 가능성도 고용 지속의 기반
+
+<h4>채용 조건</h4>100% 4대보험 가입, 100% 정규직으로 채용하며, 이는 참여기관이 과제 종료 후에도 해당 인력을 장기 자산으로 활용할 의사가 있음을 의미합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q06" class="related-chip" onclick="openItem('q06')">G/Q06 과제 종료 후 운영</a>
+            <a href="#q29" class="related-chip" onclick="openItem('q29')">G/Q29 민간 연계 사업</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q26 -->
+      <div class="qna-item" id="q26">
+        <div class="qna-item-header" onclick="toggleItem('q26')">
+          <span class="qna-num">Q26</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">코로나19 같은 외부 충격이나 정책 변화로 인한 급격한 데이터 분포 변화에 어떻게 대응합니까?</div>
+            <div class="summary-text">MLOps 실시간 모니터링 + 외부 변수 명시 반영 + 자동 재학습 + 체제 전환 모델·투명한 신뢰도 명시</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">모델 드리프트</span>
+            <span class="kw-chip">MLOps 모니터링</span>
+            <span class="kw-chip">자동 재학습</span>
+            <span class="kw-chip">체제 전환 모델</span>
+            <span class="kw-chip">롤백</span>
+          </div>
+          <div class="qna-answer"><h4>모델 드리프트 대응 체계 — 4단계</h4><strong>1. MLOps 기반 실시간 모니터링:</strong>
+Kubeflow + MLflow 파이프라인에서 모델 입출력 분포를 실시간 추적합니다. 예측값과 실제값의 괴리가 임계치를 초과하면 자동 알림이 발생합니다.
+
+<strong>2. 외부 변수의 명시적 반영:</strong>
+· 2차년도 수요예측 모델 고도화 시 거시지표(금리, 부동산, 여신), 지역 이벤트, 유동인구, 경쟁 점포 변화 등 외부 환경 변수를 명시적 입력으로 추가
+· 생존예측 모델에도 금리 및 소비심리 지수, 지역 경기 지표, 업종별 경기 민감도를 반영하여 경기 상황을 동적으로 반영
+
+<strong>3. 자동 재학습 체계:</strong>
+· Auto-scaling 기능으로 메모리 부족(OOM) 감지, 자동 리소스 증설 및 해당 지점부터 재실행
+· 데이터 분포 변화 감지 시 최신 데이터 기반 자동 재학습 트리거
+· 모델 버전 관리(MLflow)로 이전 버전으로의 롤백 가능
+
+<strong>4. 극단적 충격 대응:</strong>
+코로나19급 충격은 모든 예측 모델의 한계입니다. 이 경우:
+· 해당 기간 데이터를 이상치로 표시하고 학습 데이터에서 가중치 조정
+· 충격 전/후 데이터를 분리하여 체제 전환(regime change) 모델 적용
+· 리포트에 "현재 비정상적 외부 환경으로 예측 신뢰도가 낮을 수 있음"을 투명하게 명시</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="category-b.html#q13" class="related-chip">B/Q13 MLOps 파이프라인</a>
+            <a href="category-b.html#q05" class="related-chip">B/Q05 업종 확장 드리프트</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q27 -->
+      <div class="qna-item" id="q27">
+        <div class="qna-item-header" onclick="toggleItem('q27')">
+          <span class="qna-num">Q27</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">소상공인365 플랫폼과의 시스템 연계 협의는 어느 단계이며, 기술 스택 호환성 문제는 없습니까?</div>
+            <div class="summary-text">과제 기획 단계부터 협의 진행 중 + 표준 API 기반 설계로 기술 스택 종속성 없이 연계</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">소상공인365</span>
+            <span class="kw-chip">표준 API</span>
+            <span class="kw-chip">모듈화</span>
+            <span class="kw-chip">연계 규격</span>
+            <span class="kw-chip">호환성</span>
+          </div>
+          <div class="qna-answer"><h4>협업 체계</h4>본 과제는 중소벤처기업부 산하 과제이며, 핀다(주관기관)가 협업부처인 소상공인시장진흥공단과의 커뮤니케이션을 총괄합니다. 소상공인365 연계는 과제의 핵심 산출 경로이므로, <strong>과제 기획 단계부터 협의가 진행되고 있습니다.</strong>
+
+<h4>시스템 연계 설계</h4>· 소상공인365 통합DB 데이터를 입력으로 활용하고, AI 분석 결과를 소상공인365 서비스 내에서 제공하는 구조
+· 연계 방식은 <strong>표준 API 기반</strong>으로 설계하여, 소상공인365의 기존 기술 스택에 종속되지 않도록 합니다
+· 산출물도 웹 기반 분석 대시보드 + PDF 리포트 다운로드 형태로, 플랫폼 독립적인 방식
+
+<h4>호환성 확보 전략</h4>· 공공·민간 연계 API 모듈화를 2차년도에 완료
+· 표준 리포트 템플릿 + API를 마련하여, 소상공인365 외에도 지자체·유관기관 시스템에도 동일하게 연계 가능한 구조
+· 2차년도에 협업부처와 성능지표·평가방법 및 시스템 연계 규격도 최종 협의</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q06" class="related-chip" onclick="openItem('q06')">G/Q06 운영 주체</a>
+            <a href="#q29" class="related-chip" onclick="openItem('q29')">G/Q29 소상공인365 무상 제공</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q28 -->
+      <div class="qna-item" id="q28">
+        <div class="qna-item-header" onclick="toggleItem('q28')">
+          <span class="qna-num">Q28</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">국내 데이터 기반 모델이 해외에서 어떻게 작동할 수 있습니까? "모듈화 PoC"의 구체적 내용은?</div>
+            <div class="summary-text">해외 확장은 본 과제의 핵심 목표가 아닌 성과 확산 방안 — 모듈 분리·로컬라이징·데이터 매핑·단계별 적용</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">모듈화 PoC</span>
+            <span class="kw-chip">로컬라이징</span>
+            <span class="kw-chip">데이터 매핑</span>
+            <span class="kw-chip">표준화 템플릿</span>
+            <span class="kw-chip">단계별 적용</span>
+          </div>
+          <div class="qna-answer"><h4>해외 확장의 현실적 위치</h4>해외 확장은 본 과제의 핵심 목표가 아니라 <strong>성과 확산 방안의 하나</strong>입니다. 과제 기간 내 해외 서비스를 출시하는 것이 아니라, PoC 로드맵을 제시하는 수준입니다.
+
+<h4>모듈화 PoC의 구체적 내용</h4><strong>1. 모듈 분리:</strong>
+9개 AI 모델을 독립 모듈(입지/수요/생존/리포트 생성 등)로 분리하여, 현지 사정에 맞게 선택적으로 적용 가능한 구조를 설계합니다.
+
+<strong>2. 로컬라이징 전략:</strong>
+한국 내 검증된 알고리즘/리포트 템플릿을 기반으로, 현지에서 확보 가능한 공공데이터·민간결제/매출데이터와 결합합니다. 핵심은 알고리즘이 아니라 <strong>데이터 매핑</strong>: 업종/상품 표준화 사전, 동의어·유사어 매핑, 템플릿 기반 이식 구조로 국가별 데이터 체계 차이를 해결합니다.
+
+<strong>3. 예상 문제점과 해결방안:</strong>
+· 데이터 체계 차이: 국가별 업종분류, 결제 인프라 차이 → 표준화 사전·템플릿 기반 이식
+· 규제/보안: 개인정보 처리 규정 상이 → 비식별/가명처리, 온프레미스/폐쇄망 대응 아키텍처, 데이터 최소수집 원칙
+
+<strong>4. 대상 국가:</strong>
+유사 상권 구조 국가(밀집형 소상공인 경제, 결제 데이터 디지털화 수준이 높은 국가)를 우선 대상으로 하며, 현지 데이터 가용성과 규제 수준에 따라 단계별 적용합니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="category-b.html#q05" class="related-chip">B/Q05 모듈 이식 전략</a>
+            <a href="#q22" class="related-chip" onclick="openItem('q22')">G/Q22 해외 PoC·고용 유지</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q29 -->
+      <div class="qna-item" id="q29">
+        <div class="qna-item-header" onclick="toggleItem('q29')">
+          <span class="qna-num">Q29 ★ 허브</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">정부 예산으로 개발된 솔루션의 민간 활용 시 지식재산권 귀속과 수익 모델은?</div>
+            <div class="summary-text">국가연구개발혁신법 — IP는 수행기관 귀속 / 공공 서비스 무상 제공 + 민간 B2B 연계 균형 수익 모델</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">지식재산권</span>
+            <span class="kw-chip">국가연구개발혁신법</span>
+            <span class="kw-chip">수행기관 귀속</span>
+            <span class="kw-chip">표준 API</span>
+            <span class="kw-chip">B2B 연계</span>
+            <span class="kw-chip">공공-민간 균형</span>
+          </div>
+          <div class="qna-answer"><h4>정부 R&D 과제의 IP 귀속 원칙</h4>국가연구개발혁신법에 따라, 정부 R&D 과제의 연구개발 성과는 원칙적으로 <strong>수행기관에 귀속</strong>됩니다. 다만 국가 안보, 공공 이익 등의 사유가 있을 경우 정부 귀속도 가능합니다.
+
+본 과제는 소상공인 정책 지원 목적이므로, 공공 서비스 부분(소상공인365 내 무상 제공)은 공공 자산으로 활용되고, 기술 자체의 IP는 수행기관이 보유하는 구조가 일반적입니다.
+
+<h4>민간 활용 시 수익 구조</h4>본 과제가 제공하는 민간 연계 산출물은 <strong>"표준 API + 리포트 템플릿"</strong>입니다. 이는 기술 자체를 매각하는 것이 아니라, 연동 규격을 공개하여 민간이 자체 서비스에 연계할 수 있도록 하는 구조입니다.
+
+핀다의 기존 사업(Openub, 유니콘)과 연계하여 민간 금융/유통/배달 플랫폼에 부가가치 서비스를 제공하는 것이 자연스러운 수익 모델입니다.
+
+<h4>공공-민간 균형</h4>· 소상공인 직접 대상 서비스: <strong>무상</strong> (소상공인365를 통해 제공)
+· 민간 플랫폼과의 B2B 연계: 수행기관의 사업 영역
+
+이는 정부 R&D의 일반적 성과 확산 모델과 일치하며, 공공 서비스 품질 유지와 민간 지속가능성을 동시에 확보하는 구조입니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q06" class="related-chip" onclick="openItem('q06')">G/Q06 과제 종료 후 지속가능성</a>
+            <a href="#q22" class="related-chip" onclick="openItem('q22')">G/Q22 민간 연계·고용 유지</a>
+            <a href="#q27" class="related-chip" onclick="openItem('q27')">G/Q27 소상공인365 무상 제공</a>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Q37 -->
+      <div class="qna-item" id="q37">
+        <div class="qna-item-header" onclick="toggleItem('q37')">
+          <span class="qna-num">Q37</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">9개 모델을 동시에 개발하는 일정이 현실적입니까? 병렬 개발의 구체적 일정과 우선순위는?</div>
+            <div class="summary-text">1차년도 M1~M5 집중 + 2차년도 통합 완성 — 3개 기관 병렬 수행, 주간 스프린트 관리</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">9개 모델</span>
+            <span class="kw-chip">병렬 개발</span>
+            <span class="kw-chip">1차년도 M1~M5</span>
+            <span class="kw-chip">2차년도 고도화</span>
+            <span class="kw-chip">스프린트</span>
+            <span class="kw-chip">마일스톤</span>
+            <span class="kw-chip">기관별 역할</span>
+          </div>
+          <div class="qna-answer">9개 모델을 동시에 착수하는 것이 아니라, 단계적 집중 개발 구조로 진행합니다.
+
+<h4>연차별 개발 우선순위</h4>· 1차년도: 창업 지원 5개 모델(M1~M5) 중심 개발 + M6~M7 기초 구조 구축
+· 2차년도: 전체 모델 고도화 + M8~M9 통합 완성
+
+<h4>기관별 병렬 수행</h4>· 핀다: 서비스·리포트 개발 담당
+· 어니스트AI: MLOps 인프라·예측 모델 개발 담당
+· 쿠콘: 데이터 수집·파이프라인 담당
+· 3개 기관이 각자 전문 영역에서 병렬로 수행하므로 실질적 동시 개발 가능
+
+<h4>진척 관리</h4>· 주간 스프린트 단위로 진척 관리
+· 분기별 마일스톤 점검 및 리스크 조기 식별
+· 공통 아키텍처(XGBoost, LightGBM) 공유로 개별 모델 개발 공수 최소화</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q38" class="related-chip" onclick="openItem('q38')">G/Q38 TTA 일정 리스크</a>
+            <a href="#q39" class="related-chip" onclick="openItem('q39')">G/Q39 인력 리스크</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q38 -->
+      <div class="qna-item" id="q38">
+        <div class="qna-item-header" onclick="toggleItem('q38')">
+          <span class="qna-num">Q38</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">1차년도에 TTA 인증까지 완료해야 하는데, 개발 기간이 실질적으로 8~9개월밖에 안 됩니다. 일정 리스크를 어떻게 관리합니까?</div>
+            <div class="summary-text">기존 MLOps·GPU 서버·OUB 7천만 건 자산 레버리지 + 음식업 43개 업종 한정 범위로 현실성 확보</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">TTA 인증</span>
+            <span class="kw-chip">일정 리스크</span>
+            <span class="kw-chip">MLOps</span>
+            <span class="kw-chip">GPU 서버</span>
+            <span class="kw-chip">OUB 7천만 건</span>
+            <span class="kw-chip">음식업 43개</span>
+            <span class="kw-chip">스프린트</span>
+            <span class="kw-chip">대체 파이프라인</span>
+          </div>
+          <div class="qna-answer">기존 자산을 최대한 활용하여 실질 개발 기간을 단축합니다.
+
+<h4>구체적 일정</h4>· 2026년 4월 착수 → 10월 데이터셋 확정·TTA 신청 → 2027년 2월 인증 완료
+
+<h4>기존 자산 레버리지</h4>· 핀다·어니스트AI 모두 기존 인프라(MLOps, GPU 서버)와 대규모 데이터(OUB 7천만 건) 보유
+· 0에서 시작이 아니라 기존 자산 위에 본 과제를 구축하는 것이므로, 실질 개발 공수가 신규 개발 대비 대폭 감소
+
+<h4>범위 한정</h4>· 1차년도 TTA 검증은 음식업 43개 업종 범위이므로, 전체 247개 대비 훨씬 한정적
+· 집중 개발 가능한 범위에서 검증 완료 후 2차년도 확장하는 단계적 접근
+
+<h4>리스크 관리</h4>· 주간 스프린트로 진척 실시간 관리
+· 다중 소스 대체 파이프라인으로 데이터 수급 병목 방지
+· TTA 인증 일정을 역산하여 최소 요건 우선 충족 전략 적용</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q37" class="related-chip" onclick="openItem('q37')">G/Q37 병렬 개발 일정</a>
+            <a href="#q39" class="related-chip" onclick="openItem('q39')">G/Q39 인력 리스크</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q39 -->
+      <div class="qna-item" id="q39">
+        <div class="qna-item-header" onclick="toggleItem('q39')">
+          <span class="qna-num">Q39</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">과제 기간 중 핵심 인력이 이탈하면 어떻게 합니까? 인력 리스크 대응 방안은?</div>
+            <div class="summary-text">3개 기관 34명+5명 분산 구조 + MLOps 자동화 + 지식그래프 시스템화로 속인화 방지</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">인력 이탈</span>
+            <span class="kw-chip">속인화 방지</span>
+            <span class="kw-chip">MLOps 자동화</span>
+            <span class="kw-chip">34명+5명</span>
+            <span class="kw-chip">정규직 채용</span>
+            <span class="kw-chip">지식그래프</span>
+            <span class="kw-chip">문서화</span>
+          </div>
+          <div class="qna-answer">단일 인력 의존도를 낮추는 구조적 설계로 인력 리스크를 관리합니다.
+
+<h4>분산 인력 구조</h4>· 3개 기관 총 34명(+5명 신규)으로 구성되어 단일 인력에 대한 의존도가 낮음
+· 각 기관별 책임연구원이 존재하여 기관 간 백업 구조 확보
+
+<h4>기술적 속인화 방지</h4>· 핵심 기술은 문서화·자동화(MLOps)로 인력 독립적 운영 가능
+· 핵심 도메인 지식은 지식그래프·템플릿으로 시스템화하여 개인 의존도 최소화
+
+<h4>채용 안정성</h4>· 신규 채용 5명은 100% 정규직으로 이탈 리스크 최소화
+· 정규직 전환으로 과제 기간 내 인력 안정성 확보
+
+<strong>결론:</strong> 개인이 이탈해도 MLOps 파이프라인, 지식그래프, 표준화 사전이 남아 있어 연속성 유지. 스타트업 특성상 소수 정예 조직이지만, 시스템화로 조직 지식의 이전이 가능한 구조입니다.</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q37" class="related-chip" onclick="openItem('q37')">G/Q37 병렬 개발 일정</a>
+            <a href="#q38" class="related-chip" onclick="openItem('q38')">G/Q38 TTA 일정 리스크</a>
+            <a href="#q42" class="related-chip" onclick="openItem('q42')">G/Q42 기관 간 협업</a>
+            <a href="#q43" class="related-chip" onclick="openItem('q43')">G/Q43 어니스트AI 규모</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q42 -->
+      <div class="qna-item" id="q42">
+        <div class="qna-item-header" onclick="toggleItem('q42')">
+          <span class="qna-num">Q42</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">3개 기관(핀다, 어니스트AI, 쿠콘)의 역할 분담은 명확하나, 의사결정 갈등이나 기술 스택 충돌 시 조정 메커니즘은?</div>
+            <div class="summary-text">핀다 주관기관 최종 결정권 + 주간 통합 회의 + 기술 스택 사전 통일 (Kubeflow·MLflow·AWS)</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">핀다 주관기관</span>
+            <span class="kw-chip">어니스트AI</span>
+            <span class="kw-chip">쿠콘</span>
+            <span class="kw-chip">주간 통합 회의</span>
+            <span class="kw-chip">Kubeflow</span>
+            <span class="kw-chip">MLflow</span>
+            <span class="kw-chip">AWS</span>
+            <span class="kw-chip">API 규격</span>
+            <span class="kw-chip">역할 분리</span>
+          </div>
+          <div class="qna-answer">명확한 의사결정 구조와 사전 기술 통일로 충돌을 예방합니다.
+
+<h4>의사결정 구조</h4>· 핀다(주관기관)가 과제 총괄 및 최종 의사결정 권한 보유 — 명확한 최종 결정권자 존재
+· 주간 통합 회의로 기관 간 이슈 조기 식별 및 해결
+
+<h4>기술 스택 통일 (사전 협의)</h4>· MLOps: Kubeflow + MLflow로 표준화
+· 클라우드: AWS로 단일화
+· 데이터 표준 레이아웃과 API 규격을 1차년도 초기에 확정하여 인터페이스 충돌 방지
+
+<h4>구조적 충돌 최소화</h4>· 각 기관의 역할이 데이터(쿠콘) → 모델(어니스트AI) → 서비스(핀다)로 단계적으로 구분
+· 병렬 수행이지만 인터페이스 경계가 명확하여 기술 충돌 발생 가능성 최소화
+· 기관별 전문 영역 집중으로 영역 침범 없는 협업 구조</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q43" class="related-chip" onclick="openItem('q43')">G/Q43 어니스트AI 규모</a>
+            <a href="#q39" class="related-chip" onclick="openItem('q39')">G/Q39 인력 리스크</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q43 -->
+      <div class="qna-item" id="q43">
+        <div class="qna-item-header" onclick="toggleItem('q43')">
+          <span class="qna-num">Q43</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">어니스트AI가 4명(+2명)으로 소규모인데, MLOps 구축과 핵심 모델 개발을 동시에 수행할 수 있습니까?</div>
+            <div class="summary-text">기존 AWS Cloud MLOps + 네이버 클라우드 AutoML 인프라 보유 + 금융위원장상 수상 소수 정예 조직</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">어니스트AI</span>
+            <span class="kw-chip">6명</span>
+            <span class="kw-chip">MLOps</span>
+            <span class="kw-chip">AWS Cloud</span>
+            <span class="kw-chip">네이버 클라우드</span>
+            <span class="kw-chip">AutoML</span>
+            <span class="kw-chip">금융위원장상</span>
+            <span class="kw-chip">D-테스트베드</span>
+            <span class="kw-chip">삼성금융</span>
+          </div>
+          <div class="qna-answer">기존 인프라를 보유한 소수 정예 AI 전문 조직이므로 가능합니다.
+
+<h4>기존 인프라 보유</h4>· 어니스트AI는 기존에 AWS Cloud MLOps + 네이버 클라우드 AutoML 인프라를 이미 보유
+· 0에서 MLOps를 구축하는 것이 아니라, 기존 인프라를 본 과제에 적용하는 것
+
+<h4>조직 역량 증거</h4>· 금융위원장상 D-테스트베드 대상 수상
+· 삼성금융그룹 C-Lab 1위 선정
+· 소수 정예 AI 전문 조직으로서 검증된 실적 보유
+
+<h4>확장 계획</h4>· 신규 2명 채용으로 6명 체제 구성, 모델 개발에 집중 가능한 규모
+
+<h4>역할 분리</h4>· 핀다 24명이 서비스·데이터 전처리·리포트를 담당하므로 어니스트AI는 MLOps·예측 모델에 집중 가능
+· 역할 경계가 명확하여 소규모 인력으로도 전문 영역에서 충분한 아웃풋 가능</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q42" class="related-chip" onclick="openItem('q42')">G/Q42 기관 간 협업</a>
+            <a href="#q39" class="related-chip" onclick="openItem('q39')">G/Q39 인력 리스크</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q54 -->
+      <div class="qna-item" id="q54">
+        <div class="qna-item-header" onclick="toggleItem('q54')">
+          <span class="qna-num">Q54</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">솔직하게 말해서, 이 과제가 실패할 가능성이 가장 높은 시나리오는 무엇입니까?</div>
+            <div class="summary-text">데이터 품질(POS 연계 지연)과 업종 불균형이 최대 리스크 — 독립적 공공 데이터 확보와 신뢰도 표시로 다중 대응</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">실패 시나리오</span>
+            <span class="kw-chip">POS 연계 지연</span>
+            <span class="kw-chip">데이터 불균형</span>
+            <span class="kw-chip">OUB 7천만 건</span>
+            <span class="kw-chip">공공 데이터</span>
+            <span class="kw-chip">분석 신뢰도</span>
+            <span class="kw-chip">다중 대응</span>
+            <span class="kw-chip">리스크 인지</span>
+          </div>
+          <div class="qna-answer">리스크를 투명하게 인지하고, 각각에 대한 다중 대응 방안을 설계했습니다.
+
+<h4>최대 리스크 #1 — 데이터 품질</h4>· 가장 큰 리스크는 데이터 품질 — 특히 POS 연계가 지연될 경우 실시간 데이터 부족
+· 대응: OUB 7천만 건 + 소상공인365 공공 데이터가 독립적으로 확보되어 있어, POS 연계 지연 시에도 핵심 모델 개발 가능
+
+<h4>최대 리스크 #2 — 업종 불균형</h4>· 247개 업종 확장 시 소수 업종의 데이터 불균형 문제
+· 대응: 업종별 데이터 충분성 기준을 사전 설정하고, 미달 업종은 "분석 신뢰도" 표시로 과신 방지
+
+<h4>이 답변이 강점인 이유</h4>· 리스크를 인지하고 있다는 것은 대응 방안도 준비되어 있다는 것
+· 투명하게 리스크를 인지하고 다중 대응 방안을 설계한 것이 본 과제의 실행력의 증거
+· "리스크가 없다"고 주장하는 것보다, "이런 리스크가 있고 이렇게 대응한다"가 더 신뢰할 수 있는 답변</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q38" class="related-chip" onclick="openItem('q38')">G/Q38 TTA 일정 리스크</a>
+            <a href="#q39" class="related-chip" onclick="openItem('q39')">G/Q39 인력 리스크</a>
+            <a href="category-c.html#q16" class="related-chip">C/Q16 데이터 공백</a>
+            <a href="category-c.html#q17" class="related-chip">C/Q17 데이터 품질</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q56 -->
+      <div class="qna-item" id="q56">
+        <div class="qna-item-header" onclick="toggleItem('q56')">
+          <span class="qna-num">Q56</span>
+          <div style="flex:1;">
+            <div class="qna-q-text">핀다가 2015년 설립 스타트업인데, 정부 대규모 과제를 주관할 안정성이 있습니까?</div>
+            <div class="summary-text">Openub 7년+ 운영 실적 + 어니스트AI(금융위원장상 3회) + 쿠콘(코스닥 상장, 매출 694억) 컨소시엄 구조</div>
+          </div>
+          <span class="qna-toggle">▼</span>
+        </div>
+        <div class="qna-body">
+          <div class="keywords-row">
+            <span class="kw-chip">핀다</span>
+            <span class="kw-chip">2015년 설립</span>
+            <span class="kw-chip">Openub</span>
+            <span class="kw-chip">스타트업</span>
+            <span class="kw-chip">어니스트AI</span>
+            <span class="kw-chip">금융위원장상 3회</span>
+            <span class="kw-chip">쿠콘</span>
+            <span class="kw-chip">코스닥</span>
+            <span class="kw-chip">매출 694억</span>
+            <span class="kw-chip">컨소시엄</span>
+            <span class="kw-chip">GPU 서버</span>
+          </div>
+          <div class="qna-answer">핀다 자체 실적과 컨소시엄 파트너의 안정성이 결합된 구조입니다.
+
+<h4>핀다의 과제 수행 역량</h4>· Openub 서비스 운영 실적 ('19~현재) — 7년 이상 안정적 운영 중인 상권 빅데이터 플랫폼
+· 업종별 매출액 추정 시스템 개발 및 운영 ('21~'23)
+· 멀티 채널 점포 입지 DB 및 AI 추천 솔루션 개발 ('19~'21)
+· 24명 투입 가능한 조직 규모, 자체 GPU 서버 + AWS 인프라 보유
+
+<h4>컨소시엄 파트너의 안정성 보완</h4>· 어니스트AI: 금융위원장상 3회 수상 — 공공·금융 기관에서 검증된 AI 전문기업
+· 쿠콘: 코스닥 상장, 연 매출 694억 — 상장사로서 재무 안정성과 지속성 확보
+
+<h4>구조적 강점</h4>· 스타트업의 기술 민첩성 + 상장사의 안정성이 결합된 컨소시엄 구조
+· 단일 기관 의존이 아닌 3개 기관 분산 구조로 주관기관 리스크 최소화</div>
+          <div class="related-row">
+            <span class="related-label">연관 질문:</span>
+            <a href="#q22" class="related-chip" onclick="openItem('q22')">G/Q22 고용 지속성</a>
+            <a href="#q27" class="related-chip" onclick="openItem('q27')">G/Q27 소상공인365 연계</a>
+            <a href="#q43" class="related-chip" onclick="openItem('q43')">G/Q43 어니스트AI 규모</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header"><span class="section-icon">🔀</span><h2>다른 카테고리로 이동</h2></div>
+    <div class="section-body">
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="category-a.html" style="padding:8px 16px; background:#e67e22; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">A. 성과지표</a>
+        <a href="category-b.html" style="padding:8px 16px; background:#1565c0; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">B. 기술 아키텍처</a>
+        <a href="category-c.html" style="padding:8px 16px; background:#00796b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">C. 데이터 전략</a>
+        <a href="category-d.html" style="padding:8px 16px; background:#c0392b; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">D. 법적·보안</a>
+        <a href="category-e.html" style="padding:8px 16px; background:#2d8c4e; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">E. 사업 효과</a>
+        <a href="category-f.html" style="padding:8px 16px; background:#6a1b9a; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">F. 예산·비용</a>
+        <a href="category-h.html" style="padding:8px 16px; background:#0288d1; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">H. 사용자 경험·접근성</a>
+        <a href="relationship-map.html" style="padding:8px 16px; background:#2c3e50; color:#fff; border-radius:6px; text-decoration:none; font-size:13px; font-weight:600;">🕸️ 관계도</a>
+      </div>
+    </div>
+  </div>
+</main>
+<footer><strong>공공AX 프로젝트</strong> — QnA G. 운영 지속성 및 확장</footer>
+<script>
+function toggleItem(id) { var el=document.getElementById(id); if(el) el.classList.toggle('open'); }
+function openItem(id) { var el=document.getElementById(id); if(el){ el.classList.add('open'); setTimeout(function(){ el.scrollIntoView({behavior:'smooth',block:'start'}); },50); } }
+function expandAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.add('open'); }); }
+function collapseAll() { document.querySelectorAll('.qna-item').forEach(function(el){ el.classList.remove('open'); }); }
+(function(){ var hash=window.location.hash.replace('#',''); if(hash) openItem(hash); })();
+</script>
+</body>
+</html>
