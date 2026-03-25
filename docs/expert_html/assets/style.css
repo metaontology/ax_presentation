@@ -125,6 +125,12 @@ nav.site-nav a.active { color: var(--accent); font-weight: 600; }
   --pagefind-ui-font: 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 }
 
+/* 검색 입력창 흰색 배경 */
+.search-bar-wrap .pagefind-ui__search-input {
+  background: #fff !important;
+  color: #2c3e50 !important;
+}
+
 /* 네비게이션 구분선 */
 .nav-divider {
   width: 1px;
